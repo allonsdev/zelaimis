@@ -1,0 +1,1146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+		Documentation:
+		
+		<ListName> the name of the list. appears in the menu of lookup lists </ListName>
+		<ListDescription> the description of the list. appears in the menu of lookup lists </ListDescription>
+		<SelectQuery>the select query which selects data for the list. columns must be explicitly specified </SelectQuery>
+		<InsertQuery>the insert query to use when adding new data. the VALUES are expressed as %ColNumber%</InsertQuery>
+		<UpdateQuery>the update query to use when updating data. the VALUES are expressed as %ColNumber%</UpdateQuery>
+		<DeleteQuery>the delete query to use when deleting data. the VALUES are expressed as %ColNumber%</DeleteQuery>
+		<HiddenColumns>list of columns that are part of the select query but should really not be visible to the user</HiddenColumns>
+		<NonEditableColumns>list of columns that should not be editable by the user. the columns should not be in the hiddencloumns field</NonEditableColumns>
+		<PermissionID>the associated permisison ID from the database. only users with this permission id will be able to view or edit this list</PermissionID>
+		%ColNumber% FORMAT
+		The %ColNumber% should be the index of the column in the select query. The columns have an array index of 1.
+		The application will replace NonEditable %ColNumber% values with data from the database. This helps in the WHERE clauses
+		In Editable columns, %ColNumber% values are replaced with values supplied for that particluar %ColNumber% column
+		 by the user.
+		Care should be taken to make sure that the %ColNumber% are correct otherwise data will be corrupted. 
+		
+		%ColNumber% example:
+			<SelectQuery>SELECT [ID], [Description] FROM [luList]</SelectQuery>
+			<InsertQuery>INSERT INTO [luList] ([Description]) VALUES (%3%)</InsertQuery>
+			<UpdateQuery>UPDATE [luList] SET [Description]=%3% WHERE [ID]=%2%</UpdateQuery>
+			<DeleteQuery>DELETE FROM [luList] WHERE [ID]=%2%</DeleteQuery>
+		
+-->
+<LookupListCollection>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Strategic Plans</ListName>
+    <ListDescription>A list of sStrategic Plans</ListDescription>
+    <SelectQuery>SELECT [StrategicPlanID], [StrategicPlan] FROM [luFACTStrategicPlans]</SelectQuery>
+    <InsertQuery>INSERT INTO [luFACTStrategicPlans] ([StrategicPlan]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luFACTStrategicPlans] SET [StrategicPlan]=%3% WHERE [StrategicPlanID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luFACTStrategicPlans] WHERE [StrategicPlanID]=%2%</DeleteQuery>
+    <HiddenColumns>StrategicPlanID</HiddenColumns>
+    <NonEditableColumns>StrategicPlanID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>HealthCentre Types</ListName>
+    <ListDescription>A list of HealthCentre Types</ListDescription>
+    <SelectQuery>SELECT [HealthCenterTypeID], [Description] FROM [luHealthCenterTypes]</SelectQuery>
+    <InsertQuery>INSERT INTO [luHealthCenterTypes] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luHealthCenterTypes] SET [Description]=%3% WHERE [HealthCenterTypeID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luHealthCenterTypes] WHERE [HealthCenterTypeID]=%2%</DeleteQuery>
+    <HiddenColumns>HealthCenterTypeID</HiddenColumns>
+    <NonEditableColumns>HealthCenterTypeID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Organizational Pillars</ListName>
+    <ListDescription>A list of Organizational Pillars</ListDescription>
+    <SelectQuery>SELECT [PillarID], [Pillar] FROM [luFACTPillars]</SelectQuery>
+    <InsertQuery>INSERT INTO [luFACTPillars] ([Pillar]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luFACTPillars] SET [Pillar]=%3% WHERE [PillarID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luFACTPillars] WHERE [PillarID]=%2%</DeleteQuery>
+    <HiddenColumns>PillarID</HiddenColumns>
+    <NonEditableColumns>PillarID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Strategic Objectives</ListName>
+    <ListDescription>A list of Strategic Objectives</ListDescription>
+    <SelectQuery>SELECT [StrategicObjectiveID], [StrategicObjective] FROM [luFACTStrategicObjectives]</SelectQuery>
+    <InsertQuery>INSERT INTO [luFACTStrategicObjectives] ([StrategicObjective]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luFACTStrategicObjectives] SET [StrategicObjective]=%3% WHERE [StrategicObjectiveID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luFACTStrategicObjectives] WHERE [StrategicObjectiveID]=%2%</DeleteQuery>
+    <HiddenColumns>StrategicObjectiveID</HiddenColumns>
+    <NonEditableColumns>StrategicObjectiveID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Strategic Activities</ListName>
+    <ListDescription>A list of Strategic Activities</ListDescription>
+    <SelectQuery>SELECT [StrategicActivityID], [StrategicActivity] FROM [luFACTStrategicActivities]</SelectQuery>
+    <InsertQuery>INSERT INTO [luFACTStrategicActivities] ([StrategicActivity]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luFACTStrategicActivities] SET [StrategicActivity]=%3% WHERE [StrategicActivityID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luFACTStrategicActivities] WHERE [StrategicActivityID]=%2%</DeleteQuery>
+    <HiddenColumns>StrategicActivityID</HiddenColumns>
+    <NonEditableColumns>StrategicActivityID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Quarters</ListName>
+    <ListDescription>A list of Quarters</ListDescription>
+    <SelectQuery>SELECT [FACTQuarterID], [FACTQuarter] FROM [luFACTQuarters]</SelectQuery>
+    <InsertQuery>INSERT INTO [luFACTQuarters] ([FACTQuarter]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luFACTQuarters] SET [FACTQuarter]=%3% WHERE [FACTQuarterID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luFACTQuarters] WHERE [FACTQuarterID]=%2%</DeleteQuery>
+    <HiddenColumns>FACTQuarterID</HiddenColumns>
+    <NonEditableColumns>FACTQuarterID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Annual Plan Activities</ListName>
+    <ListDescription>A list of Annual Plan Activities</ListDescription>
+    <SelectQuery>SELECT [AnnualPlanActivityID], [AnnualPlanActivity] FROM [luFACTAnnualPlanActivities]</SelectQuery>
+    <InsertQuery>INSERT INTO [luFACTAnnualPlanActivities] ([AnnualPlanActivity]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luFACTAnnualPlanActivities] SET [AnnualPlanActivity]=%3% WHERE [AnnualPlanActivityID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luFACTAnnualPlanActivities] WHERE [AnnualPlanActivityID]=%2%</DeleteQuery>
+    <HiddenColumns>AnnualPlanActivityID</HiddenColumns>
+    <NonEditableColumns>AnnualPlanActivityID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Quarterly Plan Activities</ListName>
+    <ListDescription>A list of Quarterly Plan Activities</ListDescription>
+    <SelectQuery>SELECT [QuarterlyPlanActivityID], [QuarterlyPlanActivity] FROM [luFACTQuarterlyPlanActivities]</SelectQuery>
+    <InsertQuery>INSERT INTO [luFACTQuarterlyPlanActivities] ([QuarterlyPlanActivity]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luFACTQuarterlyPlanActivities] SET [QuarterlyPlanActivity]=%3% WHERE [QuarterlyPlanActivityID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luFACTQuarterlyPlanActivities] WHERE [QuarterlyPlanActivityID]=%2%</DeleteQuery>
+    <HiddenColumns>QuarterlyPlanActivityID</HiddenColumns>
+    <NonEditableColumns>QuarterlyPlanActivityID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Monthly Plan Activities</ListName>
+    <ListDescription>A list of Monthly Plan Activities</ListDescription>
+    <SelectQuery>SELECT [MonthlyPlanActivityID], [MonthlyPlanActivity] FROM [luFACTMonthlyPlanActivities]</SelectQuery>
+    <InsertQuery>INSERT INTO [luFACTMonthlyPlanActivities] ([MonthlyPlanActivity]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luFACTMonthlyPlanActivities] SET [MonthlyPlanActivity]=%3% WHERE [MonthlyPlanActivityID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luFACTMonthlyPlanActivities] WHERE [MonthlyPlanActivityID]=%2%</DeleteQuery>
+    <HiddenColumns>MonthlyPlanActivityID</HiddenColumns>
+    <NonEditableColumns>MonthlyPlanActivityID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Project Activities</ListName>
+    <ListDescription>A list of Project Activities.</ListDescription>
+    <SelectQuery>SELECT [ActivityID],[ActivityInShort], [Description] FROM [tblActivities] ORDER BY [ActivityID]</SelectQuery>
+    <InsertQuery>INSERT INTO [tblActivities] ([ActivityInShort],[Description]) VALUES (%3%,%4%)</InsertQuery>
+    <UpdateQuery>UPDATE [tblActivities] SET [ActivityInShort]=%3% ,[Description]=%4% WHERE [ActivityID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [tblActivities] WHERE [ActivityID]=%2%</DeleteQuery>
+    <HiddenColumns>ActivityID</HiddenColumns>
+    <NonEditableColumns>ActivityID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+ <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Document Object Types</ListName>
+    <ListDescription>A list of document object types.</ListDescription>
+    <SelectQuery>SELECT [ObjectTypeID], [Description] FROM [luDocumentObjectTypes]</SelectQuery>
+    <InsertQuery>INSERT INTO [luDocumentObjectTypes] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luDocumentObjectTypes] SET [Description]=%3% WHERE [ObjectTypeID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luDocumentObjectTypes] WHERE [ObjectTypeID]=%2%</DeleteQuery>
+    <HiddenColumns>ObjectTypeID</HiddenColumns>
+    <NonEditableColumns>ObjectTypeID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>0</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Priority Needs</ListName>
+    <ListDescription>A list of priority needs.</ListDescription>
+    <SelectQuery>SELECT [NeedID], [Description] FROM [luNeeds]</SelectQuery>
+    <InsertQuery>INSERT INTO [luNeeds] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luNeeds] SET [Description]=%3% WHERE [NeedID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luNeeds] WHERE [NeedID]=%2%</DeleteQuery>
+    <HiddenColumns>NeedID</HiddenColumns>
+    <NonEditableColumns>NeedID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Asset Types</ListName>
+    <ListDescription>A list of asset types.</ListDescription>
+    <SelectQuery>SELECT [AssetTypeID], [Description] FROM [luAssetTypes]</SelectQuery>
+    <InsertQuery>INSERT INTO [luAssetTypes] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luAssetTypes] SET [Description]=%3% WHERE [AssetTypeID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luAssetTypes] WHERE [AssetTypeID]=%2%</DeleteQuery>
+    <HiddenColumns>AssetTypeID</HiddenColumns>
+    <NonEditableColumns>AssetTypeID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Beneficiary Types</ListName>
+    <ListDescription>A list of Beneficiary types.</ListDescription>
+    <SelectQuery>SELECT [BeneficiaryTypeID], [Description] FROM [luBeneficiaryType]</SelectQuery>
+    <InsertQuery>INSERT INTO [luBeneficiaryType] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luBeneficiaryType] SET [Description]=%3% WHERE [BeneficiaryTypeID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luBeneficiaryType] WHERE [BeneficiaryTypeID]=%2%</DeleteQuery>
+    <HiddenColumns>BeneficiaryTypeID</HiddenColumns>
+    <NonEditableColumns>BeneficiaryTypeID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Commodities</ListName>
+    <ListDescription>A list of Commodities.</ListDescription>
+    <SelectQuery>SELECT [CommodityID], [Description] FROM [luCommodities]</SelectQuery>
+    <InsertQuery>INSERT INTO [luCommodities] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luCommodities] SET [Description]=%3% WHERE [CommodityID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luCommodities] WHERE [CommodityID]=%2%</DeleteQuery>
+    <HiddenColumns>CommodityID</HiddenColumns>
+    <NonEditableColumns>CommodityID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Health Status</ListName>
+    <ListDescription>A list of Health Statuses.</ListDescription>
+    <SelectQuery>SELECT [ObjectID], [Description] FROM [tblHealthStatus]</SelectQuery>
+    <InsertQuery>INSERT INTO [tblHealthStatus] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [tblHealthStatus] SET [Description]=%3% WHERE [ObjectID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [tblHealthStatus] WHERE [ObjectID]=%2%</DeleteQuery>
+    <HiddenColumns>ObjectID</HiddenColumns>
+    <NonEditableColumns>ObjectID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Disability Status</ListName>
+    <ListDescription>A list of Disability Statuses.</ListDescription>
+    <SelectQuery>SELECT [ObjectID], [Description] FROM [tblDisabilityStatus]</SelectQuery>
+    <InsertQuery>INSERT INTO [tblDisabilityStatus] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [tblDisabilityStatus] SET [Description]=%3% WHERE [ObjectID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [tblDisabilityStatus] WHERE [ObjectID]=%2%</DeleteQuery>
+    <HiddenColumns>ObjectID</HiddenColumns>
+    <NonEditableColumns>ObjectID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Disability</ListName>
+    <ListDescription>A list of Disabilities.</ListDescription>
+    <SelectQuery>SELECT [ObjectID], [Description] FROM [tblDisability]</SelectQuery>
+    <InsertQuery>INSERT INTO [tblDisability] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [tblDisability] SET [Description]=%3% WHERE [ObjectID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [tblDisability] WHERE [ObjectID]=%2%</DeleteQuery>
+    <HiddenColumns>ObjectID</HiddenColumns>
+    <NonEditableColumns>ObjectID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Education Level</ListName>
+    <ListDescription>A list of Education Levels.</ListDescription>
+    <SelectQuery>SELECT [ObjectID], [Description] FROM [tblLevelOfEducation]</SelectQuery>
+    <InsertQuery>INSERT INTO [tblLevelOfEducation] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [tblLevelOfEducation] SET [Description]=%3% WHERE [ObjectID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [tblLevelOfEducation] WHERE [ObjectID]=%2%</DeleteQuery>
+    <HiddenColumns>ObjectID</HiddenColumns>
+    <NonEditableColumns>ObjectID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Income Regularity</ListName>
+    <ListDescription>Income Regularity.</ListDescription>
+    <SelectQuery>SELECT [ObjectID], [Description] FROM [tblRegularity]</SelectQuery>
+    <InsertQuery>INSERT INTO [tblRegularity] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [tblRegularity] SET [Description]=%3% WHERE [ObjectID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [tblRegularity] WHERE [ObjectID]=%2%</DeleteQuery>
+    <HiddenColumns>ObjectID</HiddenColumns>
+    <NonEditableColumns>ObjectID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Orphanhood</ListName>
+    <ListDescription>A list of Orphanhoods.</ListDescription>
+    <SelectQuery>SELECT [ObjectID], [Description] FROM [tblOrphanhood]</SelectQuery>
+    <InsertQuery>INSERT INTO [tblOrphanhood] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [tblOrphanhood] SET [Description]=%3% WHERE [ObjectID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [tblOrphanhood] WHERE [ObjectID]=%2%</DeleteQuery>
+    <HiddenColumns>ObjectID</HiddenColumns>
+    <NonEditableColumns>ObjectID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Income Sources</ListName>
+    <ListDescription>A list of Sources of Income.</ListDescription>
+    <SelectQuery>SELECT [ObjectID], [Description] FROM [tblSourceOfIncome]</SelectQuery>
+    <InsertQuery>INSERT INTO [tblSourceOfIncome] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [tblSourceOfIncome] SET [Description]=%3% WHERE [ObjectID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [tblSourceOfIncome] WHERE [ObjectID]=%2%</DeleteQuery>
+    <HiddenColumns>ObjectID</HiddenColumns>
+    <NonEditableColumns>ObjectID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Health Conditions</ListName>
+    <ListDescription>A list of Health Conditions.</ListDescription>
+    <SelectQuery>SELECT [ObjectID], [Description] FROM [tblCondition]</SelectQuery>
+    <InsertQuery>INSERT INTO [tblCondition] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [tblCondition] SET [Description]=%3% WHERE [ObjectID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [tblCondition] WHERE [ObjectID]=%2%</DeleteQuery>
+    <HiddenColumns>ObjectID</HiddenColumns>
+    <NonEditableColumns>ObjectID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>School Attendance</ListName>
+    <ListDescription>School Attendance Regularity.</ListDescription>
+    <SelectQuery>SELECT [ObjectID], [Description] FROM [tblAttendance]</SelectQuery>
+    <InsertQuery>INSERT INTO [tblAttendance] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [tblAttendance] SET [Description]=%3% WHERE [ObjectID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [tblAttendance] WHERE [ObjectID]=%2%</DeleteQuery>
+    <HiddenColumns>ObjectID</HiddenColumns>
+    <NonEditableColumns>ObjectID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Food Source</ListName>
+    <ListDescription>Source of Food List.</ListDescription>
+    <SelectQuery>SELECT [SourceOfFoodID], [Description] FROM [tblSourceOfFood]</SelectQuery>
+    <InsertQuery>INSERT INTO [tblSourceOfFood] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [tblSourceOfFood] SET [Description]=%3% WHERE [SourceOfFoodID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [tblSourceOfFood] WHERE [SourceOfFoodID]=%2%</DeleteQuery>
+    <HiddenColumns>SourceOfFoodID</HiddenColumns>
+    <NonEditableColumns>SourceOfFoodID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>House Condition</ListName>
+    <ListDescription>Condition of House.</ListDescription>
+    <SelectQuery>SELECT [ConditionOfHouseID], [Description] FROM [luConditionOfHouse]</SelectQuery>
+    <InsertQuery>INSERT INTO [luConditionOfHouse] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luConditionOfHouse] SET [Description]=%3% WHERE [ConditionOfHouseID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luConditionOfHouse] WHERE [ConditionOfHouseID]=%2%</DeleteQuery>
+    <HiddenColumns>ConditionOfHouseID</HiddenColumns>
+    <NonEditableColumns>ConditionOfHouseID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Tenure</ListName>
+    <ListDescription>Tenure</ListDescription>
+    <SelectQuery>SELECT [TenureID], [Description] FROM [luTenure]</SelectQuery>
+    <InsertQuery>INSERT INTO [luTenure] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luTenure] SET [Description]=%3% WHERE [TenureID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luTenure] WHERE [TenureID]=%2%</DeleteQuery>
+    <HiddenColumns>TenureID</HiddenColumns>
+    <NonEditableColumns>TenureID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Wealth Rank</ListName>
+    <ListDescription>Wealth Rank</ListDescription>
+    <SelectQuery>SELECT [WealthRankID], [Description] FROM [luWealthRanks]</SelectQuery>
+    <InsertQuery>INSERT INTO [luWealthRanks] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luWealthRanks] SET [Description]=%3% WHERE [WealthRankID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luWealthRanks] WHERE [WealthRankID]=%2%</DeleteQuery>
+    <HiddenColumns>WealthRankID</HiddenColumns>
+    <NonEditableColumns>WealthRankID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Water Source</ListName>
+    <ListDescription>Source of Water</ListDescription>
+    <SelectQuery>SELECT [SourceOfWaterID], [Description] FROM [luSourceOfWater]</SelectQuery>
+    <InsertQuery>INSERT INTO [luSourceOfWater] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luSourceOfWater] SET [Description]=%3% WHERE [SourceOfWaterID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luSourceOfWater] WHERE [SourceOfWaterID]=%2%</DeleteQuery>
+    <HiddenColumns>SourceOfWaterID</HiddenColumns>
+    <NonEditableColumns>SourceOfWaterID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Toilet Type</ListName>
+    <ListDescription>Type of Toilet</ListDescription>
+    <SelectQuery>SELECT [TypeOfToiletID], [Description] FROM [luTypesOfToilet]</SelectQuery>
+    <InsertQuery>INSERT INTO [luTypesOfToilet] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luTypesOfToilet] SET [Description]=%3% WHERE [TypeOfToiletID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luTypesOfToilet] WHERE [TypeOfToiletID]=%2%</DeleteQuery>
+    <HiddenColumns>TypeOfToiletID</HiddenColumns>
+    <NonEditableColumns>TypeOfToiletID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Assets</ListName>
+    <ListDescription>List of Assets</ListDescription>
+    <SelectQuery>SELECT [AssetID], [Description] FROM [tblAssets]</SelectQuery>
+    <InsertQuery>INSERT INTO [tblAssets] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [tblAssets] SET [Description]=%3% WHERE [AssetID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [tblAssets] WHERE [AssetID]=%2%</DeleteQuery>
+    <HiddenColumns>AssetID</HiddenColumns>
+    <NonEditableColumns>AssetID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Expenditure Items</ListName>
+    <ListDescription>List of Expenditure Items</ListDescription>
+    <SelectQuery>SELECT [ExpenditureItemID], [Description] FROM [luExpenditureItems]</SelectQuery>
+    <InsertQuery>INSERT INTO [luExpenditureItems] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luExpenditureItems] SET [Description]=%3% WHERE [ExpenditureItemID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luExpenditureItems] WHERE [ExpenditureItemID]=%2%</DeleteQuery>
+    <HiddenColumns>ExpenditureItemID</HiddenColumns>
+    <NonEditableColumns>ExpenditureItemID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Debt Items</ListName>
+    <ListDescription>List of Debt Items</ListDescription>
+    <SelectQuery>SELECT [DebtItemID], [Description] FROM [luDebtItems]</SelectQuery>
+    <InsertQuery>INSERT INTO [luDebtItems] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luDebtItems] SET [Description]=%3% WHERE [DebtItemID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luDebtItems] WHERE [DebtItemID]=%2%</DeleteQuery>
+    <HiddenColumns>DebtItemID</HiddenColumns>
+    <NonEditableColumns>DebtItemID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Project Objectives</ListName>
+    <ListDescription>List of Project Objectives</ListDescription>
+    <SelectQuery>SELECT [ObjectiveID], [Description] FROM [tblObjectives]</SelectQuery>
+    <InsertQuery>INSERT INTO [tblObjectives] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [tblObjectives] SET [Description]=%3% WHERE [ObjectiveID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [tblObjectives] WHERE [ObjectiveID]=%2%</DeleteQuery>
+    <HiddenColumns>ObjectiveID</HiddenColumns>
+    <NonEditableColumns>ObjectiveID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Project Outcomes</ListName>
+    <ListDescription>List of Project Outcomes</ListDescription>
+    <SelectQuery>SELECT [OutcomeID], [Description] FROM [tblOutcomes]</SelectQuery>
+    <InsertQuery>INSERT INTO [tblOutcomes] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [tblOutcomes] SET [Description]=%3% WHERE [OutcomeID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [tblOutcomes] WHERE [OutcomeID]=%2%</DeleteQuery>
+    <HiddenColumns>OutcomeID</HiddenColumns>
+    <NonEditableColumns>OutcomeID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Project Outputs</ListName>
+    <ListDescription>List of Project Outputs</ListDescription>
+    <SelectQuery>SELECT [OutputID], [Description] FROM [tblOutputs]</SelectQuery>
+    <InsertQuery>INSERT INTO [tblOutputs] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [tblOutputs] SET [Description]=%3% WHERE [OutputID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [tblOutputs] WHERE [OutputID]=%2%</DeleteQuery>
+    <HiddenColumns>OutputID</HiddenColumns>
+    <NonEditableColumns>OutputID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Relationships</ListName>
+    <ListDescription>List of Relationships</ListDescription>
+    <SelectQuery>SELECT [RelationshipID], [Description] FROM [luRelationships]</SelectQuery>
+    <InsertQuery>INSERT INTO [luRelationships] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luRelationships] SET [Description]=%3% WHERE [RelationshipID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luRelationships] WHERE [RelationshipID]=%2%</DeleteQuery>
+    <HiddenColumns>RelationshipID</HiddenColumns>
+    <NonEditableColumns>RelationshipID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+   <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Training Types</ListName>
+    <ListDescription>List of Types of Training</ListDescription>
+    <SelectQuery>SELECT [TrainingTypeID], [Description] FROM [luTrainingTypes]</SelectQuery>
+    <InsertQuery>INSERT INTO [luTrainingTypes] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luTrainingTypes] SET [Description]=%3% WHERE [TrainingTypeID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luTrainingTypes] WHERE [TrainingTypeID]=%2%</DeleteQuery>
+    <HiddenColumns>TrainingTypeID</HiddenColumns>
+    <NonEditableColumns>TrainingTypeID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Group Types</ListName>
+    <ListDescription>List of Types of Groups</ListDescription>
+    <SelectQuery>SELECT [GroupTypeID], [Description] FROM [luGroupTypes]</SelectQuery>
+    <InsertQuery>INSERT INTO [luGroupTypes] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luGroupTypes] SET [Description]=%3% WHERE [GroupTypeID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luGroupTypes] WHERE [GroupTypeID]=%2%</DeleteQuery>
+    <HiddenColumns>GroupTypeID</HiddenColumns>
+    <NonEditableColumns>GroupTypeID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Training Periods</ListName>
+    <ListDescription>List of Training Periods</ListDescription>
+    <SelectQuery>SELECT [PeriodID], [Description] FROM [luPeriod]</SelectQuery>
+    <InsertQuery>INSERT INTO [luPeriod] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luPeriod] SET [Description]=%3% WHERE [PeriodID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luPeriod] WHERE [PeriodID]=%2%</DeleteQuery>
+    <HiddenColumns>PeriodID</HiddenColumns>
+    <NonEditableColumns>PeriodID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Departments</ListName>
+    <ListDescription>List of Departments</ListDescription>
+    <SelectQuery>SELECT [DepartmentID], [Description] FROM [luDepartments]</SelectQuery>
+    <InsertQuery>INSERT INTO [luDepartments] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luDepartments] SET [Description]=%3% WHERE [DepartmentID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luDepartments] WHERE [DepartmentID]=%2%</DeleteQuery>
+    <HiddenColumns>DepartmentID</HiddenColumns>
+    <NonEditableColumns>DepartmentID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Training Test Papers</ListName>
+    <ListDescription>List of Training Exam Papers</ListDescription>
+    <SelectQuery>SELECT [PaperID], [Description] FROM [luPaper]</SelectQuery>
+    <InsertQuery>INSERT INTO [luPaper] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luPaper] SET [Description]=%3% WHERE [PaperID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luPaper] WHERE [PaperID]=%2%</DeleteQuery>
+    <HiddenColumns>PaperID</HiddenColumns>
+    <NonEditableColumns>PaperID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Years</ListName>
+    <ListDescription>List of Years</ListDescription>
+    <SelectQuery>SELECT [YearID], [Description] FROM [luYear]</SelectQuery>
+    <InsertQuery>INSERT INTO [luYear] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luYear] SET [Description]=%3% WHERE [YearID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luYear] WHERE [YearID]=%2%</DeleteQuery>
+    <HiddenColumns>YearID</HiddenColumns>
+    <NonEditableColumns>YearID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Organization Types</ListName>
+    <ListDescription>List of Types of Organizations</ListDescription>
+    <SelectQuery>SELECT [OrganizationTypeID], [Description] FROM [luOrganizationTypes]</SelectQuery>
+    <InsertQuery>INSERT INTO [luOrganizationTypes] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luOrganizationTypes] SET [Description]=%3% WHERE [OrganizationTypeID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luOrganizationTypes] WHERE [OrganizationTypeID]=%2%</DeleteQuery>
+    <HiddenColumns>OrganizationTypeID</HiddenColumns>
+    <NonEditableColumns>OrganizationTypeID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Files Types</ListName>
+    <ListDescription>List of Types of Project Files</ListDescription>
+    <SelectQuery>SELECT [FileTypeID], [Description] FROM [luFileTypes]</SelectQuery>
+    <InsertQuery>INSERT INTO [luFileTypes] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luFileTypes] SET [Description]=%3% WHERE [FileTypeID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luFileTypes] WHERE [FileTypeID]=%2%</DeleteQuery>
+    <HiddenColumns>FileTypeID</HiddenColumns>
+    <NonEditableColumns>FileTypeID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Staff Positions</ListName>
+    <ListDescription>Staff Positions</ListDescription>
+    <SelectQuery>SELECT [PositionID], [Description] FROM [luStaffPosition]</SelectQuery>
+    <InsertQuery>INSERT INTO [luStaffPosition] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luStaffPosition] SET [Description]=%3% WHERE [PositionID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luStaffPosition] WHERE [PositionID]=%2%</DeleteQuery>
+    <HiddenColumns>PositionID</HiddenColumns>
+    <NonEditableColumns>PositionID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Titles</ListName>
+    <ListDescription>List of People's Title</ListDescription>
+    <SelectQuery>SELECT [TitleID], [TitleName] FROM [luTitles]</SelectQuery>
+    <InsertQuery>INSERT INTO [luTitles] ([TitleName]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luTitles] SET [TitleName]=%3% WHERE [TitleID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luTitles] WHERE [TitleID]=%2%</DeleteQuery>
+    <HiddenColumns>TitleID</HiddenColumns>
+    <NonEditableColumns>TitleID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+ <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Units of Measurement</ListName>
+    <ListDescription>List of Units of Measurement</ListDescription>
+    <SelectQuery>SELECT [UnitOfMeasurementID], [Description] FROM [luUnitOfMeasurement]</SelectQuery>
+    <InsertQuery>INSERT INTO [luUnitOfMeasurement] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luUnitOfMeasurement] SET [Description]=%3% WHERE [UnitOfMeasurementID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luUnitOfMeasurement] WHERE [UnitOfMeasurementID]=%2%</DeleteQuery>
+    <HiddenColumns>UnitOfMeasurementID</HiddenColumns>
+    <NonEditableColumns>UnitOfMeasurementID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Data Sources</ListName>
+    <ListDescription>List of Data Sources</ListDescription>
+    <SelectQuery>SELECT [DataSourceID], [Description] FROM [luDataSource]</SelectQuery>
+    <InsertQuery>INSERT INTO [luDataSource] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luDataSource] SET [Description]=%3% WHERE [DataSourceID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luDataSource] WHERE [DataSourceID]=%2%</DeleteQuery>
+    <HiddenColumns>DataSourceID</HiddenColumns>
+    <NonEditableColumns>DataSourceID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Data Collection Frequencies</ListName>
+    <ListDescription>List of Data Collection Frequencies</ListDescription>
+    <SelectQuery>SELECT [DataCollectionFrequencyID], [Description] FROM [luDataCollectionFrequency]</SelectQuery>
+    <InsertQuery>INSERT INTO [luDataCollectionFrequency] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luDataCollectionFrequency] SET [Description]=%3% WHERE [DataCollectionFrequencyID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luDataCollectionFrequency] WHERE [DataCollectionFrequencyID]=%2%</DeleteQuery>
+    <HiddenColumns>DataCollectionFrequencyID</HiddenColumns>
+    <NonEditableColumns>DataCollectionFrequencyID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Tools</ListName>
+    <ListDescription>List of Tools</ListDescription>
+    <SelectQuery>SELECT [ToolID], [Description] FROM [luTools]</SelectQuery>
+    <InsertQuery>INSERT INTO [luTools] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luTools] SET [Description]=%3% WHERE [ToolID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luTools] WHERE [ToolID]=%2%</DeleteQuery>
+    <HiddenColumns>ToolID</HiddenColumns>
+    <NonEditableColumns>ToolID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Indicator Types</ListName>
+    <ListDescription>List of Indicator Types</ListDescription>
+    <SelectQuery>SELECT [IndicatorTypeID], [Description] FROM [luIndicatorType]</SelectQuery>
+    <InsertQuery>INSERT INTO [luIndicatorType] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luIndicatorType] SET [Description]=%3% WHERE [IndicatorTypeID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luIndicatorType] WHERE [IndicatorTypeID]=%2%</DeleteQuery>
+    <HiddenColumns>IndicatorTypeID</HiddenColumns>
+    <NonEditableColumns>IndicatorTypeID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+   <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Key Intervention Areas</ListName>
+    <ListDescription>List of Intervention Areas</ListDescription>
+    <SelectQuery>SELECT [KeyAreaID], [Description] FROM [luKeyAreas]</SelectQuery>
+    <InsertQuery>INSERT INTO [luKeyAreas] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luKeyAreas] SET [Description]=%3% WHERE [KeyAreaID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luKeyAreas] WHERE [KeyAreaID]=%2%</DeleteQuery>
+    <HiddenColumns>KeyAreaID</HiddenColumns>
+    <NonEditableColumns>KeyAreaID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+   <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Group Maturity Areas</ListName>
+    <ListDescription>List of Group Maturity Areas</ListDescription>
+    <SelectQuery>SELECT [MaturityAreaID], [Description] FROM [luMaturityArea]</SelectQuery>
+    <InsertQuery>INSERT INTO [luMaturityArea] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luMaturityArea] SET [Description]=%3% WHERE [MaturityAreaID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luMaturityArea] WHERE [MaturityAreaID]=%2%</DeleteQuery>
+    <HiddenColumns>MaturityAreaID</HiddenColumns>
+    <NonEditableColumns>MaturityAreaID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+   <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Water Sources</ListName>
+    <ListDescription>List of Sources of Water</ListDescription>
+    <SelectQuery>SELECT [SourceOfWaterID], [Description] FROM [luSourceOfWater]</SelectQuery>
+    <InsertQuery>INSERT INTO [luSourceOfWater] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luSourceOfWater] SET [Description]=%3% WHERE [SourceOfWaterID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luSourceOfWater] WHERE [SourceOfWaterID]=%2%</DeleteQuery>
+    <HiddenColumns>SourceOfWaterID</HiddenColumns>
+    <NonEditableColumns>SourceOfWaterID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+   <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>User Groups</ListName>
+    <ListDescription>List of User Groups</ListDescription>
+    <SelectQuery>SELECT [UserGroupID], [Description] FROM [luUserGroups]</SelectQuery>
+    <InsertQuery>INSERT INTO [luUserGroups] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luUserGroups] SET [Description]=%3% WHERE [UserGroupID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luUserGroups] WHERE [UserGroupID]=%2%</DeleteQuery>
+    <HiddenColumns>UserGroupID</HiddenColumns>
+    <NonEditableColumns>UserGroupID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+ <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Supplier Categories</ListName>
+    <ListDescription>A list of Supplier Categories</ListDescription>
+    <SelectQuery>SELECT [SupplierCategoryID], [Description] FROM luSupplierCategory</SelectQuery>
+    <InsertQuery>INSERT INTO luSupplierCategory ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE luSupplierCategory SET [Description]=%3% WHERE [SupplierCategoryID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM luSupplierCategory WHERE [SupplierCategoryID]=%2%</DeleteQuery>
+    <HiddenColumns>SupplierCategoryID</HiddenColumns>
+    <NonEditableColumns>SupplierCategoryID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Type of Business</ListName>
+    <ListDescription>A list of Business Types</ListDescription>
+    <SelectQuery>SELECT [TypeOfBusinessID], [Description] FROM luTypeOfBusiness</SelectQuery>
+    <InsertQuery>INSERT INTO luTypeOfBusiness ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE luTypeOfBusiness SET [Description]=%3% WHERE [TypeOfBusinessID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM luTypeOfBusiness WHERE [TypeOfBusinessID]=%2%</DeleteQuery>
+    <HiddenColumns>TypeOfBusinessID</HiddenColumns>
+    <NonEditableColumns>TypeOfBusinessID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Languages</ListName>
+    <ListDescription>A list of Languages</ListDescription>
+    <SelectQuery>SELECT [LanguageID], [Description] FROM luLanguages</SelectQuery>
+    <InsertQuery>INSERT INTO luLanguages ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE luLanguages SET [Description]=%3% WHERE [LanguageID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM luLanguages WHERE [LanguageID]=%2%</DeleteQuery>
+    <HiddenColumns>LanguageID</HiddenColumns>
+    <NonEditableColumns>LanguageID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Commodity Units</ListName>
+    <ListDescription>List of Commodity Units</ListDescription>
+    <SelectQuery>SELECT [CommodityUnitID], [Description] FROM luCommodityUnits</SelectQuery>
+    <InsertQuery>INSERT INTO luCommodityUnits ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE luCommodityUnits SET [Description]=%3% WHERE [CommodityUnitID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM luCommodityUnits WHERE [CommodityUnitID]=%2%</DeleteQuery>
+    <HiddenColumns>CommodityUnitID</HiddenColumns>
+    <NonEditableColumns>CommodityUnitID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>School Infrastructure Categories </ListName>
+    <ListDescription>List of School Infrastructure Categories</ListDescription>
+    <SelectQuery>SELECT [SchoolInfrastructureCategorID], [Description] FROM luSchoolInfrastructureCategories</SelectQuery>
+    <InsertQuery>INSERT INTO luSchoolInfrastructureCategories ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE luSchoolInfrastructureCategories SET [Description]=%3% WHERE [SchoolInfrastructureCategorID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM luSchoolInfrastructureCategories WHERE [SchoolInfrastructureCategorID]=%2%</DeleteQuery>
+    <HiddenColumns>SchoolInfrastructureCategorID</HiddenColumns>
+    <NonEditableColumns>SchoolInfrastructureCategorID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Indicator Disaggregation Labels</ListName>
+    <ListDescription>List of Indicator Disaggregation Labels</ListDescription>
+    <SelectQuery>SELECT [IndicatorDisaggregationLabelID] , [Description] FROM [luIndicatorDisaggregationLabels]</SelectQuery>
+    <InsertQuery>INSERT INTO [luIndicatorDisaggregationLabels] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luIndicatorDisaggregationLabels] SET [Description]=%3% WHERE [IndicatorDisaggregationLabelID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luIndicatorDisaggregationLabels] WHERE [IndicatorDisaggregationLabelID]=%2%</DeleteQuery>
+    <HiddenColumns>IndicatorDisaggregationLabelID</HiddenColumns>
+    <NonEditableColumns>IndicatorDisaggregationLabelID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Indicator Disaggregation Label Values</ListName>
+    <ListDescription>A list of IndicatorSegregationLabelValues.</ListDescription>
+    <SelectQuery>SELECT [IndicatorDisaggregationLabelValueID], [IndicatorDisaggregationLabelID] ,  [Description] FROM [luIndicatorDisaggregationLabelValues]</SelectQuery>
+    <InsertQuery>INSERT INTO [luIndicatorDisaggregationLabelValues] ([IndicatorDisaggregationLabelID],[Description]) VALUES (%3%,%4%)</InsertQuery>
+    <UpdateQuery>UPDATE [luIndicatorDisaggregationLabelValues] SET [IndicatorDisaggregationLabelID]=%3% ,[Description]=%4% WHERE [IndicatorDisaggregationLabelValueID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luIndicatorDisaggregationLabelValues] WHERE [IndicatorDisaggregationLabelValueID]=%2%</DeleteQuery>
+    <HiddenColumns>IndicatorDisaggregationLabelValueID</HiddenColumns>
+    <NonEditableColumns>IndicatorDisaggregationLabelValueID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Other Commodity Stock Destinations</ListName>
+    <ListDescription>List of Commodity Stock Destinations</ListDescription>
+    <SelectQuery>SELECT [CommodityStockDestinationID] , [Description] FROM [luOtherCommodityStockDestinations]</SelectQuery>
+    <InsertQuery>INSERT INTO [luOtherCommodityStockDestinations] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luOtherCommodityStockDestinations] SET [Description]=%3% WHERE [CommodityStockDestinationID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luOtherCommodityStockDestinations] WHERE [CommodityStockDestinationID]=%2%</DeleteQuery>
+    <HiddenColumns>CommodityStockDestinationID</HiddenColumns>
+    <NonEditableColumns>CommodityStockDestinationID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Strategic Objectives</ListName>
+    <ListDescription>List of Strategic Objectives</ListDescription>
+    <SelectQuery>SELECT [StrategicObjectiveID], [Description] FROM [dbo].[luStrategicObjectives]</SelectQuery>
+    <InsertQuery>INSERT INTO [luStrategicObjectives] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luStrategicObjectives] SET [Description]=%3% WHERE [StrategicObjectiveID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luStrategicObjectives] WHERE [StrategicObjectiveID]=%2%</DeleteQuery>
+    <HiddenColumns>StrategicObjectiveID</HiddenColumns>
+    <NonEditableColumns>StrategicObjectiveID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Strategic Outcomes</ListName>
+    <ListDescription>List of Strategic Outcomes</ListDescription>
+    <SelectQuery>SELECT [StrategicOutcomeID], [Description] FROM [dbo].[luStrategicOutcomes]</SelectQuery>
+    <InsertQuery>INSERT INTO [luStrategicOutcomes] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luStrategicOutcomes] SET [Description]=%3% WHERE [StrategicOutcomeID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luStrategicOutcomes] WHERE [StrategicOutcomeID]=%2%</DeleteQuery>
+    <HiddenColumns>StrategicOutcomeID</HiddenColumns>
+    <NonEditableColumns>StrategicOutcomeID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Programme Areas</ListName>
+    <ListDescription>List of Programme Areas</ListDescription>
+    <SelectQuery>SELECT [ProgrammeAreaID], [Description] FROM [dbo].[luProgrammeAreas]</SelectQuery>
+    <InsertQuery>INSERT INTO [luProgrammeAreas] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luProgrammeAreas] SET [Description]=%3% WHERE [ProgrammeAreaID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luProgrammeAreas] WHERE [ProgrammeAreaID]=%2%</DeleteQuery>
+    <HiddenColumns>ProgrammeAreaID</HiddenColumns>
+    <NonEditableColumns>ProgrammeAreaID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+  <LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
+    <ListName>Strategy Level Activities</ListName>
+    <ListDescription>List of Strategy Level Activities</ListDescription>
+    <SelectQuery>SELECT [StrategyLevelActivityID], ActivityNumber, [Description] FROM [dbo].[luStrategyLevelActivities]</SelectQuery>
+    <InsertQuery>INSERT INTO [luStrategyLevelActivities] (ActivityNumber,[Description]) VALUES (%3%,%4%)</InsertQuery>
+    <UpdateQuery>UPDATE [luStrategyLevelActivities] SET  [ActivityNumber] =%3%,[Description]=%4% WHERE [StrategyLevelActivityID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luStrategyLevelActivities] WHERE [StrategyLevelActivityID]=%2%</DeleteQuery>
+    <HiddenColumns>StrategyLevelActivityID</HiddenColumns>
+    <NonEditableColumns>StrategyLevelActivityID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+</LookupListCollection>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

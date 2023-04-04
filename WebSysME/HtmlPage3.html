@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+
+    <link rel="Stylesheet" href="http://code.jquery.com/ui/1.10.3/themes/smoothness/jquery-ui.css">
+    <script src="http://code.jquery.com/jquery-1.9.1.js"></script>
+    <script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
+    <meta charset=utf-8 />
+    <title>JS Bin</title>
+
+    <style id="jsbin-css">
+
+    </style>
+</head>
+<body>
+    <label>field : </label><input type="text" value"test" />
+    <input id="trigger" type="button" value="Button">
+    <div id="dialogMessage" title="Finished Checking Your Service">
+        <p>JQuery UI popup message body</p>
+    </div>
+    <script>
+$(function(){
+  $('#dialogMessage').hide();
+  $("#dialogMessage").dialog({
+	  height: 240,
+	  width:500,
+	  modal: true,
+	  buttons: {
+		"New Tab": function() {
+		  OpenInNewTab('http://www.google.com');
+		  return false;
+		},
+		Cancel: function() {
+		  $(this).dialog( "close" );
+		}
+	  }
+  });
+  $("#dialogMessage").dialog("open");
+});
+$('#trigger').click(function() {
+   alert('Button Clicked');
+});
+
+function OpenInNewTab(url )
+{
+  var win=window.open(url, '_blank');
+  win.focus();
+}
+    </script>
+</body>
+</html>
