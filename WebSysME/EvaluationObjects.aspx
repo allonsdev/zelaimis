@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="EvaluationObjects.aspx.vb" Inherits="WebSysME.EvaluationObjects" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Evaluation Listing" Language="vb" AutoEventWireup="false" CodeBehind="EvaluationObjects.aspx.vb" Inherits="WebSysME.EvaluationObjects" MasterPageFile="~/Site.Master"%>
 
 
 <table cellpadding="4" cellspacing="0" border="0" style="width:100%;margin-left:2%"> 

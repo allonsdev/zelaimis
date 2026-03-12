@@ -267,7 +267,7 @@ Public Class IndicatorActivityDetailsControl
 
     Private Sub radIndicatorTracking_NeedDataSource(sender As Object, e As GridNeedDataSourceEventArgs) Handles radIndicatorTracking.NeedDataSource
 
-        radOutputActivity.DataSource = Session("IndTracking1")
+        radIndicatorTracking.DataSource = Session("IndTracking1")
 
     End Sub
 

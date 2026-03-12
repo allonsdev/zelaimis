@@ -10,6 +10,7 @@
         PVGeneralActivityAttendantsControl.Visible = False
         PVActivityFilesControl.Visible = False
         PVActivityParticipantsUploadControl.Visible = False
+        ActivityParticipantsCapturing.Visible = False
 
     End Sub
 
@@ -31,6 +32,13 @@
 
         HideControls()
         PVActivityParticipantsUploadControl.Visible = True
+
+    End Sub
+
+    Private Sub lnkParticipantsCapturing_Click(sender As Object, e As EventArgs) Handles lnkParticipantsCapturing.Click
+
+        HideControls()
+        ActivityParticipantsCapturing.Visible = True
 
     End Sub
 

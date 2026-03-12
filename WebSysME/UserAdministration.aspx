@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="UserAdministration.aspx.vb" Inherits="WebSysME.UserAdministration" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="User Administration" Language="vb" AutoEventWireup="false" CodeBehind="UserAdministration.aspx.vb" Inherits="WebSysME.UserAdministration" MasterPageFile="~/Site.Master"%>
 
 
 

@@ -48,7 +48,7 @@
             OnAppointmentCreated="RadScheduler1_AppointmentCreated" 
 			DataRecurrenceParentKeyField="RecurrenceParentID" DataReminderField="Reminder" 
 			DataSourceID="SqlDataSource1" DataStartField="Start" DataSubjectField="Subject" 
-			EnableDescriptionField="True" Height="" >
+			EnableDescriptionField="True" Height="" Skin="Metro" AppointmentStyleMode="Default">
 			<Reminders Enabled="True" />
                  <AdvancedForm Modal="true"></AdvancedForm>
                 <ResourceTypes>
@@ -84,9 +84,10 @@
                 </div>
             </AppointmentTemplate>
               <ResourceStyles>
-                <telerik:ResourceStyleMapping Type="User" Key="1" BackColor="YellowGreen"></telerik:ResourceStyleMapping>
-                <telerik:ResourceStyleMapping Type="User" Key="2" BackColor="Pink"></telerik:ResourceStyleMapping>
-                <telerik:ResourceStyleMapping Type="User" Key="3" BackColor="Azure"></telerik:ResourceStyleMapping>
+                <telerik:ResourceStyleMapping Type="User" Key="1" BackColor="#abd962"
+                                    BorderColor="#abd962"></telerik:ResourceStyleMapping>
+                <telerik:ResourceStyleMapping Type="User" Key="2" BorderColor="#25a0da"></telerik:ResourceStyleMapping>
+                <telerik:ResourceStyleMapping Type="User" Key="3" BorderColor="#25b0da"></telerik:ResourceStyleMapping>
             </ResourceStyles>
 		</telerik:RadScheduler>
     	<asp:SqlDataSource ID="SqlDataSource1" runat="server"

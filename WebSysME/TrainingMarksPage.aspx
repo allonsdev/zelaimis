@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="TrainingMarksPage.aspx.vb" Inherits="WebSysME.TrainingMarksPage" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Training Marks" Language="vb" AutoEventWireup="false" CodeBehind="TrainingMarksPage.aspx.vb" Inherits="WebSysME.TrainingMarksPage" MasterPageFile="~/Site.Master"%>
 
 <%@ Register Src="~/Controls/TrainingMarksDetailsControl.ascx" TagName="TrainingMarksControl" TagPrefix="uc1" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >

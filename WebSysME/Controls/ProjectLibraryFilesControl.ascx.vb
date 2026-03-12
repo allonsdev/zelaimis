@@ -102,7 +102,9 @@ Public Class ProjectLibraryFilesControl
 
                     fuFileUpload.SaveAs(Server.MapPath("~/FileUploads/") & FilePath)
 
-                    Save(FilePath, Ext)
+                    If Save(FilePath, Ext) Then
+
+                    End If
 
                 Catch ex As Exception
 
@@ -124,7 +126,29 @@ Public Class ProjectLibraryFilesControl
         End If
 
     End Sub
+    Private Function Map(docID) As Boolean
 
+        Dim objObjects As New BusinessLogic.DocumentObjects(CookiesWrapper.thisConnectionName, CookiesWrapper.thisUserID)
+
+        With objObjects
+
+            .ObjectTypeID = 5
+            .ObjectID = objUrlEncoder.Decrypt(Request.QueryString("id"))
+            .DocumentID = docID
+            .CreatedBy = CookiesWrapper.thisUserID
+
+            If Not .Save Then
+
+                log.Error("Error saving...")
+                Return False
+
+            End If
+
+        End With
+
+        Return True
+
+    End Function
     Public Function LoadFiles(ByVal FileID As Long) As Boolean
 
         Try
@@ -180,7 +204,7 @@ Public Class ProjectLibraryFilesControl
             With objFiles
 
                 .FileID = IIf(IsNumeric(txtFileID.Text), txtFileID.Text, 0)
-                .FileDate = radDate.SelectedDate
+                .FileDate = radDate.SelectedDate.Value.ToString("yyyy/MM/dd")
                 .FileTypeID = drpFileType.SelectedValue
                 .Title = txtTitle.Text
                 .Author = txtAuthor.Text
@@ -192,7 +216,13 @@ Public Class ProjectLibraryFilesControl
 
                 If .Save Then
 
-                    If Not IsNumeric(txtFileID.Text) OrElse Trim(txtFileID.Text) = 0 Then txtFileID.Text = .FileID
+
+
+                    If Not IsNumeric(txtFileID.Text) OrElse Trim(txtFileID.Text) = 0 Then
+                        txtFileID.Text = .FileID
+
+                        Map(.FileID)
+                    End If
 
                     If cbxApplySecurity.Checked Then
 
@@ -475,7 +505,6 @@ Public Class ProjectLibraryFilesControl
     End Sub
     Protected Sub cmdAddNewFile_Click(sender As Object, e As EventArgs) Handles cmdAddNewFile.Click
 
-        pnlFileListing.Visible = False
         pnlFileDetails.Visible = True
 
     End Sub
@@ -489,6 +518,11 @@ Public Class ProjectLibraryFilesControl
         pnlFileListing.Visible = True
         pnlFileDetails.Visible = False
 
+    End Sub
+
+    Public Sub PanelClose()
+        pnlFileDetails.Visible = False
+        pnlFileListing.Visible = True
     End Sub
 
 End Class

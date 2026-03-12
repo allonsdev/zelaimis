@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="RestrictedAccess.aspx.vb" Inherits="WebSysME.RestrictedAccess" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Restricted Access" Language="vb" AutoEventWireup="false" CodeBehind="RestrictedAccess.aspx.vb" Inherits="WebSysME.RestrictedAccess" MasterPageFile="~/Site.Master"%>
 
 <asp:Content ContentPlaceHolderID="ContentPlaceHolder1" runat="server" ID="Content1">
     

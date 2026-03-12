@@ -62,7 +62,7 @@ Public Class UserManager
 
     Private DefaultDateTime As DateTime = New DateTime(1754, 1, 1).ToUniversalTime()
 
-    Public Const MAXPASSWORDATTEMPTS As Long = 3
+    Public Const MAXPASSWORDATTEMPTS As Long = 10
 
     Private db As Database
     Private mConnectionName As String

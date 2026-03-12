@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="CommunityPage.aspx.vb" Inherits="WebSysME.CommunityPage" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" CodeBehind="CommunityPage.aspx.vb" Inherits="WebSysME.CommunityPage" MasterPageFile="~/Site.Master"%>
 
 <%@ Register Src="~/Controls/CommunityDetailsControl.ascx" TagName="CommunityControl" TagPrefix="uc1" %>
 <asp:Content ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >

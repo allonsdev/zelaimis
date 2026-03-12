@@ -41,7 +41,8 @@ Public Class Beneficiary
     Protected mSectionID As Long
     Protected mDistrictID As Long
     Protected mWardID As Long
-
+    Protected mEmailAddress As String
+    Protected mAgeCategory As String
     Protected db As Database 
     Protected mConnectionName As String 
     Protected mObjectUserID As Long
@@ -326,12 +327,20 @@ Public Class Beneficiary
         End Set
     End Property
 
-    Public  Property NationlIDNo() As string
+    Public Property NationlIDNo() As String
         Get
-		return mNationlIDNo
+            Return mNationlIDNo
         End Get
-        Set(ByVal value As string)
-		mNationlIDNo = value
+        Set(ByVal value As String)
+            mNationlIDNo = value
+        End Set
+    End Property
+    Public Property AgeCategory() As String
+        Get
+            Return mAgeCategory
+        End Get
+        Set(ByVal value As String)
+            mAgeCategory = value
         End Set
     End Property
 
@@ -459,6 +468,15 @@ Public Class Beneficiary
         End Set
 
     End Property
+    Public Property EmailAddress As String
+        Get
+            Return mEmailAddress
+        End Get
+        Set(ByVal value As String)
+            mEmailAddress = value
+        End Set
+
+    End Property
 
     Public Property IsSponsorshipBeneficiary As Long
         Get
@@ -522,8 +540,9 @@ Public Sub Clear()
     mFirstName = ""
     mSurname = ""
     mSex = ""
-    mNationlIDNo = ""
-    mHouseNo = ""
+        mNationlIDNo = ""
+        mEmailAddress = ""
+        mHouseNo = ""
         mSerialNo = ""
         mParentID = 0
         mRelationshipID = 0
@@ -536,6 +555,7 @@ Public Sub Clear()
         mIsSponsorshipBeneficiary = 0
         mInfluentialRoleId = 0
         mHouseholdSize = 0
+        mAgeCategory = ""
     End Sub
 
 #Region "Retrieve Overloads" 
@@ -693,13 +713,25 @@ Public Sub Clear()
         '               "  dbo.tblTertiaryInstitution As M On M.TertiaryInstitutionID = B.InstitutionID " & Criteria & " " & " ORDER BY D.Name, W.Name, B.Surname, B.FirstName "
 
 
-        Dim sql = "Select B.BeneficiaryID, B.MemberNo, B.Suffix, B.FirstName, B.Surname, B.Sex, CONVERT(varchar(10), B.DateOfBirth, 10) As DateOfBirth," & _
-                  " B.NationlIDNo, B.ContactNo, M.Name As TertiaryInstitute, W.WardID,  D.DistrictID, D.Name As District, W.Name As Ward, " & _
-                  " dbo.tblSchools.Name As School, B.SectionName FROM            dbo.tblDistricts As D RIGHT OUTER JOIN " & _
-                  " dbo.tblTertiaryInstitution As M RIGHT OUTER JOIN  dbo.tblSchools RIGHT OUTER JOIN " & _
-                  " dbo.tblBeneficiaries As B INNER JOIN  dbo.tblWards As W On B.wardID = W.WardID On dbo.tblSchools.SchoolID = " & _
-                  " B.SchoolId On M.TertiaryInstitutionID = B.InstitutionID On D.DistrictID = W.DistrictID " & _
-                    Criteria & " ORDER BY District, Ward, B.Surname, B.FirstName "
+        'Dim sql = "Select B.BeneficiaryID, B.MemberNo, B.Suffix, B.FirstName, B.Surname, B.Sex, CONVERT(varchar(10), B.DateOfBirth, 10) As DateOfBirth," &
+        '          " B.NationlIDNo, B.ContactNo, M.Name As TertiaryInstitute, W.WardID,  D.DistrictID, D.Name As District, W.Name As Ward, " &
+        '          " dbo.tblSchools.Name As School, B.SectionName FROM            dbo.tblDistricts As D RIGHT OUTER JOIN " &
+        '          " dbo.tblTertiaryInstitution As M RIGHT OUTER JOIN  dbo.tblSchools RIGHT OUTER JOIN " &
+        '          " dbo.tblBeneficiaries As B INNER JOIN  dbo.tblWards As W On B.wardID = W.WardID On dbo.tblSchools.SchoolID = " &
+        '          " B.SchoolId On M.TertiaryInstitutionID = B.InstitutionID On D.DistrictID = W.DistrictID " &
+        '            Criteria & " ORDER BY District, Ward, B.Surname, B.FirstName "
+
+        Dim sql = "SELECT        TOP (100) PERCENT B.BeneficiaryID,B.AgeCategory, B.MemberNo, B.EmailAddress, B.Suffix, B.FirstName, B.Surname, B.Sex, CONVERT(varchar(10), B.DateOfBirth, 10) AS Expr1, B.NationlIDNo, B.ContactNo, M.Name AS TertiaryInstitute, 
+                         W.WardID, D.DistrictID, D.Name AS District, W.Name AS Ward, dbo.tblSchools.Name AS School, B.SectionName, dbo.tblDisability.Description, dbo.tblDisabilityStatus.Description AS DisabilityStatus
+FROM            dbo.tblSchools RIGHT OUTER JOIN
+                         dbo.tblDisability RIGHT OUTER JOIN
+                         dbo.tblDisabilityStatus RIGHT OUTER JOIN
+                         dbo.tblBeneficiaries AS B INNER JOIN
+                         dbo.tblWards AS W ON B.wardID = W.WardID ON dbo.tblDisabilityStatus.ObjectID = B.DisabilityStatus ON dbo.tblDisability.ObjectID = B.Disability ON dbo.tblSchools.SchoolID = B.SchoolId LEFT OUTER JOIN
+                         dbo.tblTertiaryInstitution AS M ON B.InstitutionID = M.TertiaryInstitutionID LEFT OUTER JOIN
+                         dbo.tblDistricts AS D ON W.DistrictID = D.DistrictID " &
+                    Criteria & "
+Order By District, Ward, B.Surname, B.FirstName"
 
         Return GetBeneficiary(sql)
 
@@ -711,8 +743,8 @@ Public Sub Clear()
 
         ' Dim sql As String = "Select * FROM tblBeneficiaries WHERE ParentID = " & BeneficiaryID & " Or BeneficiaryID = " & BeneficiaryID
 
-        Dim sql As String = "Select dbo.tblBeneficiaries.BeneficiaryID, dbo.tblBeneficiaries.MemberNo, dbo.tblBeneficiaries.Suffix, " &
-                " dbo.tblBeneficiaries.FirstName, dbo.tblBeneficiaries.Surname, dbo.tblBeneficiaries.Sex, dbo.tblBeneficiaries.DateOfBirth," &
+        Dim sql As String = "Select dbo.tblBeneficiaries.BeneficiaryID, dbo.tblBeneficiaries.AgeCategory, dbo.tblBeneficiaries.MemberNo, dbo.tblBeneficiaries.Suffix, " &
+                " dbo.tblBeneficiaries.FirstName, dbo.tblBeneficiaries.EmailAddress, dbo.tblBeneficiaries.Surname, dbo.tblBeneficiaries.Sex, dbo.tblBeneficiaries.DateOfBirth," &
                 " dbo.tblBeneficiaries.NationlIDNo, dbo.tblBeneficiaries.HealthStatus, dbo.tblBeneficiaries.DisabilityStatus, " &
                 " dbo.tblBeneficiaries.LevelOfEducation, dbo.tblBeneficiaries.Opharnhood, dbo.tblBeneficiaries.MajorSourceIncome, " &
                 " dbo.tblBeneficiaries.ContactNo, dbo.tblBeneficiaries.Condition, dbo.tblBeneficiaries.Attendance, " &
@@ -773,7 +805,7 @@ Public Sub Clear()
             mSerialNo = Catchnull(.Item("SerialNo"), "")
             mParentID = Catchnull(.Item("ParentID"), 0)
             mRelationshipID = Catchnull(.Item("RelationshipID"), 0)
-            'mCityID = Catchnull(.Item("CityID"), 0)
+
             'mSurburbID = Catchnull(.Item("SuburbID"), 0)
             'mSectionID = Catchnull(.Item("SectionID"), 0)
 
@@ -792,7 +824,8 @@ Public Sub Clear()
             mHouseholdSize = Catchnull(.Item("HouseholdSize"), 0)
 
             mHealthCenterID = Catchnull(.Item("HealthCenterID"), 0)
-
+            mEmailAddress = Catchnull(.Item("EmailAddress"), "")
+            mAgeCategory = Catchnull(.Item("AgeCategory"), "")
             'mHealthCenterID
         End With 
 
@@ -839,7 +872,8 @@ Public Sub Clear()
         db.AddInParameter(cmd, "@InfluentialRoleId", DbType.Int32, mInfluentialRoleId)
         db.AddInParameter(cmd, "@HouseholdSize", DbType.Int32, mHouseholdSize)
         db.AddInParameter(cmd, "@HealthCenterID", DbType.Int32, mHealthCenterID)
-
+        db.AddInParameter(cmd, "@EmailAddress", DbType.String, mEmailAddress)
+        db.AddInParameter(cmd, "@AgeCategory", DbType.String, mAgeCategory)
         'mHealthCenterID
         'IsSponsorshipBeneficiary
 

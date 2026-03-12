@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="GISSample.aspx.vb" Inherits="WebSysME.GISSample" %>
+﻿<%@ Page Title="GIS Sample" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="GISSample.aspx.vb" Inherits="WebSysME.GISSample" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>

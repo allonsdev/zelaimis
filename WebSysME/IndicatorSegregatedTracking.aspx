@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="IndicatorSegregatedTracking.aspx.vb" Inherits="WebSysME.IndicatorSegregatedTracking" MaintainScrollPositionOnPostback="true" %>
+﻿<%@ Page Title="Indicator Segregated Tracking" Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="IndicatorSegregatedTracking.aspx.vb" Inherits="WebSysME.IndicatorSegregatedTracking" MaintainScrollPositionOnPostback="true" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">

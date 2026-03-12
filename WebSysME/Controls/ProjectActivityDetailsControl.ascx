@@ -1,15 +1,144 @@
-﻿<%@ Control Language="vb" AutoEventWireup="false" CodeBehind="ProjectActivityDetailsControl.ascx.vb" Inherits="WebSysME.ProjectActivityDetailsControl" %>
+﻿<%@ Control Language="vb" AutoEventWireup="false" CodeBehind="ProjectActivityDetailsControl.ascx.vb" Inherits="WebSysME.ProjectActivityDetailsControl"%>
+
+<%@ Register src="ProjectviewActivityDetailsControl.ascx" tagname="ProjectviewActivityDetailsControl" tagprefix="uc1" %>
 
 <link href="../Styles/theLineStyleSheet.css" rel="stylesheet" />
 <div style="margin-left:2%">        
 <table>
 <tr><td colspan="6"><h4>Activities</h4></td></tr>
 <tr><td colspan="6" style="height: 22px"><div class="CustomHr">.</div></td></tr> 
- <tr> 
+     <tr> 
      <td colspan="6"> 
-     <asp:Panel id="pnlError" width="95%" runat="server" EnableViewState="False"><asp:label id="lblError" Width="100%" runat="server" CssClass="Error" EnableViewState="False"></asp:label></asp:Panel> <br />
+     <asp:Panel id="pnlError" width="95%" runat="server" EnableViewState="False"><asp:label id="lblError" Width="100%" runat="server" CssClass="Error" EnableViewState="False"></asp:label></asp:Panel> 
+         
+         <br />
      </td> 
 	</tr> 
+    <tr><td colspan="6" >
+
+        <asp:Panel ID="pnlAddNew" runat="server" Visible="False">
+        <table cellpadding="3" cellspacing="0" border="0" style="width:70%" id="tblAddNew">  
+           
+
+     <tr> 
+		<td >Organization</td> 
+        	<td><asp:dropdownlist id="cboOrganization" runat="server" CssClass="form-control" Width="600px" AutoPostBack="True"></asp:dropdownlist> </td> 
+	</tr> 
+     <tr> 
+		<td >Project</td> 
+        	<td><asp:dropdownlist id="cboProject" runat="server" CssClass="form-control" Width="600px" AutoPostBack="True" Enabled="False"></asp:dropdownlist> </td> 
+	</tr> 
+    <tr> 
+		<td class="auto-style1" >District</td> 
+        	<td class="auto-style1"><asp:dropdownlist id="cboDistrict" runat="server" CssClass="form-control" Width="600px"></asp:dropdownlist> </td> 
+	</tr>     
+	<tr> 
+		<td class="auto-style1" >Activity</td> 
+        	<td class="auto-style1"><asp:dropdownlist id="cboActivity" runat="server" CssClass="form-control" Width="600px"></asp:dropdownlist> </td> 
+	</tr> 
+    <tr>
+        <td >Leading Staff Member</td> 
+        	<td ><asp:dropdownlist id="cboStaff" runat="server" CssClass="form-control"></asp:dropdownlist> </td>
+       
+    </tr>
+            <tr>
+                 <td >Facilitators</td> 
+        	<td >
+                <telerik:RadGrid ID="radGridFacilitators" runat="server" AutoGenerateColumns="False">
+                      <ClientSettings>
+                            <Selecting AllowRowSelect="True" />
+                        </ClientSettings>
+                    <MasterTableView AllowFilteringByColumn="True" AllowPaging="True" 
+                       AllowMultiColumnSorting="true" AllowSorting="true" PagerStyle-Mode="NextPrevNumericAndAdvanced" PageSize="4">
+                        <Columns>
+                            <telerik:GridClientSelectColumn DataType="System.Boolean" FilterControlAltText="Filter chkRowSelect column"
+                            UniqueName="chkRowSelect">
+                        </telerik:GridClientSelectColumn>
+                            <telerik:GridBoundColumn DataField="StaffID" FilterControlAltText="Filter StaffID column" HeaderText="Staff ID" UniqueName="StaffID">
+                                 <ColumnValidationSettings>
+                                     <ModelErrorMessage Text="" />
+                                 </ColumnValidationSettings>
+                            </telerik:GridBoundColumn>
+                            <telerik:GridBoundColumn DataField="Name" FilterControlAltText="Filter Name column" HeaderText="Name" UniqueName="Name">
+                                 <ColumnValidationSettings>
+                                     <ModelErrorMessage Text="" />
+                                 </ColumnValidationSettings>
+                            </telerik:GridBoundColumn>
+                            <telerik:GridBoundColumn DataField="Organisation" FilterControlAltText="Filter Organisation column" HeaderText="Organisation" UniqueName="Organisation">
+                                 <ColumnValidationSettings>
+                                     <ModelErrorMessage Text="" />
+                                 </ColumnValidationSettings>
+                            </telerik:GridBoundColumn>
+                        </Columns>
+                    </MasterTableView>
+                </telerik:RadGrid>
+
+        	</td>
+            </tr>
+	<tr> 
+		<td >Subject</td> 
+        	<td ><asp:textbox id="txtSubject" runat="server" CssClass="form-control"></asp:textbox> </td> 
+	</tr> 
+    <tr>
+        <td >Description</td> 
+        	<td><asp:textbox id="txtDescription" runat="server" CssClass="form-control" TextMode="MultiLine" Width="600px"></asp:textbox> </td> 
+    </tr>
+    <tr>
+        <td class="auto-style1">Place/Site</td>
+        <td class="auto-style1"> <asp:textbox id="txtActivitySite" runat="server" CssClass="form-control"></asp:textbox>  </td>
+    </tr>
+    <tr>
+        <td>Start Date</td>
+        <td>
+            <telerik:RadDatePicker ID="radDate" runat="server" MinDate="1900-01-01"
+                    Width="150px">
+                    <Calendar ID="Calendar1" runat="server" UseColumnHeadersAsSelectors="False" UseRowHeadersAsSelectors="False"
+                        ViewSelectorText="x">
+                    </Calendar>
+                    <DateInput ID="Dateinput1" runat="server" DateFormat="dd/MMM/yyyy" DisplayDateFormat="dd/MMM/yyyy">
+                    </DateInput>
+                </telerik:RadDatePicker>
+        </td>
+        
+    </tr> 
+    <tr>
+         <td>End Date</td>
+        <td>
+            <telerik:RadDatePicker ID="radEnd" runat="server" MinDate="1900-01-01"
+                    Width="150px">
+                    <Calendar ID="Calendar2" runat="server" UseColumnHeadersAsSelectors="False" UseRowHeadersAsSelectors="False"
+                        ViewSelectorText="x">
+                    </Calendar>
+                    <DateInput ID="Dateinput2" runat="server" DateFormat="dd/MMM/yyyy" DisplayDateFormat="dd/MMM/yyyy">
+                    </DateInput>
+                </telerik:RadDatePicker>
+        </td>
+
+    </tr>
+    <tr>
+        <td class="auto-style2">Activity Status</td>
+        <td class="auto-style2"><asp:dropdownlist id="cboActivityStatus" runat="server" CssClass="form-control"></asp:dropdownlist> </td>
+    </tr>
+	
+	<tr> <td>&nbsp;</td>
+		<td> 
+            		<asp:button id="cmdSave" runat="server" Text="Save" CssClass="btn btn-default"></asp:button> &nbsp
+                    <asp:button id="cmdClear" runat="server" Text="Clear" CssClass="btn btn-default"></asp:button> &nbsp
+            <asp:button id="cmdCancel" runat="server" Text="Close" CssClass="btn btn-default"></asp:button>
+     </td> 
+	</tr> 
+	<tr> 
+		<td colspan="2" class="auto-style2"> 
+			<asp:TextBox id="txtGeneralActivityID" runat="server" CssClass="HiddenControl"></asp:TextBox> <asp:dropdownlist id="cboCountry" runat="server" CssClass="form-control" Width="600px" AutoPostBack="True" Visible="False"></asp:dropdownlist> <br />
+		</td> 
+	</tr> 
+     
+</table>
+         </asp:Panel>
+
+        
+
+    <tr><td colspan="6" style="height: 22px"><div class="DottedHr">.</div></td></tr> 
      <tr>
          <td><asp:Button ID="cmdNew" runat="server" Text="Add New Activity" CssClass="btn btn-default" Width="223px"/></td>
                         <td style="height: 22px">Load Activities From Date : </td>
@@ -33,10 +162,10 @@
                         
                     </tr>
                       <tr><td colspan="6" style="height: 22px"><div class="DottedHr">.</div></td></tr> 
-
+                       
    <tr><td colspan="6">   <br />
     <telerik:RadGrid ID="radActivities" runat="server" Height="80%" 
-                    CellPadding="0" Width="95%" AutoGenerateColumns="False">
+                    CellPadding="0" Width="95%" AutoGenerateColumns="False" AllowPaging ="true" >
                     <MasterTableView AllowFilteringByColumn="True" AllowPaging="True" 
                        AllowMultiColumnSorting="true" AllowSorting="true" PagerStyle-Mode="NextPrevNumericAndAdvanced">
                         <Columns>
@@ -99,13 +228,16 @@
                                     <ModelErrorMessage Text="" />
                                 </ColumnValidationSettings>
                             </telerik:GridBoundColumn>
-                            <telerik:GridBoundColumn DataField="NoOfBeneficiaries" FilterControlAltText="Filter NoOfBeneficiaries column" HeaderText="NoOfBeneficiaries" UniqueName="NoOfBeneficiaries">
+                            <telerik:GridBoundColumn DataField="Facilitators" FilterControlAltText="Filter Facilitators column" HeaderText="No of Facilitators" UniqueName="Facilitators">
                                 <ColumnValidationSettings>
                                     <ModelErrorMessage Text="" />
                                 </ColumnValidationSettings>
                             </telerik:GridBoundColumn>
-                            <telerik:GridButtonColumn CommandName="TotalParticipants" FilterControlAltText="Filter TotalParticipants column" HeaderText="TotalParticipants" UniqueName="TotalParticipants">
-                            </telerik:GridButtonColumn>
+                            <telerik:GridTemplateColumn HeaderText="Participants" UniqueName="ParticipantsColumn">
+                                <ItemTemplate>
+                                    <asp:LinkButton ID="ParticipantsButton" runat="server" Text='<%# Eval("Participants") %>' CommandName="Participants"></asp:LinkButton>
+                                </ItemTemplate>
+                            </telerik:GridTemplateColumn>
                             <telerik:GridButtonColumn ButtonType="LinkButton" Text="Register" UniqueName="Participants"
                                 CommandName="Participants" HeaderText="Registers">
                             </telerik:GridButtonColumn> 

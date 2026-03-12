@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="BeneficiaryFiles.aspx.vb" Inherits="WebSysME.BeneficiaryFiles" %>
+﻿<%@ Page Title="Beneficiary Files" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="BeneficiaryFiles.aspx.vb" Inherits="WebSysME.BeneficiaryFiles" %>
 <%@ Register Src="~/Controls/ComplementaryListboxes.ascx" TagName="ComplementaryListboxes" TagPrefix="uc2" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>

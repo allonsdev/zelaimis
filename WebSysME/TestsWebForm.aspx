@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="TestsWebForm.aspx.vb" Inherits="WebSysME.TestsWebForm" %>
+﻿<%@ Page Title="TestsWebForm" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="TestsWebForm.aspx.vb" Inherits="WebSysME.TestsWebForm" %>
 
 
 

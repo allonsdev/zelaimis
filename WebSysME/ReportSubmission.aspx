@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="ReportSubmission.aspx.vb" Inherits="WebSysME.ReportSubmission" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Report Submission" Language="vb" AutoEventWireup="false" CodeBehind="ReportSubmission.aspx.vb" Inherits="WebSysME.ReportSubmission" MasterPageFile="~/Site.Master"%>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <table style="margin-left:2%">

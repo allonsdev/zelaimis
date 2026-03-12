@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="GeneralActivityFilesView.aspx.vb" Inherits="WebSysME.GeneralActivityFilesView" %>
+﻿<%@ Page Title="General Activity Files View" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="GeneralActivityFilesView.aspx.vb" Inherits="WebSysME.GeneralActivityFilesView" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">

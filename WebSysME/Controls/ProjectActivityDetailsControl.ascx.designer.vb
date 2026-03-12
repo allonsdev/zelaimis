@@ -32,6 +32,168 @@ Partial Public Class ProjectActivityDetailsControl
     Protected WithEvents lblError As Global.System.Web.UI.WebControls.Label
     
     '''<summary>
+    '''pnlAddNew control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents pnlAddNew As Global.System.Web.UI.WebControls.Panel
+    
+    '''<summary>
+    '''cboOrganization control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cboOrganization As Global.System.Web.UI.WebControls.DropDownList
+    
+    '''<summary>
+    '''cboProject control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cboProject As Global.System.Web.UI.WebControls.DropDownList
+    
+    '''<summary>
+    '''cboDistrict control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cboDistrict As Global.System.Web.UI.WebControls.DropDownList
+    
+    '''<summary>
+    '''cboActivity control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cboActivity As Global.System.Web.UI.WebControls.DropDownList
+    
+    '''<summary>
+    '''cboStaff control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cboStaff As Global.System.Web.UI.WebControls.DropDownList
+    
+    '''<summary>
+    '''radGridFacilitators control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents radGridFacilitators As Global.Telerik.Web.UI.RadGrid
+    
+    '''<summary>
+    '''txtSubject control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtSubject As Global.System.Web.UI.WebControls.TextBox
+    
+    '''<summary>
+    '''txtDescription control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtDescription As Global.System.Web.UI.WebControls.TextBox
+    
+    '''<summary>
+    '''txtActivitySite control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtActivitySite As Global.System.Web.UI.WebControls.TextBox
+    
+    '''<summary>
+    '''radDate control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents radDate As Global.Telerik.Web.UI.RadDatePicker
+    
+    '''<summary>
+    '''radEnd control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents radEnd As Global.Telerik.Web.UI.RadDatePicker
+    
+    '''<summary>
+    '''cboActivityStatus control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cboActivityStatus As Global.System.Web.UI.WebControls.DropDownList
+    
+    '''<summary>
+    '''cmdSave control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cmdSave As Global.System.Web.UI.WebControls.Button
+    
+    '''<summary>
+    '''cmdClear control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cmdClear As Global.System.Web.UI.WebControls.Button
+    
+    '''<summary>
+    '''cmdCancel control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cmdCancel As Global.System.Web.UI.WebControls.Button
+    
+    '''<summary>
+    '''txtGeneralActivityID control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtGeneralActivityID As Global.System.Web.UI.WebControls.TextBox
+    
+    '''<summary>
+    '''cboCountry control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cboCountry As Global.System.Web.UI.WebControls.DropDownList
+    
+    '''<summary>
     '''cmdNew control.
     '''</summary>
     '''<remarks>

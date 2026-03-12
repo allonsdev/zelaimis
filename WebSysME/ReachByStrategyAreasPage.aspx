@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ReachByStrategyAreasPage.aspx.vb" Inherits="WebSysME.ReachByStrategyAreasPage" %>
+﻿<%@ Page Title="Reach By Strategy Areas" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ReachByStrategyAreasPage.aspx.vb" Inherits="WebSysME.ReachByStrategyAreasPage" %>
 
 <%@ Register Src="~/Controls/ReachByStrategyAreas.ascx" TagPrefix="uc1" TagName="ReachByStrategyAreas" %>
 

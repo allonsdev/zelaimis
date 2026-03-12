@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="StategicObjectivesPage.aspx.vb" Inherits="WebSysME.StategicObjectivesPage" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="StategicObjectives" Language="vb" AutoEventWireup="false" CodeBehind="StategicObjectivesPage.aspx.vb" Inherits="WebSysME.StategicObjectivesPage" MasterPageFile="~/Site.Master"%>
 
 <%@ Register Src="~/Controls/StrategicObjectivesDetailsControl.ascx" TagName="StrategicObjectivesControl" TagPrefix="uc1" %>
 <asp:Content ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >

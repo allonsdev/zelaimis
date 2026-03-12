@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="LibraryListing.aspx.vb" Inherits="WebSysME.LibraryListing" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Library Listing" Language="vb" AutoEventWireup="false" CodeBehind="LibraryListing.aspx.vb" Inherits="WebSysME.LibraryListing" MasterPageFile="~/Site.Master"%>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >
     <div style="margin-left:2%">
@@ -101,12 +101,7 @@
                 </telerik:RadGrid>
                 </td>
             </tr>
-        </table>
-   
-  
-       
-   
-   
+        </table>   
     </div>
 </asp:Content>
 

@@ -25,6 +25,7 @@ Public Class StaffMember
     Protected mEmailAddress As String
     Protected mNationalIDNumber As String
     Protected mCellPhoneNo As String
+    Protected mDepartment As Long
 
     Protected db As Database 
     Protected mConnectionName As String 
@@ -230,13 +231,21 @@ Public Class StaffMember
             mNationalIDNumber = value
         End Set
     End Property
+    Public Property Department() As Long
+        Get
+            Return mDepartment
+        End Get
+        Set(ByVal value As Long)
+            mDepartment = value
+        End Set
+    End Property
 
-#end region
+#End Region
 
-#region "Methods"
+#Region "Methods"
 
-#Region "Constructors" 
- 
+#Region "Constructors"
+
     Public Sub New(ByVal ConnectionName As String, ByVal ObjectUserID As Long) 
 
         mObjectUserID = ObjectUserID 
@@ -265,6 +274,7 @@ Public Sub Clear()
         mEmailAddress = ""
         mNationalIDNumber = ""
         mCellPhoneNo = ""
+        mDepartment = 0
 
     End Sub
 
@@ -362,7 +372,7 @@ Public Sub Clear()
 
     Public Overridable Function GetAllStaffMember() As DataSet
 
-        Dim sql As String = "SELECT S.StaffID, O.Name As Organization, SP.Description As Position, S.FirstName, S.Surname, S.ContactNo, S.CellPhoneNo,  "
+        Dim sql As String = "SELECT S.StaffID, O.Name As Organization, SP.Description As Position, S.FirstName, S.Surname,S.Department, S.ContactNo, S.CellPhoneNo,  "
         sql &= " S.EmailAddress, S.Address, S.Sex FROM tblStaffMembers S inner join tblOrganization O on S.OrganizationID = O.OrganizationID"
         sql &= " left outer join luStaffPosition SP on SP.PositionID = S.PositionID  "
 
@@ -396,6 +406,7 @@ Public Sub Clear()
             mStaffPosition = Catchnull(.Item("StaffPosition"), "")
             mNationalIDNumber = Catchnull(.Item("NationalIDNumber"), "")
             mCellPhoneNo = Catchnull(.Item("CellPhoneNo"), "")
+            mDepartment = Catchnull(.Item("Department"), 0)
         End With 
 
     End Sub 
@@ -417,6 +428,7 @@ Public Sub Clear()
         db.AddInParameter(cmd, "@EmailAddress", DBType.String, mEmailAddress)
         db.AddInParameter(cmd, "@NationalIDNum", DbType.String, mNationalIDNumber)
         db.AddInParameter(cmd, "@CellPhoneNo", DbType.String, mCellPhoneNo)
+        db.AddInParameter(cmd, "@Department", DbType.Int64, mDepartment)
     End Sub 
 
 Public Overridable Function Save() As Boolean 

@@ -11,8 +11,8 @@ Option Strict On
 Option Explicit On
 
 
-Partial Public Class TransportersList
-
+Partial Public Class TransportersList2
+    
     '''<summary>
     '''cmdNew control.
     '''</summary>
@@ -21,7 +21,7 @@ Partial Public Class TransportersList
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents cmdNew As Global.System.Web.UI.WebControls.Button
-
+    
     '''<summary>
     '''radTransportersListing control.
     '''</summary>

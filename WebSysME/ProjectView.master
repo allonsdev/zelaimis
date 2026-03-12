@@ -1,0 +1,145 @@
+﻿<%@ Master Language="VB" MasterPageFile="~/Site.Master" AutoEventWireup="false" CodeBehind="ProjectView.master.vb" Inherits="WebSysME.ProjectView2" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
+    <link href="../Controls/Styles/theLineStyleSheet.css" rel="stylesheet" />
+    <table class="nav-justified" style="margin-left:2%; margin-right:2%;">
+        <tr>
+            <td colspan="2"><h4 style="font-family:sans-serif">Project View</h4></td>
+        </tr>
+        <tr>
+            <td colspan="2"><div class="CustomHr">.</div></td>
+        </tr>
+        <tr>
+            <td colspan="2">  
+            <asp:Label ID="lblProject" runat="server"  Font-Size="X-Large" Font-Bold="True" BackColor="#EEEEEE" Width="100%" Height="40px"></asp:Label><br />
+            </td>
+        </tr>
+         <tr>
+            <td colspan="2"></td>
+        </tr>
+        <tr>
+            <td>
+                <table style="width: 100%">
+                    <tr>
+                        <td style="width: 20%;vertical-align: top;">
+                            <telerik:RadTreeView runat="Server" ID="radProjectTree" BackColor="White">
+                                <Nodes>
+                                    <telerik:RadTreeNode runat="server" Text="Project Data Portal" ID="Menu" AllowDrag="false"
+                                        AllowDrop="false" Expanded="true">
+                                        <Nodes>
+                                            <telerik:RadTreeNode runat="server" Text="Project Brief" Value="ProjectBrief">
+                                            </telerik:RadTreeNode>
+                                            <telerik:RadTreeNode runat="server" Text="Project Goal" AllowDrop="False" Value="Goal">
+                                            </telerik:RadTreeNode>
+                                            <telerik:RadTreeNode runat="server" Text="Geographical Coverage" Value="GeoCoverage">
+                                            </telerik:RadTreeNode>
+                                            <telerik:RadTreeNode runat="server" Text="Project Dashboard" Value="ProjectDashboard">
+                                            </telerik:RadTreeNode>
+                                            <telerik:RadTreeNode runat="server" Text="Object Mapping" Value="ObjectMapping">
+                                            </telerik:RadTreeNode>
+
+                                            <telerik:RadTreeNode runat="server" Text="Results Framework" Expanded="True" AllowDrop="False" Value="2999">
+                                                <Nodes>
+                                                    <telerik:RadTreeNode runat="server" Text="Objectives" Value="Objectives" AllowDrop="False"></telerik:RadTreeNode>
+                                                    <telerik:RadTreeNode runat="server" Text="Outcomes" Value="Outcomes" AllowDrop="False"></telerik:RadTreeNode>
+                                                    <telerik:RadTreeNode runat="server" Text="Outputs" Value="Outputs" AllowDrop="False"></telerik:RadTreeNode>
+                                                    <telerik:RadTreeNode runat="server" Text="Activities" Value="Activities" AllowDrop="False"></telerik:RadTreeNode>
+                                                </Nodes>
+                                            </telerik:RadTreeNode>
+
+                                            <telerik:RadTreeNode runat="server" Text="M&amp;E Framework" AllowDrop="False" Value="5999" Expanded="True">
+                                                <Nodes>
+                                                    <telerik:RadTreeNode runat="server" Text="Indicators" Value="5999" AllowDrop="False" Expanded="True">
+                                                        <Nodes>
+                                                            <telerik:RadTreeNode runat="server" Text="Add New Indicator" Value="AndNewIndicator">
+                                                            </telerik:RadTreeNode>
+                                                            <telerik:RadTreeNode runat="server" Text="Indicators Inventory" Value="Inventory"></telerik:RadTreeNode>
+                                                            <telerik:RadTreeNode runat="server" Text="Indicator Tracking" Value="Tracking" AllowDrop="False"></telerik:RadTreeNode>
+                                                        </Nodes>
+                                                    </telerik:RadTreeNode>
+                                                    <telerik:RadTreeNode runat="server" Text="Documentation" AllowDrop="False" Value="M&amp;E Plan Documents"></telerik:RadTreeNode>
+                                                </Nodes>
+                                            </telerik:RadTreeNode>
+
+                                            <telerik:RadTreeNode runat="server" Text="Project Monitoring" AllowDrag="false" Expanded="true" >
+                                                <Nodes>
+                                                    <telerik:RadTreeNode runat="server" AllowDrop="False" Text="Project Schedule & Workplans" Value="Schedule">
+                                                    </telerik:RadTreeNode>
+                                                    <telerik:RadTreeNode runat="server" Text="Activities Tracking" Value="ActivitiesTracking">
+                                                    </telerik:RadTreeNode>
+                                                    <telerik:RadTreeNode runat="server" Text="Activities Participation Matrix" Value="ActivitiesParticipationMatrix">
+                                                    </telerik:RadTreeNode>
+                                                    <telerik:RadTreeNode runat="server" AllowDrag="False" Expanded="True" Text="Progress reports" Value="Progress Reports">
+                                                    </telerik:RadTreeNode>
+                                                </Nodes>
+                                            </telerik:RadTreeNode>
+
+                                            <telerik:RadTreeNode runat="server" Text="Stakeholder Databases" Expanded="true" AllowDrag="false">
+                                                <Nodes>
+                                                     <telerik:RadTreeNode runat="server" Text="Organizational Databases" Value="OrganizationalContacts">
+                                                     </telerik:RadTreeNode>
+                                                    <telerik:RadTreeNode runat="server" Text="Individual Databases" Value="IndividualContacts">
+                                                     </telerik:RadTreeNode>
+                                                </Nodes>
+                                            </telerik:RadTreeNode>
+
+                                            <telerik:RadTreeNode runat="server" Text="Participants" Expanded="True" AllowDrag="False">
+                                                <Nodes>
+                                                    <telerik:RadTreeNode runat="server" Text="Community Level" Expanded="True" AllowDrag="False" Value="Community">
+                                                    </telerik:RadTreeNode>
+                                                    <telerik:RadTreeNode runat="server" AllowDrag="False" Expanded="True" Text="Groups" Value="Groups">
+                                                    </telerik:RadTreeNode>
+                                                    <telerik:RadTreeNode runat="server" AllowDrag="False" Expanded="True" Text="Households" Value="HouseHolds">
+                                                    </telerik:RadTreeNode>
+                                                    <telerik:RadTreeNode runat="server" AllowDrag="False" Expanded="True" Text="Individual" Value="Individuals">
+                                                    </telerik:RadTreeNode>
+                                                </Nodes>
+                                            </telerik:RadTreeNode>
+
+                                            <telerik:RadTreeNode runat="server" Text="Knowledge Repository" Expanded="false" AllowDrag="false">
+                                                <Nodes>
+                                                    <telerik:RadTreeNode runat="server" Text="All Files" Value="Library" >
+                                                    </telerik:RadTreeNode>
+                                                    <telerik:RadTreeNode runat="server" Text="Pictures" Expanded="true" AllowDrag="false" Value="Pictures">
+                                                    </telerik:RadTreeNode>
+                                                    <telerik:RadTreeNode runat="server" Text="Audio" Expanded="true" AllowDrag="false" Value="Audio">
+                                                    </telerik:RadTreeNode>
+                                                    <telerik:RadTreeNode runat="server" Text="Video" Expanded="true" AllowDrag="false" Value="Video">
+                                                    </telerik:RadTreeNode>
+                                                </Nodes>
+                                            </telerik:RadTreeNode>
+
+                                            <telerik:RadTreeNode runat="server" Text="GIS" Expanded="true" AllowDrag="false">
+                                                <Nodes>
+                                                    <telerik:RadTreeNode runat="server" Text="Project Sites" Expanded="true" AllowDrag="false" Value="ProjectSites">
+                                                    </telerik:RadTreeNode>
+                                                    <telerik:RadTreeNode runat="server" Text="Project Areas" Expanded="true" AllowDrag="false" Value="ProjectAreas">
+                                                    </telerik:RadTreeNode>
+                                                </Nodes>
+                                            </telerik:RadTreeNode>
+
+                                            <telerik:RadTreeNode runat="server" Text="Project Close Out" AllowDrag="False" Expanded="True">
+                                                    <Nodes>
+                                                        <telerik:RadTreeNode runat="server" AllowDrop="False" Text="Contacts" Value="Contacts">
+                                                        </telerik:RadTreeNode>
+                                                        <telerik:RadTreeNode runat="server" AllowDrop="False" Text="Activity Assignments" Value="Assignments">
+                                                        </telerik:RadTreeNode>
+                                                    </Nodes>
+                                            </telerik:RadTreeNode>
+                                        </Nodes>
+                                    </telerik:RadTreeNode>
+                                </Nodes>
+                            </telerik:RadTreeView>
+                        </td>
+                         <td style="width:80%; vertical-align: top;">
+                            <asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server">
+                            </asp:ContentPlaceHolder>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</asp:Content>

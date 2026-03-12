@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="OutputActivity.aspx.vb" Inherits="WebSysME.OutputActivity" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Output Activity" Language="vb" AutoEventWireup="false" CodeBehind="OutputActivity.aspx.vb" Inherits="WebSysME.OutputActivity" MasterPageFile="~/Site.Master"%>
 
 <%@ Register Src="~/Controls/OutputActivityDetailsControl.ascx" TagName="OutputActivityControl" TagPrefix="uc1" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >

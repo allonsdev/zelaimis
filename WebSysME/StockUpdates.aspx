@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="StockUpdates.aspx.vb" Inherits="WebSysME.WebForm3" %>
+﻿<%@ Page Title="Stock Updates" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="StockUpdates.aspx.vb" Inherits="WebSysME.WebForm3" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
    
 </asp:Content>

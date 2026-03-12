@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="IndicatorListing.aspx.vb" Inherits="WebSysME.IndicatorListing" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Indicator Listing" Language="vb" AutoEventWireup="false" CodeBehind="IndicatorListing.aspx.vb" Inherits="WebSysME.IndicatorListing" MasterPageFile="~/Site.Master"%>
 
 <%@ Register Src="~/Controls/IndicatorListingControl.ascx" TagName="IndicatorControl" TagPrefix="uc1" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >

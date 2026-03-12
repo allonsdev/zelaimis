@@ -41,6 +41,21 @@ Public Class ProjectView
 
         End If
 
+        If Session("showIndicatorDetailsControl") IsNot Nothing AndAlso CBool(Session("showIndicatorDetailsControl")) Then
+            EnableControls(ucIndiactorDetailsControl)
+            Session("showIndicatorDetailsControl") = False
+        End If
+
+        If Session("showProjectActivityParticipants") IsNot Nothing AndAlso CBool(Session("showProjectActivityParticipants")) Then
+            EnableControls(ucProjectActivityPaticipants)
+            Session("showProjectActivityParticipants") = False
+        End If
+
+        If Session("showProjectActivityDetailsMergedControls") IsNot Nothing AndAlso CBool(Session("showProjectActivityDetailsMergedControls")) Then
+            EnableControls(ucProjectActivityDetailsMergedControls)
+            Session("showProjectActivityDetailsMergedControls") = False
+        End If
+
         If Not IsNothing(Request.QueryString("id")) Then
 
             txtProjectID.Text = objUrlEncoder.Decrypt(Request.QueryString("id"))
@@ -55,7 +70,6 @@ Public Class ProjectView
     Private Sub hideControls()
 
         lblSelectedPageTitle.Visible = True
-
         radFileListing.Visible = False
         radListing.Visible = False
         ucProjectGoalControl.Visible = False
@@ -79,6 +93,7 @@ Public Class ProjectView
         ucProjectActivityDetailsMergedControls.Visible = False
         ucProjectActiviesParticipationMatrixControl.Visible = False
         ucProjectLibraryFilesControl.Visible = False
+        ucProjectActivityPaticipants.Visible = False
 
     End Sub
 
@@ -101,7 +116,7 @@ Public Class ProjectView
 
     End Sub
 
-    Private Sub EnableControls(ByVal Control As UserControl)
+    Public Function EnableControls(ByVal Control As UserControl)
 
         hideControls()
 
@@ -111,7 +126,7 @@ Public Class ProjectView
 
         End If
 
-    End Sub
+    End Function
 
     Public Function CheckFileType(ByVal FileType As String) As Boolean
 
@@ -213,7 +228,7 @@ Public Class ProjectView
         LoadProjectDetails(radProjectTree.SelectedNode.Text)
 
         lblSelectedPageTitle.Text = ""
-        lblSelectedPageTitle.Text = radProjectTree.SelectedNode.Value
+        lblSelectedPageTitle.Text = radProjectTree.SelectedNode.Text
 
         Select Case radProjectTree.SelectedNode.Value
             Case "ProjectBrief"
@@ -231,7 +246,7 @@ Public Class ProjectView
             Case "ObjectMapping"
                 CookiesWrapper.RadTreeSelectedNode = "Project Object Mapping"
                 EnableControls(ucProjectObjectsMapping)
-            Case "Scheduler"
+            Case "Schedule"
                 CookiesWrapper.RadTreeSelectedNode = "Schedule"
                 EnableControls(ucSchedulerControl)
             Case "ActivitiesTracking"
@@ -255,14 +270,18 @@ Public Class ProjectView
 
             Case "IndividualContacts"
                 CookiesWrapper.RadTreeSelectedNode = "IndividualContacts"
-                Dim sql As String = "SELECT S.StaffID, O.Name As Organization, SP.Description As Position, S.FirstName, S.Surname, S.ContactNo, "
-                sql &= " S.EmailAddress, S.Address, S.Sex FROM tblStaffMembers S inner join tblOrganization O on S.OrganizationID = O.OrganizationID"
-                sql &= " left outer join luStaffPosition SP on SP.PositionID = S.PositionID"
+                Dim sql As String = "SELECT        S.StaffID, O.Name AS Organization, SP.Description AS Position, S.FirstName, S.Surname, S.ContactNo, S.EmailAddress, S.Address, S.Sex, dbo.tblProjectObjects.ObjectTypeID
+FROM            dbo.tblStaffMembers AS S INNER JOIN
+                         dbo.tblOrganization AS O ON S.OrganizationID = O.OrganizationID INNER JOIN
+                         dbo.tblProjectObjects ON S.StaffID = dbo.tblProjectObjects.ObjectID LEFT OUTER JOIN
+                         dbo.luStaffPosition AS SP ON SP.PositionID = S.PositionID
+WHERE        (dbo.tblProjectObjects.ProjectID = " & txtProjectID.Text & ") AND (dbo.tblProjectObjects.ObjectTypeID = 2)"
 
                 LoadRadListing(sql)
 
             Case "AndNewIndicator"
                 CookiesWrapper.RadTreeSelectedNode = "AndNewIndicator"
+                ucIndiactorDetailsControl.Clear()
                 EnableControls(ucIndiactorDetailsControl)
             Case "Inventory"
                 CookiesWrapper.RadTreeSelectedNode = "Inventory"
@@ -274,11 +293,13 @@ Public Class ProjectView
                 'Dim sql As String = "SELECT T.Description AS OrganizationType, O.Name, O.Description, O.ContactName, O.ContactNo, O.Address, O.EmailAddress " &
                 '                " FROM     dbo.tblOrganization AS O INNER JOIN  dbo.luOrganizationTypes AS T ON O.OrganizationTypeID = T.OrganizationTypeID "
 
-                Dim sql As String = "SELECT TOP (100) PERCENT dbo.tblOrganization.OrganizationID, dbo.tblOrganization.Name AS NameOfOrganization, dbo.luOrganizationTypes.Description AS OrganizationType, dbo.tblOrganization.Address, dbo.tblOrganization.ContactNo, 
-                        dbo.tblOrganization.ContactName  FROM     dbo.tblProjectObjects AS PO INNER JOIN  dbo.luObjectTypes AS OT ON OT.ObjectTypeID = PO.ObjectTypeID INNER JOIN
-                        dbo.tblOrganization ON PO.ObjectID = dbo.tblOrganization.OrganizationID INNER JOIN  dbo.luOrganizationTypes ON 
-                        dbo.tblOrganization.OrganizationTypeID = dbo.luOrganizationTypes.OrganizationTypeID
-                       WHERE  (PO.ProjectID = " & txtProjectID.Text & " )   ORDER BY NameOfOrganization"
+                Dim sql As String = "SELECT        TOP (100) PERCENT dbo.tblOrganization.OrganizationID, dbo.tblOrganization.Name AS NameOfOrganization, dbo.luOrganizationTypes.Description AS OrganizationType, dbo.tblOrganization.Address, 
+                         dbo.tblOrganization.ContactNo, dbo.tblOrganization.ContactName
+FROM            dbo.tblProjectObjects AS PO INNER JOIN
+                         dbo.tblOrganization ON PO.ObjectID = dbo.tblOrganization.OrganizationID INNER JOIN
+                         dbo.luOrganizationTypes ON dbo.tblOrganization.OrganizationTypeID = dbo.luOrganizationTypes.OrganizationTypeID
+WHERE        (PO.ProjectID = " & txtProjectID.Text & ") AND (PO.ObjectTypeID = 4)
+ORDER BY NameOfOrganization"
 
                 LoadRadListing(sql)
 
@@ -370,6 +391,7 @@ Public Class ProjectView
             Case "Library", "All Files"
                 'GetFilesByFileType
                 CookiesWrapper.RadTreeSelectedNode = "Library"
+                ucProjectLibraryFilesControl.PanelClose()
                 EnableControls(ucProjectLibraryFilesControl)
 
             'Dim objFiles As New BusinessLogic.Files(CookiesWrapper.thisConnectionName, CookiesWrapper.thisUserID)

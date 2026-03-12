@@ -14,11 +14,11 @@ Option Explicit On
 Partial Public Class IndicatorTracking
     
     '''<summary>
-    '''radFileListing control.
+    '''RadGrid1 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents radFileListing As Global.Telerik.Web.UI.RadGrid
+    Protected WithEvents RadGrid1 As Global.Telerik.Web.UI.RadGrid
 End Class

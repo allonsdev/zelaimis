@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="ReportUploads.aspx.vb" Inherits="WebSysME.ReportUploads" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Report Tracking" Language="vb" AutoEventWireup="false" CodeBehind="ReportUploads.aspx.vb" Inherits="WebSysME.ReportUploads" MasterPageFile="~/Site.Master"%>
 
 <asp:Content ID="Content1" runat="server" ContentPlaceHolderID="ContentPlaceHolder1" >
     <asp:Panel ID="pnlReport" runat="server">

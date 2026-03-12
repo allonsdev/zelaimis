@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ProjectGeographicalCoverage.aspx.vb" Inherits="WebSysME.ProjectGeographicalCoverage" %>
+﻿<%@ Page Title="Project Geographical Coverage" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ProjectGeographicalCoverage.aspx.vb" Inherits="WebSysME.ProjectGeographicalCoverage" %>
 <%@ Register Src="~/Controls/ProjectSites.ascx" TagPrefix="uc1" TagName="ProjectSites" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>

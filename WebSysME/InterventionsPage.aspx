@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="InterventionsPage.aspx.vb" Inherits="WebSysME.InterventionsPage" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" CodeBehind="InterventionsPage.aspx.vb" Inherits="WebSysME.InterventionsPage" MasterPageFile="~/Site.Master"%>
 
 <%@ Register Src="~/Controls/InterventionsDetailsControl.ascx" TagName="InterventionsControl" TagPrefix="uc1" %>
 <asp:Content ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >

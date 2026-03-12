@@ -39,8 +39,8 @@ Public Class ProjectActivitiesToStrategicActivities
 
             With cboStrategicObjectives
 
-                .DataSource = objLookup.Lookup("luStrategicObjectives", "StrategicObjectiveID", "Description").Tables(0)
-                .DataValueField = "StrategicObjectiveID"
+                .DataSource = objLookup.Lookup("luStrategicObjectives", "GoalAreaID", "Description").Tables(0)
+                .DataValueField = "GoalAreaID"
                 .DataTextField = "Description"
                 .DataBind()
 
@@ -82,7 +82,7 @@ Public Class ProjectActivitiesToStrategicActivities
             Dim sql As String = "SELECT   dbo.luStrategicOutcomes.StrategicOutcomeID, dbo.luStrategicOutcomes.Description " &
                             " FROM  dbo.tblStrategicObjectiveStrategicOutcomes INNER JOIN   dbo.luStrategicOutcomes ON " &
                             " dbo.tblStrategicObjectiveStrategicOutcomes.StrategicOutcomeID = dbo.luStrategicOutcomes.StrategicOutcomeID " &
-                            " WHERE  (dbo.tblStrategicObjectiveStrategicOutcomes.StrategicObjectiveID =" & cboStrategicObjectives.SelectedValue & ") "
+                            " WHERE  (dbo.tblStrategicObjectiveStrategicOutcomes.GoalAreaID =" & cboStrategicObjectives.SelectedValue & ") "
 
             Dim dst As DataSet = db.ExecuteDataSet(CommandType.Text, sql)
 

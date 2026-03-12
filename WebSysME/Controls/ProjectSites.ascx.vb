@@ -5,17 +5,30 @@ Public Class ProjectSites
     Inherits System.Web.UI.UserControl
     Private ReadOnly db As Microsoft.Practices.EnterpriseLibrary.Data.Database = New DatabaseProviderFactory().Create(CookiesWrapper.thisConnectionName)
     Private objUrlEncoder As New Security.SpecialEncryptionServices.UrlServices.EncryptDecryptQueryString
+
+    Private DataTable As New DataTable()
+    Private idList As New List(Of Integer)()
+
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
 
         If Not IsPostBack Then
             loadSites()
             loadGrid()
+
+            Dim objLookup As New BusinessLogic.CommonFunctions
+
+            With cboSiteTypes
+
+                .DataSource = objLookup.Lookup("luSiteTypes", "SiteTypeID", "SiteType").Tables(0)
+                .DataValueField = "SiteTypeID"
+                .DataTextField = "SiteType"
+                .DataBind()
+
+                .Items.Insert(0, New ListItem(String.Empty, String.Empty))
+                .SelectedIndex = 0
+
+            End With
         End If
-
-        Dim qry As String = ""
-        With cboSiteTypes
-
-        End With
 
     End Sub
     Private Sub loadSites()
@@ -31,8 +44,8 @@ Public Class ProjectSites
     Protected Sub cmdSave_Click(sender As Object, e As EventArgs) Handles cmdSave.Click
         'cmdDelete
 
-        Dim qry As String = "INSERT tblProjectSitesGISCoordinates (ProjectID,SiteName, Longitude, Latitude )    
-            values (1,'" & txtSiteName.Text & "', '" & txtLongitude.Text & "', '" & txtLatitude.Text & "' )"
+        Dim qry As String = "INSERT tblProjectSitesGISCoordinates (ProjectID,SiteType,SiteName, Longitude, Latitude )    
+            values (" & objUrlEncoder.Decrypt(Request.QueryString("id")) & "," & cboSiteTypes.SelectedValue & ",'" & txtSiteName.Text & "', '" & txtLongitude.Text & "', '" & txtLatitude.Text & "' )"
         Try
             db.ExecuteNonQuery(CommandType.Text, qry)
             loadGrid()
@@ -44,7 +57,7 @@ Public Class ProjectSites
     End Sub
 
     Private Sub loadGrid()
-        Dim qry As String = "SELECT SiteID,  SiteName, Longitude,Latitude   FROM  tblProjectSitesGISCoordinates "
+        Dim qry As String = "SELECT SiteType, SiteID,  SiteName, Longitude,Latitude   FROM  tblProjectSitesGISCoordinates "
 
         Dim ds As DataSet = db.ExecuteDataSet(CommandType.Text, qry)
 
@@ -121,4 +134,14 @@ Public Class ProjectSites
 
     End Sub
 
+    Private Sub radProjectSites_ItemDataBound(sender As Object, e As GridItemEventArgs) Handles radProjectSites.ItemDataBound
+        'DataTable = radProjectSites.MasterTableView.ResolvedDataSourceView.ToTable()
+        'Dim idList As New List(Of Integer)()
+
+        '' Iterate through the rows in the DataTable and add the IDs to the list.
+        'For Each row As DataRow In DataTable.Rows
+        '    idList.Add((row("OriginalDataItem").Row("SiteID")))
+        'Next
+
+    End Sub
 End Class

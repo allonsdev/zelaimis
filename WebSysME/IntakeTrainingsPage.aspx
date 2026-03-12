@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="IntakeTrainingsPage.aspx.vb" Inherits="WebSysME.IntakeTrainingsPage" MasterPageFile="~/Site.Master" %>
+﻿<%@ Page Title="Intake Trainings" Language="vb" AutoEventWireup="false" CodeBehind="IntakeTrainingsPage.aspx.vb" Inherits="WebSysME.IntakeTrainingsPage" MasterPageFile="~/Site.Master" %>
 
 <asp:Content ContentPlaceHolderID="ContentPlaceHolder1" ID="Content1" runat="server" >
     <div style="padding-left:2%">

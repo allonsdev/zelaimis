@@ -1,4 +1,6 @@
 ﻿<%@ Control Language="vb" AutoEventWireup="false" CodeBehind="IndicatorListingControl.ascx.vb" Inherits="WebSysME.IndicatorListingControl" %>
+<%@ Register Src="~/Controls/IndiactorDetailsControl.ascx" TagPrefix="uc18" TagName="ucIndiactorDetailsControl" %>
+
 <div style="margin-left:2%">
 <link href="../Styles/theLineStyleSheet.css" rel="stylesheet" />
 <table width="95%">

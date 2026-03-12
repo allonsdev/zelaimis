@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="IndicatorAchievementsByCountry.aspx.vb" Inherits="WebSysME.IndicatorAchievementsByCountry" %>
+﻿<%@ Page Title="Indicator Achievements By Country" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="IndicatorAchievementsByCountry.aspx.vb" Inherits="WebSysME.IndicatorAchievementsByCountry" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">

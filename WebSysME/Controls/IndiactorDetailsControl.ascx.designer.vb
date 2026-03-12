@@ -399,4 +399,13 @@ Partial Public Class IndiactorDetailsControl
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents RadHtmlChartTrackingByYear As Global.Telerik.Web.UI.RadHtmlChart
+    
+    '''<summary>
+    '''RadHtmlChart4 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents RadHtmlChart4 As Global.Telerik.Web.UI.RadHtmlChart
 End Class

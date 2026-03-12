@@ -761,7 +761,20 @@ font-size:20px;
   </div>
 
 </div>
+<div id="dataContainer"></div>
 
+<script>
+        // JavaScript code to fetch data using AJAX
+        fetch('/YourProject/GetData.aspx') // Replace with the correct URL of your GetData.aspx page
+            .then(response => response.json())
+            .then(data => {
+                // Update the "dataContainer" element with the received data
+                document.getElementById('dataContainer').textContent = "Data from server: " + data.Data;
+            })
+            .catch(error => {
+                console.error("Failed to fetch data: " + error);
+            });
+</script>
 <script>
     var red = 0;
     var green = 0;

@@ -35,7 +35,7 @@
 </style>
 <div style="padding-left:2%">
 <fieldset>
-    <legend>Beneficiary Details</legend><br />
+    <legend>Participant Details</legend><br />
      <table cellpadding="4" cellspacing="0" border="0" style="width:90%"> 
     <tr> 
 		<td colspan="4" class="PageTitle"></td> 
@@ -110,29 +110,45 @@
 	</tr> 
     <tr> 
 		
-		<td >Date Of Birth</td> 
+		<td >Year Of Birth</td> 
         	<td > <telerik:RadDatePicker ID="radDateofBirth" runat="server" MinDate="1900-01-01"
                     Width="150px">
                     <Calendar ID="Calendar3" runat="server" UseColumnHeadersAsSelectors="False" UseRowHeadersAsSelectors="False"
                         ViewSelectorText="x">
                     </Calendar>
-                    <DateInput ID="Dateinput3" runat="server" DateFormat="dd/MMM/yyyy" DisplayDateFormat="dd/MMM/yyyy">
+                    <DateInput ID="Dateinput3" runat="server" DateFormat="yyyy" DisplayDateFormat="yyyy">
                     </DateInput>
                 </telerik:RadDatePicker> </td> 
-        <td >Sex</td> 
+                <td >Age Category</td> 
+        	<td ><asp:DropDownList id="cboAgeCategory" runat="server" CssClass="form-control">
+                       <asp:ListItem Text="" Value=""></asp:ListItem>
+                       <asp:ListItem Text="Below 18 years" Value="Below 18"></asp:ListItem>
+                       <asp:ListItem Text="18 - 35 years" Value="18 - 35"></asp:ListItem>
+        	           <asp:ListItem Text="36 - 59 years" Value="36 - 59"></asp:ListItem>
+                <asp:ListItem Text="Over 60 years" Value="Over 60"></asp:ListItem>
+        	     </asp:DropDownList> </td> 
+	</tr> 	
+	<tr> 
+         <td >Sex</td> 
         	<td ><asp:DropDownList id="cboSex" runat="server" CssClass="form-control">
                        <asp:ListItem Text="" Value=""></asp:ListItem>
                        <asp:ListItem Text="Male" Value="Male"></asp:ListItem>
                        <asp:ListItem Text="Female" Value="Female"></asp:ListItem>
         	           <asp:ListItem Value="T">Transgender </asp:ListItem>
         	     </asp:DropDownList> </td> 
-	</tr> 	
-	<tr> 
 			<td >National ID No</td> 
         	<td ><asp:textbox id="txtNationlIDNo" runat="server" CssClass="form-control"></asp:textbox> </td> 
-         <td >Contact No</td> 
-        	<td ><asp:textbox id="txtContactNo" runat="server" CssClass="form-control"></asp:textbox> </td> 
+        
 	</tr> 
+         <tr><td >Email Address</td> 
+              <td>
+                <asp:TextBox ID="txtEmailAddress" runat="server" Width="250px" CssClass="form-control"></asp:TextBox>
+                <asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" ControlToValidate="txtEmailAddress"
+                    ErrorMessage="Invalid Email Address" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*"></asp:RegularExpressionValidator>
+            </td>
+              <td >Phone Number</td> 
+        	<td ><asp:textbox id="txtContactNo" runat="server" CssClass="form-control"></asp:textbox> </td> 
+         </tr>
     <tr> 
         <td >Marital Status</td> 
         	<td ><asp:DropDownList id="cboMaritalStatus" runat="server" CssClass="form-control"></asp:DropDownList> </td>
@@ -152,7 +168,7 @@
         	<td ><asp:DropDownList id="cboCondition" runat="server" CssClass="form-control"></asp:DropDownList> </td> 
 	</tr> 
 	<tr> 
-		<td >Disability Status</td> 
+		<td >Disability Status (Disabled?)</td> 
         	<td ><asp:DropDownList id="cboDisabilityStatus" runat="server" CssClass="form-control"></asp:DropDownList> </td> 
         <td >Disability</td> 
         	<td ><asp:DropDownList id="cboDisability" runat="server" CssClass="form-control"></asp:DropDownList> </td> 

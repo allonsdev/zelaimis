@@ -12,7 +12,7 @@ Option Explicit On
 
 
 Partial Public Class ProjectActivityDetailsMergedControls
-    
+
     '''<summary>
     '''ProjectviewActivityDetailsControl control.
     '''</summary>
@@ -21,7 +21,7 @@ Partial Public Class ProjectActivityDetailsMergedControls
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ProjectviewActivityDetailsControl As Global.WebSysME.ProjectviewActivityDetailsControl
-    
+
     '''<summary>
     '''lnkAttendants control.
     '''</summary>
@@ -30,7 +30,16 @@ Partial Public Class ProjectActivityDetailsMergedControls
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lnkAttendants As Global.System.Web.UI.WebControls.LinkButton
-    
+
+    '''<summary>
+    '''lnkParticipantsCapturing control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lnkParticipantsCapturing As Global.System.Web.UI.WebControls.LinkButton
+
     '''<summary>
     '''lnkParticipantsUpload control.
     '''</summary>
@@ -39,16 +48,7 @@ Partial Public Class ProjectActivityDetailsMergedControls
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lnkParticipantsUpload As Global.System.Web.UI.WebControls.LinkButton
-    
-    '''<summary>
-    '''lnkInputs control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents lnkInputs As Global.System.Web.UI.WebControls.LinkButton
-    
+
     '''<summary>
     '''lnkFiles control.
     '''</summary>
@@ -57,7 +57,7 @@ Partial Public Class ProjectActivityDetailsMergedControls
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lnkFiles As Global.System.Web.UI.WebControls.LinkButton
-    
+
     '''<summary>
     '''PVGeneralActivityAttendantsControl control.
     '''</summary>
@@ -66,7 +66,7 @@ Partial Public Class ProjectActivityDetailsMergedControls
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents PVGeneralActivityAttendantsControl As Global.WebSysME.PVGeneralActivityAttendantsControl
-    
+
     '''<summary>
     '''PVActivityFilesControl control.
     '''</summary>
@@ -75,7 +75,16 @@ Partial Public Class ProjectActivityDetailsMergedControls
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents PVActivityFilesControl As Global.WebSysME.PVActivityFilesControl
-    
+
+    '''<summary>
+    '''ActivityParticipantsCapturing control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ActivityParticipantsCapturing As Global.WebSysME.ActivityParticipantsCapturing
+
     '''<summary>
     '''PVActivityParticipantsUploadControl control.
     '''</summary>
@@ -84,7 +93,7 @@ Partial Public Class ProjectActivityDetailsMergedControls
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents PVActivityParticipantsUploadControl As Global.WebSysME.PVActivityParticipantsUploadControl
-    
+
     '''<summary>
     '''txtActivityID control.
     '''</summary>

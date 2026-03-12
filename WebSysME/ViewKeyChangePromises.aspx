@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="ViewKeyChangePromises.aspx.vb" Inherits="WebSysME.ViewKeyChangePromises" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="View Key Change Promises" Language="vb" AutoEventWireup="false" CodeBehind="ViewKeyChangePromises.aspx.vb" Inherits="WebSysME.ViewKeyChangePromises" MasterPageFile="~/Site.Master"%>
 
 <asp:Content ID="Content" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
     <table style="margin-left:2%">

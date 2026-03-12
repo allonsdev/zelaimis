@@ -1,9 +1,9 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="OrganizationalContacts.aspx.vb" Inherits="WebSysME.OrganizationalContacts" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Organizational Databases" Language="vb" AutoEventWireup="false" CodeBehind="OrganizationalContacts.aspx.vb" Inherits="WebSysME.OrganizationalContacts" MasterPageFile="~/Site.Master"%>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >
      <link href="Styles/theLineStyleSheet.css" rel="stylesheet" />
     <div style="margin-left:2%">  
-    <h4>Organizational Contacts</h4>
+    <h4>Organizational Stakeholders</h4>
     <br />
     <div class="CustomHr">.</div><br />
     <asp:Button ID="cmdAddNew" runat="server" Text="Add New" CssClass="btn btn-default" Width="180px"/><br /><br />

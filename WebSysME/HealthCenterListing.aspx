@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="HealthCenterListing.aspx.vb" Inherits="WebSysME.HealthCenterListing"  Title="Health Centers" MasterPageFile ="~/Site.Master"%>
+﻿<%@ Page Title="Health Center Listing" Language="vb" AutoEventWireup="false" CodeBehind="HealthCenterListing.aspx.vb" Inherits="WebSysME.HealthCenterListing"  Title="Health Centers" MasterPageFile ="~/Site.Master"%>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <link href="Styles/theLineStyleSheet.css" rel="stylesheet" />

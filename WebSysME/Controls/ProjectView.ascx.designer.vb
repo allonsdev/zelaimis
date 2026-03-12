@@ -221,6 +221,15 @@ Partial Public Class ProjectView
     Protected WithEvents ucProjectDashboard As Global.WebSysME.ProjectDashboard
     
     '''<summary>
+    '''ucProjectActivityPaticipants control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ucProjectActivityPaticipants As Global.WebSysME.ProjectActivityPaticipants
+    
+    '''<summary>
     '''ucIndiactorDetailsControl control.
     '''</summary>
     '''<remarks>

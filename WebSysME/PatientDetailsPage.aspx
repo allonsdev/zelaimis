@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="PatientDetailsPage.aspx.vb" Inherits="WebSysME.PatientDetailsPage" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="PatientDetails" Language="vb" AutoEventWireup="false" CodeBehind="PatientDetailsPage.aspx.vb" Inherits="WebSysME.PatientDetailsPage" MasterPageFile="~/Site.Master"%>
   <%@ Register src="~/Controls/PatientControls/MultiPatientControls.ascx" tagname="PatientPlanDetails" tagprefix="uc1" %>
 <%@ Register src="~/Controls/PatientControls/PatientsDetailsControl.ascx" tagname="PatientDetails" tagprefix="uc2" %>
 <%@ Register src="~/Controls/PatientControls/GenogramControl.ascx" tagname="Genogram" tagprefix="uc4" %>

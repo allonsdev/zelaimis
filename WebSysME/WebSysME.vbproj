@@ -13,7 +13,7 @@
     <OutputType>Library</OutputType>
     <RootNamespace>WebSysME</RootNamespace>
     <AssemblyName>WebSysME</AssemblyName>
-    <TargetFrameworkVersion>v4.5.1</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <MyType>Custom</MyType>
     <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
@@ -22,6 +22,7 @@
     <IISExpressUseClassicPipelineMode />
     <TargetFrameworkProfile />
     <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -81,15 +82,13 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
-    <Reference Include="System.Drawing" />
-    <Reference Include="System.Core" />
     <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Web.Optimization">
       <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
     </Reference>
     <Reference Include="System.Web.Routing" />
-    <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
@@ -99,6 +98,7 @@
     <Reference Include="System.Configuration" />
     <Reference Include="System.Web.Services" />
     <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
     <Reference Include="Telerik.Web.UI, Version=2014.2.724.45, Culture=neutral, PublicKeyToken=121fae78165ba3d4, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>Components\Telerik.Web.UI.dll</HintPath>
@@ -172,6 +172,7 @@
     <Content Include="Content\bin\WebSysME.pdb" />
     <Content Include="Content\bin\WebSysME.xml" />
     <Content Include="Controls\ActivityAttendantsDetailsControl.ascx" />
+    <Content Include="Controls\ActivityParticipantsCapturing.ascx" />
     <Content Include="Controls\BeneficiaryControl.ascx" />
     <Content Include="Controls\BeneficiaryInterventionDetailsControl.ascx" />
     <Content Include="Controls\CashDonationDetailsControl.ascx" />
@@ -197,6 +198,7 @@
     <Content Include="Controls\ProjectActiviesParticipationMatrixControl.ascx" />
     <Content Include="Controls\ProjectActivityDetailsControl.ascx" />
     <Content Include="Controls\ProjectActivityDetailsMergedControls.ascx" />
+    <Content Include="Controls\ProjectActivityPaticipants.ascx" />
     <Content Include="Controls\ProjectDashboard.ascx" />
     <Content Include="Controls\ProjectGeoCoverageControl.ascx" />
     <Content Include="Controls\ProjectGoal.ascx" />
@@ -213,12 +215,76 @@
     <Content Include="Controls\ReachByProgrammeArea.ascx" />
     <Content Include="Controls\ReachByStrategyAreas.ascx" />
     <Content Include="Controls\TestUserControl1.ascx" />
+    <Content Include="GetData.aspx" />
+    <Content Include="GetDistricts.aspx" />
+    <Content Include="GIS.aspx" />
+    <Content Include="GIS.html" />
+    <Content Include="images\icons\folder.svg" />
+    <Content Include="images\Zela.jpg" />
+    <Content Include="MostSignificantChange.aspx" />
+    <Content Include="MyInTray.aspx" />
     <Content Include="OrganizationalPlanning\AnnualPlanActivityDetails.aspx" />
     <Content Include="OrganizationalPlanning\AnnualPlansListing.aspx" />
     <Content Include="OrganizationalPlanning\DepartmentalPlanDetails.aspx" />
     <Content Include="OrganizationalPlanning\IndividualOperatingPlan.aspx" />
     <Content Include="OrganizationalPlanning\StrategicActivityToObjectiveMapping.aspx" />
     <Content Include="PreferredSuppliers.aspx" />
+    <Content Include="ProjectActivitesGoalAreas.aspx" />
+    <Content Include="ProjectActivitesKeyExpectedResults.aspx" />
+    <Content Include="ProjectActivitesKeyInterventions.aspx" />
+    <Content Include="ProjectActivitesOutcomes.aspx" />
+    <Content Include="ProjectActivitesOutputs.aspx" />
+    <Content Include="ProjectActivitesStrategicObjectives.aspx" />
+    <Content Include="PVActivities.aspx" />
+    <Content Include="PVActivitiesParticipationMatrix.aspx" />
+    <Content Include="PVActivitiesTracking.aspx" />
+    <Content Include="PVActivityAssignments.aspx" />
+    <Content Include="PVActivityDetails.aspx" />
+    <Content Include="PVActivityParticipants.aspx" />
+    <Content Include="PVAddIndicator.aspx" />
+    <Content Include="PVAllFiles.aspx" />
+    <Content Include="PVAudio.aspx" />
+    <Content Include="PVBrief.aspx" />
+    <Content Include="PVCaseStudies.aspx" />
+    <Content Include="PVCommunityLevel.aspx" />
+    <Content Include="PVContacts.aspx" />
+    <Content Include="PVDashboard.aspx" />
+    <Content Include="PVDocumentation.aspx" />
+    <Content Include="PVEvaluation.aspx" />
+    <Content Include="PVFinalEvaluation.aspx" />
+    <Content Include="PVFocusGroupDiscussions.aspx" />
+    <Content Include="PVGeneralActivityFiles.aspx" />
+    <Content Include="PVGeoCoverage.aspx" />
+    <Content Include="PVGoal.aspx" />
+    <Content Include="PVGroups.aspx" />
+    <Content Include="PVHouseholds.aspx" />
+    <Content Include="PVIndicatorDetails.aspx" />
+    <Content Include="PVIndicatorInventory.aspx" />
+    <Content Include="PVIndicatorTracking.aspx" />
+    <Content Include="PVIndividualDatabases.aspx" />
+    <Content Include="PVIndividualDetails.aspx" />
+    <Content Include="PVIndividuals.aspx" />
+    <Content Include="PVKeyInformantInterviews.aspx" />
+    <Content Include="PVMidTermEvaluation.aspx" />
+    <Content Include="PVObjectives.aspx" />
+    <Content Include="PVObjectMapping.aspx" />
+    <Content Include="PVOrganisationalDatabases.aspx" />
+    <Content Include="PVOrganisationDetails.aspx" />
+    <Content Include="PVOutcomes.aspx" />
+    <Content Include="PVOutputs.aspx" />
+    <Content Include="PVPictures.aspx" />
+    <Content Include="PVProgressReports.aspx" />
+    <Content Include="PVProjectAreas.aspx" />
+    <Content Include="PVProjectSites.aspx" />
+    <Content Include="PVRapidAssessments.aspx" />
+    <Content Include="PVSchedule.aspx" />
+    <Content Include="PVSuccessStories.aspx" />
+    <Content Include="PVVideo.aspx" />
+    <Content Include="Settings\Images\CompanyLogo.jpg" />
+    <Content Include="Settings\WebSysZELA\Images\CompanyLogo.jpg" />
+    <Content Include="StrategicImplementationTracker.aspx" />
+    <Content Include="StrategicImplementationTrackerDetails.aspx" />
+    <Content Include="Test.aspx" />
     <Content Include="TestsWebForm.aspx" />
     <Content Include="CoreIndicatorDetails.aspx" />
     <Content Include="CoreIndicatorsList.aspx" />
@@ -1063,7 +1129,9 @@
     <Content Include="LibraryListing.aspx" />
     <Content Include="LocationManagement.aspx" />
     <Content Include="Login.aspx" />
-    <Content Include="LookupLists\LookupLists.xml" />
+    <Content Include="LookupLists\LookupLists.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="LookupLists\LookupListsManager.aspx" />
     <Content Include="MapLocationsPage.aspx" />
     <Content Include="Messaging\Confirmation.aspx" />
@@ -1183,12 +1251,14 @@
     <Content Include="TransporterDetails.aspx" />
     <Content Include="TransportersList.aspx" />
     <Content Include="UploadBeneficiaries.aspx" />
+    <Content Include="UserAdministrationControl\test.aspx" />
     <Content Include="WarehousesStockingHistory.aspx" />
     <Content Include="WebForm1.aspx" />
     <Content Include="WebForm2.aspx" />
     <Content Include="StockUpdates.aspx" />
     <Content Include="WebForm4.aspx" />
     <Content Include="WebForm5.aspx" />
+    <Content Include="ProjectView.master" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
     <Content Include="Scripts\jquery-1.10.2.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
@@ -1472,6 +1542,13 @@
       <DependentUpon>ActivityAttendantsDetailsControl.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="Controls\ActivityParticipantsCapturing.ascx.designer.vb">
+      <DependentUpon>ActivityParticipantsCapturing.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ActivityParticipantsCapturing.ascx.vb">
+      <DependentUpon>ActivityParticipantsCapturing.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="Controls\BeneficiaryControl.ascx.designer.vb">
       <DependentUpon>BeneficiaryControl.ascx</DependentUpon>
     </Compile>
@@ -1647,6 +1724,13 @@
       <DependentUpon>ProjectActivityDetailsMergedControls.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="Controls\ProjectActivityPaticipants.ascx.designer.vb">
+      <DependentUpon>ProjectActivityPaticipants.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ProjectActivityPaticipants.ascx.vb">
+      <DependentUpon>ProjectActivityPaticipants.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="Controls\ProjectDashboard.ascx.designer.vb">
       <DependentUpon>ProjectDashboard.ascx</DependentUpon>
     </Compile>
@@ -1759,6 +1843,41 @@
       <DependentUpon>TestUserControl1.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="GetData.aspx.designer.vb">
+      <DependentUpon>GetData.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GetData.aspx.vb">
+      <DependentUpon>GetData.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="GetDistricts.aspx.designer.vb">
+      <DependentUpon>GetDistricts.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GetDistricts.aspx.vb">
+      <DependentUpon>GetDistricts.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="GIS.aspx.designer.vb">
+      <DependentUpon>GIS.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GIS.aspx.vb">
+      <DependentUpon>GIS.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="MostSignificantChange.aspx.designer.vb">
+      <DependentUpon>MostSignificantChange.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MostSignificantChange.aspx.vb">
+      <DependentUpon>MostSignificantChange.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="MyInTray.aspx.designer.vb">
+      <DependentUpon>MyInTray.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MyInTray.aspx.vb">
+      <DependentUpon>MyInTray.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="OrganizationalPlanning\AnnualPlanActivityDetails.aspx.designer.vb">
       <DependentUpon>AnnualPlanActivityDetails.aspx</DependentUpon>
     </Compile>
@@ -1800,6 +1919,391 @@
     <Compile Include="PreferredSuppliers.aspx.vb">
       <DependentUpon>PreferredSuppliers.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ProjectActivitesGoalAreas.aspx.designer.vb">
+      <DependentUpon>ProjectActivitesGoalAreas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectActivitesGoalAreas.aspx.vb">
+      <DependentUpon>ProjectActivitesGoalAreas.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="ProjectActivitesKeyExpectedResults.aspx.designer.vb">
+      <DependentUpon>ProjectActivitesKeyExpectedResults.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectActivitesKeyExpectedResults.aspx.vb">
+      <DependentUpon>ProjectActivitesKeyExpectedResults.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="ProjectActivitesKeyInterventions.aspx.designer.vb">
+      <DependentUpon>ProjectActivitesKeyInterventions.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectActivitesKeyInterventions.aspx.vb">
+      <DependentUpon>ProjectActivitesKeyInterventions.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="ProjectActivitesOutcomes.aspx.designer.vb">
+      <DependentUpon>ProjectActivitesOutcomes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectActivitesOutcomes.aspx.vb">
+      <DependentUpon>ProjectActivitesOutcomes.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="ProjectActivitesOutputs.aspx.designer.vb">
+      <DependentUpon>ProjectActivitesOutputs.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectActivitesOutputs.aspx.vb">
+      <DependentUpon>ProjectActivitesOutputs.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="ProjectActivitesStrategicObjectives.aspx.designer.vb">
+      <DependentUpon>ProjectActivitesStrategicObjectives.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectActivitesStrategicObjectives.aspx.vb">
+      <DependentUpon>ProjectActivitesStrategicObjectives.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="ProjectView.master.designer.vb">
+      <DependentUpon>ProjectView.master</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectView.master.vb">
+      <DependentUpon>ProjectView.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PVActivities.aspx.designer.vb">
+      <DependentUpon>PVActivities.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVActivities.aspx.vb">
+      <DependentUpon>PVActivities.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVActivitiesParticipationMatrix.aspx.designer.vb">
+      <DependentUpon>PVActivitiesParticipationMatrix.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVActivitiesParticipationMatrix.aspx.vb">
+      <DependentUpon>PVActivitiesParticipationMatrix.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVActivitiesTracking.aspx.designer.vb">
+      <DependentUpon>PVActivitiesTracking.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVActivitiesTracking.aspx.vb">
+      <DependentUpon>PVActivitiesTracking.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVActivityAssignments.aspx.designer.vb">
+      <DependentUpon>PVActivityAssignments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVActivityAssignments.aspx.vb">
+      <DependentUpon>PVActivityAssignments.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVActivityDetails.aspx.designer.vb">
+      <DependentUpon>PVActivityDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVActivityDetails.aspx.vb">
+      <DependentUpon>PVActivityDetails.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVActivityParticipants.aspx.designer.vb">
+      <DependentUpon>PVActivityParticipants.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVActivityParticipants.aspx.vb">
+      <DependentUpon>PVActivityParticipants.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVAddIndicator.aspx.designer.vb">
+      <DependentUpon>PVAddIndicator.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVAddIndicator.aspx.vb">
+      <DependentUpon>PVAddIndicator.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVAllFiles.aspx.designer.vb">
+      <DependentUpon>PVAllFiles.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVAllFiles.aspx.vb">
+      <DependentUpon>PVAllFiles.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVAudio.aspx.designer.vb">
+      <DependentUpon>PVAudio.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVAudio.aspx.vb">
+      <DependentUpon>PVAudio.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVBrief.aspx.designer.vb">
+      <DependentUpon>PVBrief.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVBrief.aspx.vb">
+      <DependentUpon>PVBrief.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVCaseStudies.aspx.designer.vb">
+      <DependentUpon>PVCaseStudies.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVCaseStudies.aspx.vb">
+      <DependentUpon>PVCaseStudies.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVCommunityLevel.aspx.designer.vb">
+      <DependentUpon>PVCommunityLevel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVCommunityLevel.aspx.vb">
+      <DependentUpon>PVCommunityLevel.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVContacts.aspx.designer.vb">
+      <DependentUpon>PVContacts.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVContacts.aspx.vb">
+      <DependentUpon>PVContacts.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVDashboard.aspx.designer.vb">
+      <DependentUpon>PVDashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVDashboard.aspx.vb">
+      <DependentUpon>PVDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVDocumentation.aspx.designer.vb">
+      <DependentUpon>PVDocumentation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVDocumentation.aspx.vb">
+      <DependentUpon>PVDocumentation.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVEvaluation.aspx.designer.vb">
+      <DependentUpon>PVEvaluation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVEvaluation.aspx.vb">
+      <DependentUpon>PVEvaluation.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVFinalEvaluation.aspx.designer.vb">
+      <DependentUpon>PVFinalEvaluation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVFinalEvaluation.aspx.vb">
+      <DependentUpon>PVFinalEvaluation.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVFocusGroupDiscussions.aspx.designer.vb">
+      <DependentUpon>PVFocusGroupDiscussions.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVFocusGroupDiscussions.aspx.vb">
+      <DependentUpon>PVFocusGroupDiscussions.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVGeneralActivityFiles.aspx.designer.vb">
+      <DependentUpon>PVGeneralActivityFiles.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVGeneralActivityFiles.aspx.vb">
+      <DependentUpon>PVGeneralActivityFiles.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVGeoCoverage.aspx.designer.vb">
+      <DependentUpon>PVGeoCoverage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVGeoCoverage.aspx.vb">
+      <DependentUpon>PVGeoCoverage.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVGoal.aspx.designer.vb">
+      <DependentUpon>PVGoal.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVGoal.aspx.vb">
+      <DependentUpon>PVGoal.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVGroups.aspx.designer.vb">
+      <DependentUpon>PVGroups.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVGroups.aspx.vb">
+      <DependentUpon>PVGroups.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVHouseholds.aspx.designer.vb">
+      <DependentUpon>PVHouseholds.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVHouseholds.aspx.vb">
+      <DependentUpon>PVHouseholds.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVIndicatorDetails.aspx.designer.vb">
+      <DependentUpon>PVIndicatorDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVIndicatorDetails.aspx.vb">
+      <DependentUpon>PVIndicatorDetails.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVIndicatorInventory.aspx.designer.vb">
+      <DependentUpon>PVIndicatorInventory.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVIndicatorInventory.aspx.vb">
+      <DependentUpon>PVIndicatorInventory.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVIndicatorTracking.aspx.designer.vb">
+      <DependentUpon>PVIndicatorTracking.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVIndicatorTracking.aspx.vb">
+      <DependentUpon>PVIndicatorTracking.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVIndividualDatabases.aspx.designer.vb">
+      <DependentUpon>PVIndividualDatabases.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVIndividualDatabases.aspx.vb">
+      <DependentUpon>PVIndividualDatabases.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVIndividualDetails.aspx.designer.vb">
+      <DependentUpon>PVIndividualDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVIndividualDetails.aspx.vb">
+      <DependentUpon>PVIndividualDetails.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVIndividuals.aspx.designer.vb">
+      <DependentUpon>PVIndividuals.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVIndividuals.aspx.vb">
+      <DependentUpon>PVIndividuals.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVKeyInformantInterviews.aspx.designer.vb">
+      <DependentUpon>PVKeyInformantInterviews.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVKeyInformantInterviews.aspx.vb">
+      <DependentUpon>PVKeyInformantInterviews.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVMidTermEvaluation.aspx.designer.vb">
+      <DependentUpon>PVMidTermEvaluation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVMidTermEvaluation.aspx.vb">
+      <DependentUpon>PVMidTermEvaluation.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVObjectives.aspx.designer.vb">
+      <DependentUpon>PVObjectives.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVObjectives.aspx.vb">
+      <DependentUpon>PVObjectives.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVObjectMapping.aspx.designer.vb">
+      <DependentUpon>PVObjectMapping.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVObjectMapping.aspx.vb">
+      <DependentUpon>PVObjectMapping.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVOrganisationalDatabases.aspx.designer.vb">
+      <DependentUpon>PVOrganisationalDatabases.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVOrganisationalDatabases.aspx.vb">
+      <DependentUpon>PVOrganisationalDatabases.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVOrganisationDetails.aspx.designer.vb">
+      <DependentUpon>PVOrganisationDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVOrganisationDetails.aspx.vb">
+      <DependentUpon>PVOrganisationDetails.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVOutcomes.aspx.designer.vb">
+      <DependentUpon>PVOutcomes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVOutcomes.aspx.vb">
+      <DependentUpon>PVOutcomes.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVOutputs.aspx.designer.vb">
+      <DependentUpon>PVOutputs.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVOutputs.aspx.vb">
+      <DependentUpon>PVOutputs.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVPictures.aspx.designer.vb">
+      <DependentUpon>PVPictures.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVPictures.aspx.vb">
+      <DependentUpon>PVPictures.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVProgressReports.aspx.designer.vb">
+      <DependentUpon>PVProgressReports.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVProgressReports.aspx.vb">
+      <DependentUpon>PVProgressReports.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVProjectAreas.aspx.designer.vb">
+      <DependentUpon>PVProjectAreas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVProjectAreas.aspx.vb">
+      <DependentUpon>PVProjectAreas.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVProjectSites.aspx.designer.vb">
+      <DependentUpon>PVProjectSites.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVProjectSites.aspx.vb">
+      <DependentUpon>PVProjectSites.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVRapidAssessments.aspx.designer.vb">
+      <DependentUpon>PVRapidAssessments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVRapidAssessments.aspx.vb">
+      <DependentUpon>PVRapidAssessments.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVSchedule.aspx.designer.vb">
+      <DependentUpon>PVSchedule.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVSchedule.aspx.vb">
+      <DependentUpon>PVSchedule.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVSuccessStories.aspx.designer.vb">
+      <DependentUpon>PVSuccessStories.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVSuccessStories.aspx.vb">
+      <DependentUpon>PVSuccessStories.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PVVideo.aspx.designer.vb">
+      <DependentUpon>PVVideo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PVVideo.aspx.vb">
+      <DependentUpon>PVVideo.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="StrategicImplementationTracker.aspx.designer.vb">
+      <DependentUpon>StrategicImplementationTracker.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StrategicImplementationTracker.aspx.vb">
+      <DependentUpon>StrategicImplementationTracker.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="StrategicImplementationTrackerDetails.aspx.designer.vb">
+      <DependentUpon>StrategicImplementationTrackerDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StrategicImplementationTrackerDetails.aspx.vb">
+      <DependentUpon>StrategicImplementationTrackerDetails.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Test.aspx.designer.vb">
+      <DependentUpon>Test.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Test.aspx.vb">
+      <DependentUpon>Test.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="TestsWebForm.aspx.designer.vb">
       <DependentUpon>TestsWebForm.aspx</DependentUpon>
@@ -3367,6 +3871,7 @@
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
       <DependentUpon>Application.myapp</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="My Project\MyExtensions\MyWebExtension.vb">
       <VBMyExtensionTemplateID>Microsoft.VisualBasic.Web.MyExtension</VBMyExtensionTemplateID>
@@ -3949,6 +4454,13 @@
     <Compile Include="UserAdministrationControl\PasswordPolicyManagementConsole.ascx.vb">
       <DependentUpon>PasswordPolicyManagementConsole.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserAdministrationControl\test.aspx.designer.vb">
+      <DependentUpon>test.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UserAdministrationControl\test.aspx.vb">
+      <DependentUpon>test.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="UserAdministrationControl\Userpermissions.ascx.designer.vb">
       <DependentUpon>Userpermissions.ascx</DependentUpon>

@@ -167,6 +167,15 @@ Partial Public Class BeneficiaryDetailsControl
     Protected WithEvents radDateofBirth As Global.Telerik.Web.UI.RadDatePicker
     
     '''<summary>
+    '''cboAgeCategory control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cboAgeCategory As Global.System.Web.UI.WebControls.DropDownList
+    
+    '''<summary>
     '''cboSex control.
     '''</summary>
     '''<remarks>
@@ -183,6 +192,24 @@ Partial Public Class BeneficiaryDetailsControl
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtNationlIDNo As Global.System.Web.UI.WebControls.TextBox
+    
+    '''<summary>
+    '''txtEmailAddress control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtEmailAddress As Global.System.Web.UI.WebControls.TextBox
+    
+    '''<summary>
+    '''RegularExpressionValidator1 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents RegularExpressionValidator1 As Global.System.Web.UI.WebControls.RegularExpressionValidator
     
     '''<summary>
     '''txtContactNo control.

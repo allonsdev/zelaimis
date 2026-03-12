@@ -12,7 +12,7 @@ Option Explicit On
 
 
 Partial Public Class SecurityPolicyManagement
-
+    
     '''<summary>
     '''ucPasswordPolicyControl control.
     '''</summary>
@@ -20,5 +20,5 @@ Partial Public Class SecurityPolicyManagement
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents ucPasswordPolicyControl As Global.WebsysME.PasswordPolicyManagementConsole
+    Protected WithEvents ucPasswordPolicyControl As Global.WebSysME.PasswordPolicyManagementConsole
 End Class

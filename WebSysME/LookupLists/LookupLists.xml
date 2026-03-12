@@ -31,10 +31,10 @@
     <Editable>1</Editable>
     <ListName>Strategic Plans</ListName>
     <ListDescription>A list of sStrategic Plans</ListDescription>
-    <SelectQuery>SELECT [StrategicPlanID], [StrategicPlan] FROM [luFACTStrategicPlans]</SelectQuery>
-    <InsertQuery>INSERT INTO [luFACTStrategicPlans] ([StrategicPlan]) VALUES (%3%)</InsertQuery>
-    <UpdateQuery>UPDATE [luFACTStrategicPlans] SET [StrategicPlan]=%3% WHERE [StrategicPlanID]=%2%</UpdateQuery>
-    <DeleteQuery>DELETE FROM [luFACTStrategicPlans] WHERE [StrategicPlanID]=%2%</DeleteQuery>
+    <SelectQuery>SELECT [StrategicPlanID], [StrategicPlan] FROM [luStrategicPlans]</SelectQuery>
+    <InsertQuery>INSERT INTO [luStrategicPlans] ([StrategicPlan]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luStrategicPlans] SET [StrategicPlan]=%3% WHERE [StrategicPlanID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luStrategicPlans] WHERE [StrategicPlanID]=%2%</DeleteQuery>
     <HiddenColumns>StrategicPlanID</HiddenColumns>
     <NonEditableColumns>StrategicPlanID</NonEditableColumns>
     <RequiredFields></RequiredFields>
@@ -61,12 +61,28 @@
 <LookupList>
     <Display>1</Display>
     <Editable>1</Editable>
+    <ListName>Strategic Key Performance Indicators</ListName>
+    <ListDescription>A list of Strategic Key Performance Indicators</ListDescription>
+    <SelectQuery>SELECT [StratKeyPerformanceIndicatorID], [StratKeyPerformanceIndicator] FROM [luOrganizationalStratKeyPerformanceIndicators]</SelectQuery>
+    <InsertQuery>INSERT INTO [luOrganizationalStratKeyPerformanceIndicators] ([StratKeyPerformanceIndicator]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luOrganizationalStratKeyPerformanceIndicators] SET [StratKeyPerformanceIndicator]=%3% WHERE [StratKeyPerformanceIndicatorID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luOrganizationalStratKeyPerformanceIndicators] WHERE [StratKeyPerformanceIndicatorID]=%2%</DeleteQuery>
+    <HiddenColumns>StratKeyPerformanceIndicatorID</HiddenColumns>
+    <NonEditableColumns>StratKeyPerformanceIndicatorID</NonEditableColumns>
+    <RequiredFields></RequiredFields>
+    <Filter>0</Filter>
+    <PermissionID>0</PermissionID>
+    <DeleteAllowed>1</DeleteAllowed>
+  </LookupList>
+<LookupList>
+    <Display>1</Display>
+    <Editable>1</Editable>
     <ListName>Organizational Pillars</ListName>
     <ListDescription>A list of Organizational Pillars</ListDescription>
-    <SelectQuery>SELECT [PillarID], [Pillar] FROM [luFACTPillars]</SelectQuery>
-    <InsertQuery>INSERT INTO [luFACTPillars] ([Pillar]) VALUES (%3%)</InsertQuery>
-    <UpdateQuery>UPDATE [luFACTPillars] SET [Pillar]=%3% WHERE [PillarID]=%2%</UpdateQuery>
-    <DeleteQuery>DELETE FROM [luFACTPillars] WHERE [PillarID]=%2%</DeleteQuery>
+    <SelectQuery>SELECT [PillarID], [Pillar] FROM [luPillars]</SelectQuery>
+    <InsertQuery>INSERT INTO [luPillars] ([Pillar]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luPillars] SET [Pillar]=%3% WHERE [PillarID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luPillars] WHERE [PillarID]=%2%</DeleteQuery>
     <HiddenColumns>PillarID</HiddenColumns>
     <NonEditableColumns>PillarID</NonEditableColumns>
     <RequiredFields></RequiredFields>
@@ -79,10 +95,10 @@
     <Editable>1</Editable>
     <ListName>Strategic Objectives</ListName>
     <ListDescription>A list of Strategic Objectives</ListDescription>
-    <SelectQuery>SELECT [StrategicObjectiveID], [StrategicObjective] FROM [luFACTStrategicObjectives]</SelectQuery>
-    <InsertQuery>INSERT INTO [luFACTStrategicObjectives] ([StrategicObjective]) VALUES (%3%)</InsertQuery>
-    <UpdateQuery>UPDATE [luFACTStrategicObjectives] SET [StrategicObjective]=%3% WHERE [StrategicObjectiveID]=%2%</UpdateQuery>
-    <DeleteQuery>DELETE FROM [luFACTStrategicObjectives] WHERE [StrategicObjectiveID]=%2%</DeleteQuery>
+    <SelectQuery>SELECT [StrategicObjectiveID], [StrategicObjective] FROM [luStrategicObjectives]</SelectQuery>
+    <InsertQuery>INSERT INTO [luStrategicObjectives] ([StrategicObjective]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luStrategicObjectives] SET [StrategicObjective]=%3% WHERE [StrategicObjectiveID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luStrategicObjectives] WHERE [StrategicObjectiveID]=%2%</DeleteQuery>
     <HiddenColumns>StrategicObjectiveID</HiddenColumns>
     <NonEditableColumns>StrategicObjectiveID</NonEditableColumns>
     <RequiredFields></RequiredFields>
@@ -95,10 +111,10 @@
     <Editable>1</Editable>
     <ListName>Strategic Activities</ListName>
     <ListDescription>A list of Strategic Activities</ListDescription>
-    <SelectQuery>SELECT [StrategicActivityID], [StrategicActivity] FROM [luFACTStrategicActivities]</SelectQuery>
-    <InsertQuery>INSERT INTO [luFACTStrategicActivities] ([StrategicActivity]) VALUES (%3%)</InsertQuery>
-    <UpdateQuery>UPDATE [luFACTStrategicActivities] SET [StrategicActivity]=%3% WHERE [StrategicActivityID]=%2%</UpdateQuery>
-    <DeleteQuery>DELETE FROM [luFACTStrategicActivities] WHERE [StrategicActivityID]=%2%</DeleteQuery>
+    <SelectQuery>SELECT [StrategicActivityID], [StrategicActivity] FROM [luStrategicActivities]</SelectQuery>
+    <InsertQuery>INSERT INTO [luStrategicActivities] ([StrategicActivity]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luStrategicActivities] SET [StrategicActivity]=%3% WHERE [StrategicActivityID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luStrategicActivities] WHERE [StrategicActivityID]=%2%</DeleteQuery>
     <HiddenColumns>StrategicActivityID</HiddenColumns>
     <NonEditableColumns>StrategicActivityID</NonEditableColumns>
     <RequiredFields></RequiredFields>
@@ -111,12 +127,12 @@
     <Editable>1</Editable>
     <ListName>Quarters</ListName>
     <ListDescription>A list of Quarters</ListDescription>
-    <SelectQuery>SELECT [FACTQuarterID], [FACTQuarter] FROM [luFACTQuarters]</SelectQuery>
-    <InsertQuery>INSERT INTO [luFACTQuarters] ([FACTQuarter]) VALUES (%3%)</InsertQuery>
-    <UpdateQuery>UPDATE [luFACTQuarters] SET [FACTQuarter]=%3% WHERE [FACTQuarterID]=%2%</UpdateQuery>
-    <DeleteQuery>DELETE FROM [luFACTQuarters] WHERE [FACTQuarterID]=%2%</DeleteQuery>
-    <HiddenColumns>FACTQuarterID</HiddenColumns>
-    <NonEditableColumns>FACTQuarterID</NonEditableColumns>
+    <SelectQuery>SELECT [QuarterID], [Quarter] FROM [luQuarters]</SelectQuery>
+    <InsertQuery>INSERT INTO [luQuarters] ([Quarter]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luQuarters] SET [Quarter]=%3% WHERE [QuarterID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luQuarters] WHERE [QuarterID]=%2%</DeleteQuery>
+    <HiddenColumns>QuarterID</HiddenColumns>
+    <NonEditableColumns>QuarterID</NonEditableColumns>
     <RequiredFields></RequiredFields>
     <Filter>0</Filter>
     <PermissionID>0</PermissionID>
@@ -127,10 +143,10 @@
     <Editable>1</Editable>
     <ListName>Annual Plan Activities</ListName>
     <ListDescription>A list of Annual Plan Activities</ListDescription>
-    <SelectQuery>SELECT [AnnualPlanActivityID], [AnnualPlanActivity] FROM [luFACTAnnualPlanActivities]</SelectQuery>
-    <InsertQuery>INSERT INTO [luFACTAnnualPlanActivities] ([AnnualPlanActivity]) VALUES (%3%)</InsertQuery>
-    <UpdateQuery>UPDATE [luFACTAnnualPlanActivities] SET [AnnualPlanActivity]=%3% WHERE [AnnualPlanActivityID]=%2%</UpdateQuery>
-    <DeleteQuery>DELETE FROM [luFACTAnnualPlanActivities] WHERE [AnnualPlanActivityID]=%2%</DeleteQuery>
+    <SelectQuery>SELECT [AnnualPlanActivityID], [Description] FROM [luAnnualPlanActivities]</SelectQuery>
+    <InsertQuery>INSERT INTO [luAnnualPlanActivities] ([Description]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luAnnualPlanActivities] SET [Description]=%3% WHERE [AnnualPlanActivityID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luAnnualPlanActivities] WHERE [AnnualPlanActivityID]=%2%</DeleteQuery>
     <HiddenColumns>AnnualPlanActivityID</HiddenColumns>
     <NonEditableColumns>AnnualPlanActivityID</NonEditableColumns>
     <RequiredFields></RequiredFields>
@@ -143,10 +159,10 @@
     <Editable>1</Editable>
     <ListName>Quarterly Plan Activities</ListName>
     <ListDescription>A list of Quarterly Plan Activities</ListDescription>
-    <SelectQuery>SELECT [QuarterlyPlanActivityID], [QuarterlyPlanActivity] FROM [luFACTQuarterlyPlanActivities]</SelectQuery>
-    <InsertQuery>INSERT INTO [luFACTQuarterlyPlanActivities] ([QuarterlyPlanActivity]) VALUES (%3%)</InsertQuery>
-    <UpdateQuery>UPDATE [luFACTQuarterlyPlanActivities] SET [QuarterlyPlanActivity]=%3% WHERE [QuarterlyPlanActivityID]=%2%</UpdateQuery>
-    <DeleteQuery>DELETE FROM [luFACTQuarterlyPlanActivities] WHERE [QuarterlyPlanActivityID]=%2%</DeleteQuery>
+    <SelectQuery>SELECT [QuarterlyPlanActivityID], [QuarterlyPlanActivity] FROM [luQuarterlyPlanActivities]</SelectQuery>
+    <InsertQuery>INSERT INTO [luQuarterlyPlanActivities] ([QuarterlyPlanActivity]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luQuarterlyPlanActivities] SET [QuarterlyPlanActivity]=%3% WHERE [QuarterlyPlanActivityID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luQuarterlyPlanActivities] WHERE [QuarterlyPlanActivityID]=%2%</DeleteQuery>
     <HiddenColumns>QuarterlyPlanActivityID</HiddenColumns>
     <NonEditableColumns>QuarterlyPlanActivityID</NonEditableColumns>
     <RequiredFields></RequiredFields>
@@ -159,10 +175,10 @@
     <Editable>1</Editable>
     <ListName>Monthly Plan Activities</ListName>
     <ListDescription>A list of Monthly Plan Activities</ListDescription>
-    <SelectQuery>SELECT [MonthlyPlanActivityID], [MonthlyPlanActivity] FROM [luFACTMonthlyPlanActivities]</SelectQuery>
-    <InsertQuery>INSERT INTO [luFACTMonthlyPlanActivities] ([MonthlyPlanActivity]) VALUES (%3%)</InsertQuery>
-    <UpdateQuery>UPDATE [luFACTMonthlyPlanActivities] SET [MonthlyPlanActivity]=%3% WHERE [MonthlyPlanActivityID]=%2%</UpdateQuery>
-    <DeleteQuery>DELETE FROM [luFACTMonthlyPlanActivities] WHERE [MonthlyPlanActivityID]=%2%</DeleteQuery>
+    <SelectQuery>SELECT [MonthlyPlanActivityID], [MonthlyPlanActivity] FROM [luMonthlyPlanActivities]</SelectQuery>
+    <InsertQuery>INSERT INTO [luMonthlyPlanActivities] ([MonthlyPlanActivity]) VALUES (%3%)</InsertQuery>
+    <UpdateQuery>UPDATE [luMonthlyPlanActivities] SET [MonthlyPlanActivity]=%3% WHERE [MonthlyPlanActivityID]=%2%</UpdateQuery>
+    <DeleteQuery>DELETE FROM [luMonthlyPlanActivities] WHERE [MonthlyPlanActivityID]=%2%</DeleteQuery>
     <HiddenColumns>MonthlyPlanActivityID</HiddenColumns>
     <NonEditableColumns>MonthlyPlanActivityID</NonEditableColumns>
     <RequiredFields></RequiredFields>

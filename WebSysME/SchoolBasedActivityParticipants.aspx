@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="SchoolBasedActivityParticipants.aspx.vb" Inherits="WebSysME.SchoolBasedActivityParticipants"  MaintainScrollPositionOnPostback="true"  %>
+﻿<%@ Page Title="School Based Activity Participants" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="SchoolBasedActivityParticipants.aspx.vb" Inherits="WebSysME.SchoolBasedActivityParticipants"  MaintainScrollPositionOnPostback="true"  %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">

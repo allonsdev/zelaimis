@@ -20,6 +20,7 @@
 <%@ Register Src="~/Controls/ProjectActivityDetailsMergedControls.ascx" TagPrefix="uc19" TagName="ucProjectActivityDetailsMergedControls" %>
 <%@ Register Src="~/Controls/ProjectActiviesParticipationMatrixControl.ascx" TagPrefix="uc20" TagName="ucProjectActiviesParticipationMatrixControl" %>
 <%@ Register Src="~/Controls/ProjectLibraryFilesControl.ascx" TagPrefix="uc21" TagName="ucProjectLibraryFilesControl" %>
+<%@ Register src="ProjectActivityPaticipants.ascx" tagname="ucProjectActivityPaticipants" tagprefix="uc22" %>
 
 <link href="../Styles/theLineStyleSheet.css" rel="stylesheet" />
 
@@ -79,29 +80,23 @@
                                         </telerik:RadTreeNode>
                                         <telerik:RadTreeNode runat="server" Text="Activities Participation Matrix" Value="ActivitiesParticipationMatrix">
                                         </telerik:RadTreeNode>
-                                        <telerik:RadTreeNode runat="server" AllowDrop="False" Text="Project Meetings" Value="Project Meetings">
-                                        </telerik:RadTreeNode>
                                         <telerik:RadTreeNode runat="server" AllowDrag="False" Expanded="True" Text="Progress reports" Value="Progress Reports">
                                         </telerik:RadTreeNode>
-                                        <telerik:RadTreeNode runat="server" AllowDrag="False" Expanded="True" Text="Trip Reports" Value="Project Trips">
-                                        </telerik:RadTreeNode>
                                     </Nodes>
                                 </telerik:RadTreeNode>
-                                <telerik:RadTreeNode runat="server" Text="Contacts" Expanded="true" AllowDrag="false">
+                                <telerik:RadTreeNode runat="server" Text="Stakeholder Databases" Expanded="true" AllowDrag="false">
                                     <Nodes>
-                                         <telerik:RadTreeNode runat="server" Text="OrganizationalContacts" Value="OrganizationalContacts">
+                                         <telerik:RadTreeNode runat="server" Text="Organizational Databases" Value="OrganizationalContacts">
                                          </telerik:RadTreeNode>
-                                        <telerik:RadTreeNode runat="server" Text="IndividualContacts" Value="IndividualContacts">
+                                        <telerik:RadTreeNode runat="server" Text="Individual Databases" Value="IndividualContacts">
                                          </telerik:RadTreeNode>
                                     </Nodes>
                                 </telerik:RadTreeNode>
-<telerik:RadTreeNode runat="server" Text="Beneficiaries" Expanded="True" AllowDrag="False"><Nodes>
-<telerik:RadTreeNode runat="server" Text="Institutions/Organizations" Value="Organizations" Expanded="True" AllowDrag="False"></telerik:RadTreeNode>
-    <telerik:RadTreeNode runat="server" Text="TertiaryInstitutions" Value="TertiaryInstitutions">
-    </telerik:RadTreeNode>
-<telerik:RadTreeNode runat="server" Text="Schools" Value="Schools" Expanded="True" AllowDrag="False"></telerik:RadTreeNode>
+<telerik:RadTreeNode runat="server" Text="Participants" Expanded="True" AllowDrag="False"><Nodes>
+<%--<telerik:RadTreeNode runat="server" Text="Institutions/Organizations" Value="Organizations" Expanded="True" AllowDrag="False"></telerik:RadTreeNode>
+
     <telerik:RadTreeNode runat="server" AllowDrag="False" Expanded="True" Text="Health Centers" Value="HealthCenters">
-    </telerik:RadTreeNode>
+    </telerik:RadTreeNode>--%>
 <telerik:RadTreeNode runat="server" Text="Community Level" Expanded="True" AllowDrag="False" Value="Community">
 </telerik:RadTreeNode>
     <telerik:RadTreeNode runat="server" AllowDrag="False" Expanded="True" Text="Groups" Value="Groups">
@@ -112,7 +107,7 @@
     </telerik:RadTreeNode>
 </Nodes>
 </telerik:RadTreeNode>
-                                <telerik:RadTreeNode runat="server" Text="Library" Expanded="false" AllowDrag="false">
+                                <telerik:RadTreeNode runat="server" Text="Knowledge Repository" Expanded="false" AllowDrag="false">
                                     <Nodes>
                                         <telerik:RadTreeNode runat="server" Text="All Files" Value="Library" >
                                         </telerik:RadTreeNode>
@@ -263,6 +258,7 @@
                     <uc15:ucIndicatorTracking runat="server" id="ucIndicatorTracking" Visible="false"   />
                     <uc16:ucProjectObjectsMapping runat="server" ID="ucProjectObjectsMapping"   Visible="false" />
                     <uc17:ucProjectDashboard runat="server" ID="ucProjectDashboard" Visible="false"/>
+                    <uc22:ucProjectActivityPaticipants ID="ucProjectActivityPaticipants" runat="server" Visible="false" />
                     <uc18:ucIndiactorDetailsControl runat="server" ID="ucIndiactorDetailsControl" Visible="false" />
                     <uc19:ucProjectActivityDetailsMergedControls runat="server" ID="ucProjectActivityDetailsMergedControls"  Visible="false"/>
                     <uc20:ucProjectActiviesParticipationMatrixControl runat="server" ID="ucProjectActiviesParticipationMatrixControl" visible =" false"/>

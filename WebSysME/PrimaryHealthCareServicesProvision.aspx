@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="PrimaryHealthCareServicesProvision.aspx.vb" Inherits="WebSysME.PrimaryHealthCareServicesProvision" %>
+﻿<%@ Page Title="Primary Health Care Services Provision" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="PrimaryHealthCareServicesProvision.aspx.vb" Inherits="WebSysME.PrimaryHealthCareServicesProvision" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">

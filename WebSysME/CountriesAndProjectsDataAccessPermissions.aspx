@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="CountriesAndProjectsDataAccessPermissions.aspx.vb" Inherits="WebSysME.CountriesAndProjectsDataAccessPermissions" MaintainScrollPositionOnPostback="true" %>
+﻿<%@ Page Title="Countries & Projects Data Access Permissions" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="CountriesAndProjectsDataAccessPermissions.aspx.vb" Inherits="WebSysME.CountriesAndProjectsDataAccessPermissions" MaintainScrollPositionOnPostback="true" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -34,7 +34,7 @@
         </tr> 
          <tr>
              <td><b>Users</b></td>
-             <td><b>Countries</b></td>
+             <td><b></b></td>
              <td><b>Projects</b></td>
              <td><b>Organizations</b></td>
          </tr>
@@ -46,7 +46,7 @@
               <asp:ListBox ID="lstUsers" runat="server" SelectionMode="Single" DataValueField="UserID" DataTextField="UserName" Width="290px" Height="300px" AutoPostBack="True">
               </asp:ListBox>
           </td><td style="vertical-align:top">
-           <telerik:RadGrid ID="gwCountries" runat="server" AllowMultiRowSelection="True" CellPadding="0" GroupPanelPosition="Top" Height="100%" Width="290px" PageSize="20" AutoGenerateColumns="False">
+           <telerik:RadGrid ID="gwCountries" runat="server" AllowMultiRowSelection="True" CellPadding="0" GroupPanelPosition="Top" Height="100%" Width="290px" PageSize="20" AutoGenerateColumns="False" Visible ="false" >
                 <MasterTableView AllowPaging="True" AlternatingItemStyle-BackColor="#66ccff" PagerStyle-Mode="NextPrevNumericAndAdvanced">
                     <CommandItemSettings ExportToPdfText="Export to Pdf" />
                     <RowIndicatorColumn>

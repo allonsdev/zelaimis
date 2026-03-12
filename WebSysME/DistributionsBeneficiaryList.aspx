@@ -1,9 +1,9 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="DistributionsBeneficiaryList.aspx.vb" Inherits="WebSysME.DistributionsBeneficiaryList" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Distribution Projections List" Language="vb" AutoEventWireup="false" CodeBehind="DistributionsBeneficiaryList.aspx.vb" Inherits="WebSysME.DistributionsBeneficiaryList" MasterPageFile="~/Site.Master"%>
 
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >
     <div style="margin-left:2%">
-    <h4>Distributions Beneficiaries</h4>
+    <h4>Distributions Participants</h4>
     <br />
         <asp:Button ID="cmdNew" runat="server" Text="Add New" CssClass="btn btn-default"/>
     <telerik:RadGrid ID="radTraining" runat="server" GridLines="None" Height="80%" 

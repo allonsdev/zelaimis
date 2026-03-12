@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="GeneralActivityList.aspx.vb" Inherits="WebSysME.GeneralActivityList" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="General Activity List" Language="vb" AutoEventWireup="false" CodeBehind="GeneralActivityList.aspx.vb" Inherits="WebSysME.GeneralActivityList" MasterPageFile="~/Site.Master"%>
 
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >

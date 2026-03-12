@@ -2,7 +2,7 @@
 
     <table cellpadding="4" cellspacing="0" border="0" style="width:80%;margin-left:2%"> 
 	<tr> 
-		<td colspan="4" class="PageTitle"><h4>Distribution Beneficiaries Details</h4></td> 
+		<td colspan="4" class="PageTitle"><h4>Distribution Participants Details</h4></td> 
 	</tr>
     <tr> 
 		<td colspan="4"> <br />
@@ -26,7 +26,7 @@
         	<td ><asp:dropdownlist id="cboDistribution" runat="server" CssClass="form-control"></asp:dropdownlist> </td> 
 	</tr> 
 	<tr> 
-		<td >Beneficiary Type</td> 
+		<td >Participant Type</td> 
         	<td ><asp:dropdownlist id="cboBeneficiaryType" runat="server" AutoPostBack="true" CssClass="form-control"></asp:dropdownlist> </td> 
 	</tr> 
 	<tr> 
@@ -40,7 +40,7 @@
         	<td ><asp:textbox id="txtQuantity" runat="server" CssClass="form-control"></asp:textbox> </td> 
     </tr> 
     <tr>
-        <td colspan ="4">Beneficiary<br /> <br />
+        <td colspan ="4">Participant<br /> <br />
             <telerik:RadGrid ID="radBeneficiaries" runat="server" Height="100%" 
                     AllowFilteringByColumn="True" CellPadding="0" Width="100%" AllowMultiRowSelection="True">
                     <MasterTableView AllowPaging="True"  PagerStyle-Mode="NextPrevNumericAndAdvanced"

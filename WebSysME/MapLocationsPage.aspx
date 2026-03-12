@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="MapLocationsPage.aspx.vb" Inherits="WebSysME.MapLocationsPage" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Map Locations" Language="vb" AutoEventWireup="false" CodeBehind="MapLocationsPage.aspx.vb" Inherits="WebSysME.MapLocationsPage" MasterPageFile="~/Site.Master"%>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <table cellpadding="4" cellspacing="0" border="0" style="width:100%;margin-left:2%"> 

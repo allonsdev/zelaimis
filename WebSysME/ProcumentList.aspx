@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="ProcumentList.aspx.vb" Inherits="WebSysME.ProcumentList" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Procument List" Language="vb" AutoEventWireup="false" CodeBehind="ProcumentList.aspx.vb" Inherits="WebSysME.ProcumentList" MasterPageFile="~/Site.Master"%>
 
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >

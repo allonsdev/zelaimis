@@ -39,8 +39,6 @@ Partial Class IndiactorDetailsControl
     Private Sub Page_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load, Me.Load
         If Not IsPostBack Then
             InitializeComponents()
-
-            ' cboYearTwo.Text = 2017
             If Not IsNothing(Request.QueryString("Inid")) Then
                 Dim indId As String = Request.QueryString("Inid")
                 Dim innnn As String = objUrlEncoder.Decrypt(Request.QueryString("Inid"))
@@ -64,9 +62,13 @@ Partial Class IndiactorDetailsControl
                 '    sql &= "INNER JOIN tblProjects obj on obj.Project  = oa.ProjectID WHERE obj.Project = " & ProjectID
                 '   loadProjectObjectives
                 'End If
-
+                Dim currentUrl As String = Request.Url.AbsolutePath
+                If currentUrl.Contains("ProjectView") Then
+                    cboProject.Enabled = False
+                End If
             End If
         End If
+
         'If Not Page.IsPostBack Then
 
         '    InitializeComponents()
@@ -188,12 +190,26 @@ Partial Class IndiactorDetailsControl
         '    " dbo.luCountries ON I.Country = dbo.luCountries.CountryID LEFT OUTER JOIN dbo.tblOrganization AS O ON I.OrganizationID = O.OrganizationID " &
         ' "  WHERE IndicatorID = " & IndicatorID  '" AND I.OrganizationID IN (SELECT [OrganizationID] FROM [dbo].[tblStaffMemberOrganizations] WHERE [UserId] = " & CookiesWrapper.thisUserID & ")"
 
-        sql = "SELECT DISTINCT I.Quarter, I.IndicatorTrackingID, I.IndicatorID, dbo.luCountries.CountryName, I.Year, I.Month, " &
-              " CAST(ROUND(I.Target, 2, 1) AS DECIMAL(9, 2)) AS Target, CAST(ROUND(I.Achievement, 2, 1) AS DECIMAL(9, 2)) AS Achievement, " &
-              " CAST(ROUND(I.Achievement / I.Target * 100, 2, 1) AS DECIMAL(9, 1)) AS [%Achievement], I.Comments, I.OrganizationID, O.Name AS Organization, " &
-              " dbo.tblDistricts.Name AS District FROM     dbo.tblIndicatorTracking AS I INNER JOIN dbo.tblDistricts ON I.DistrictID = dbo.tblDistricts.DistrictID " &
-              " LEFT OUTER JOIN dbo.luCountries ON I.Country = dbo.luCountries.CountryID LEFT OUTER JOIN dbo.tblOrganization AS O ON I.OrganizationID = O.OrganizationID " &
-              "  WHERE IndicatorID = " & IndicatorID  '" And I.OrganizationID In (Select [OrganizationID] FROM [dbo].[tblStaffMemberOrganizations] WHERE [UserId] = " & CookiesWrapper.thisUserID & ")"
+        sql = "SELECT        dbo.tblIndicatorTracking.IndicatorTrackingID, dbo.tblIndicatorTracking.Year, dbo.tblIndicatorTracking.Target, dbo.tblIndicatorTracking.Comments, dbo.tblIndicatorTracking.Quarter, 
+                         FORMAT(CASE WHEN dbo.luUnitOfMeasurement.Description IN ('individuals') THEN
+                             (SELECT        COUNT(dbo.tblGeneralActivityAttendants.AttendantID) AS Expr1
+                               FROM            dbo.Appointments INNER JOIN
+                                                         dbo.tblIndicatorActivities ON dbo.Appointments.ID = dbo.tblIndicatorActivities.ActivityID INNER JOIN
+                                                         dbo.tblGeneralActivityAttendants ON dbo.Appointments.ID = dbo.tblGeneralActivityAttendants.GeneralActivityID
+                               WHERE        dbo.tblIndicatorActivities.IndicatorID = dbo.tblIndicatorTracking.IndicatorTrackingID AND YEAR(dbo.Appointments.[End]) = dbo.tblIndicatorTracking.Year AND ((dbo.tblIndicatorTracking.Quarter = 'Q1' AND 
+                                                         MONTH(dbo.Appointments.Start) BETWEEN 1 AND 3) OR
+                                                         (dbo.tblIndicatorTracking.Quarter = 'Q2' AND MONTH(dbo.Appointments.Start) BETWEEN 4 AND 6) OR
+                                                         (dbo.tblIndicatorTracking.Quarter = 'Q3' AND MONTH(dbo.Appointments.Start) BETWEEN 7 AND 9) OR
+                                                         (dbo.tblIndicatorTracking.Quarter = 'Q4' AND MONTH(dbo.Appointments.Start) BETWEEN 10 AND 12)) AND dbo.Appointments.DistrictID = dbo.tblIndicatorTracking.DistrictID) 
+                         ELSE dbo.tblIndicatorTracking.Achievement END, 'N2') AS Achievement, dbo.tblIndicatorTracking.IndicatorID, dbo.tblOrganization.Name AS Organisation, dbo.tblDistricts.Name AS District, 
+                         dbo.luUnitOfMeasurement.Description AS UnitofMeasurement, dbo.luMonths.Description AS Month
+FROM            dbo.tblIndicatorTracking INNER JOIN
+                         dbo.tblOrganization ON dbo.tblIndicatorTracking.OrganizationID = dbo.tblOrganization.OrganizationID INNER JOIN
+                         dbo.tblDistricts ON dbo.tblIndicatorTracking.DistrictID = dbo.tblDistricts.DistrictID INNER JOIN
+                         dbo.tblIndicators ON dbo.tblIndicatorTracking.IndicatorID = dbo.tblIndicators.IndicatorID INNER JOIN
+                         dbo.luUnitOfMeasurement ON dbo.tblIndicators.UnitOfMeasurement = dbo.luUnitOfMeasurement.UnitOfMeasurementID INNER JOIN
+                         dbo.luMonths ON dbo.tblIndicatorTracking.Month = dbo.luMonths.MonthID
+WHERE        dbo.tblIndicatorTracking.IndicatorID = " & IndicatorID  '" And I.OrganizationID In (Select [OrganizationID] FROM [dbo].[tblStaffMemberOrganizations] WHERE [UserId] = " & CookiesWrapper.thisUserID & ")"
 
 
         With radIndicatorTargets
@@ -603,6 +619,7 @@ Partial Class IndiactorDetailsControl
         txtDataCollectionMethod.Text = ""
         txtResponsibleParty.Text = ""
         txtProgramTargetValue.Text = ""
+        txtBaselineValue.Text = ""
 
     End Sub
 
@@ -747,13 +764,13 @@ Partial Class IndiactorDetailsControl
 
         With cboOutcome
 
+            .Items.Insert(0, New ListItem(String.Empty, String.Empty))
+            .SelectedIndex = 0
+
             .DataSource = db.ExecuteDataSet(CommandType.Text, sql).Tables(0)
             .DataValueField = "OutcomeID"
             .DataTextField = "Description"
             .DataBind()
-
-            .Items.Insert(0, New ListItem(String.Empty, String.Empty))
-            .SelectedIndex = 0
 
         End With
 
@@ -974,9 +991,9 @@ Partial Class IndiactorDetailsControl
 
                 If .SaveTracking(0) Then
 
-                    Dim dtCheckDate As Date = CDate(Val(.Month) & "/28/" & Val(.Year))
+                    Dim dtCheckDate As New Date(Val(.Year), Val(.Month), 28)
 
-                    qry = "UPDATE [tblIndicatorTracking] SET checkDate = '" & dtCheckDate & "'    WHERE [IndicatorID]=" & .IndicatorID & "AND [Year]=" & .Year & " AND " &
+                    qry = "UPDATE [tblIndicatorTracking] SET checkDate = '" & dtCheckDate.ToString("yyyy-MM-dd") & "'    WHERE [IndicatorID]=" & .IndicatorID & "AND [Year]=" & .Year & " AND " &
                     " [Month]=" & .Month & " AND [OrganizationID]=" & .OrganizationID & " AND [Country]=" & .CountryID & " AND [Quarter]='" & .Quarter & "' AND DistrictID = " & cboDistrict.SelectedValue
 
                     db.ExecuteNonQuery(CommandType.Text, qry)
@@ -1036,7 +1053,6 @@ Partial Class IndiactorDetailsControl
     Protected Sub cboProject_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboProject.SelectedIndexChanged
         loadProjectObjectives()
     End Sub
-
     Private Sub loadProjectObjectives()
 
         Dim sql As String = "SELECT DISTINCT o.ObjectiveID, o.Description FROM tblObjectives o INNER JOIN [dbo].[tblProjectObjectives] oa on o.ObjectiveID = oa.ObjectiveID "
@@ -1048,14 +1064,14 @@ Partial Class IndiactorDetailsControl
         cboActivity.ClearSelection()
 
         With cboObjective
+            '.Items.Insert(0, New ListItem(String.Empty, String.Empty))
+            '.SelectedIndex = 0
 
             .DataSource = db.ExecuteDataSet(CommandType.Text, sql).Tables(0)
             .DataValueField = "ObjectiveID"
             .DataTextField = "Description"
             .DataBind()
 
-            .Items.Insert(0, New ListItem(String.Empty, String.Empty))
-            .SelectedIndex = 0
 
         End With
 
@@ -1144,9 +1160,48 @@ Partial Class IndiactorDetailsControl
             '       " And dbo.tblIndicatorTracking.OrganizationID In (Select [OrganizationID] FROM [dbo].[tblStaffMemberOrganizations] WHERE [UserId] = " & CookiesWrapper.thisUserID & ") " & _
             '      " GROUP BY Year, Quarter "
 
-            qry = "Select Year, Quarter, SUM(Target) As Target, SUM(Achievement) As Achievement " &
-                  " FROM dbo.tblIndicatorTracking WHERE (IndicatorID = " & Val(txtIndicatorID.Text) & ") And (Year = " & yYear & ") " &
-                   " GROUP BY Year, Quarter "
+            qry = "SELECT
+    SUM(Achievement) AS Achievement,
+    IndicatorID,
+    Target,
+    Quarter,
+    Year
+FROM
+    (
+        SELECT
+            COUNT(dbo.tblGeneralActivityAttendants.AttendantID) AS Achievement,
+            dbo.tblIndicatorTracking.IndicatorID,
+            dbo.tblIndicatorTracking.Target,
+            CASE
+                WHEN MONTH(dbo.Appointments.Start) BETWEEN 1 AND 3 THEN 'Q1'
+                WHEN MONTH(dbo.Appointments.Start) BETWEEN 4 AND 6 THEN 'Q2'
+                WHEN MONTH(dbo.Appointments.Start) BETWEEN 7 AND 9 THEN 'Q3'
+                WHEN MONTH(dbo.Appointments.Start) BETWEEN 10 AND 12 THEN 'Q4'
+            END AS Quarter,
+            YEAR(dbo.Appointments.Start) AS Year
+        FROM dbo.Appointments
+        INNER JOIN dbo.tblGeneralActivityAttendants ON dbo.Appointments.ID = dbo.tblGeneralActivityAttendants.GeneralActivityID
+        INNER JOIN dbo.tblIndicatorActivities ON dbo.Appointments.ID = dbo.tblIndicatorActivities.ActivityID
+        INNER JOIN dbo.tblIndicatorTracking ON dbo.tblIndicatorActivities.IndicatorID = dbo.tblIndicatorTracking.IndicatorTrackingID
+        WHERE YEAR(dbo.Appointments.Start) = " & yYear & " AND dbo.tblIndicatorTracking.IndicatorID = " & Val(txtIndicatorID.Text) & "
+        GROUP BY
+            dbo.tblIndicatorTracking.IndicatorID,
+            dbo.tblIndicatorTracking.Target,
+            CASE
+                WHEN MONTH(dbo.Appointments.Start) BETWEEN 1 AND 3 THEN 'Q1'
+                WHEN MONTH(dbo.Appointments.Start) BETWEEN 4 AND 6 THEN 'Q2'
+                WHEN MONTH(dbo.Appointments.Start) BETWEEN 7 AND 9 THEN 'Q3'
+                WHEN MONTH(dbo.Appointments.Start) BETWEEN 10 AND 12 THEN 'Q4'
+            END,
+            YEAR(dbo.Appointments.Start)
+    ) AS SubQuery
+GROUP BY
+    IndicatorID,
+    Target,
+    Quarter,
+    Year;
+"
+
 
 
             ds = db.ExecuteDataSet(CommandType.Text, qry)
@@ -1188,28 +1243,33 @@ Partial Class IndiactorDetailsControl
     Private Sub loadYearIndicatorTracking()
 
         BindChartToEmptyString(RadHtmlChartTrackingByYear)
-        RadHtmlChartTrackingByYear.PlotArea.Series.Clear()
+        'RadHtmlChartTrackingByYear.PlotArea.Series.Clear()
 
         Try
 
-            Dim qry As String = "SELECT Year, SUM(Target) AS Target, SUM(Achievement) AS Achievement FROM     dbo.tblIndicatorTracking
-                               WHERE  (IndicatorID = " & Val(txtIndicatorID.Text) & ")   GROUP BY Year "
+            Dim qry As String = "SELECT         dbo.tblIndicatorTracking.Year, SUM(dbo.tblIndicatorTracking.Target) AS Target, COUNT(dbo.tblGeneralActivityAttendants.AttendantID) AS Achievement, dbo.tblIndicatorTracking.IndicatorID
+FROM            dbo.tblIndicatorActivities INNER JOIN
+                         dbo.tblIndicatorTracking ON dbo.tblIndicatorActivities.IndicatorID = dbo.tblIndicatorTracking.IndicatorTrackingID INNER JOIN
+                         dbo.Appointments ON dbo.tblIndicatorActivities.ActivityID = dbo.Appointments.ID AND dbo.tblIndicatorTracking.Year = DATEPART(yyyy, dbo.Appointments.Start) INNER JOIN
+                         dbo.tblGeneralActivityAttendants ON dbo.Appointments.ID = dbo.tblGeneralActivityAttendants.GeneralActivityID
+WHERE        (dbo.tblIndicatorTracking.IndicatorID =" & Val(txtIndicatorID.Text) & ")
+GROUP BY dbo.tblIndicatorTracking.Year, dbo.tblIndicatorTracking.IndicatorID "
 
             Dim ds As DataSet = db.ExecuteDataSet(CommandType.Text, qry)
 
             If ds.Tables(0).Rows.Count > 0 Then
 
-                With RadHtmlChartTrackingByYear
+                With RadHtmlChart4
                     .DataSource = ds
                     .DataBind()
                     .PlotArea.XAxis.TitleAppearance.Text = "Year"
                     .PlotArea.YAxis.TitleAppearance.Text = "Targets and Achievements"
                 End With
             Else
-                BindChartToEmptyString(RadHtmlChartTrackingByYear)
+                BindChartToEmptyString(RadHtmlChart4)
             End If
         Catch ex As Exception
-            BindChartToEmptyString(RadHtmlChartTrackingByYear)
+            BindChartToEmptyString(RadHtmlChart4)
         End Try
 
         'Dim qry As String = "Select DISTINCT [Year] FROM  dbo.tblIndicatorTracking  WHERE  (dbo.tblIndicatorTracking.IndicatorID = " & Val(txtIndicatorID.Text) & " ) "
@@ -1439,6 +1499,20 @@ Partial Class IndiactorDetailsControl
         End With
 
     End Sub
+    Public Function CalculatePercentage(target As Object, achievement As Object) As String
+        Dim targetValue As Decimal
+        Dim achievementValue As Decimal
 
+        If Decimal.TryParse(target.ToString(), targetValue) AndAlso Decimal.TryParse(achievement.ToString(), achievementValue) Then
+            Dim percentage As Decimal = If(targetValue > 0, (achievementValue / targetValue) * 100, 0)
+            Return percentage.ToString("F2") & "%"
+        End If
+
+        Return ""
+    End Function
+
+    Private Sub cmdSaveTracking_Command(sender As Object, e As CommandEventArgs) Handles cmdSaveTracking.Command
+
+    End Sub
 End Class
 

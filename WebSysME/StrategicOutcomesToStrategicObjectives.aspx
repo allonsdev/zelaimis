@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="StrategicOutcomesToStrategicObjectives.aspx.vb" Inherits="WebSysME.StrategicOutcomesToStrategicObjectives" %>
+﻿<%@ Page Title="Strategic Outcomes To Strategic Objectives" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="StrategicOutcomesToStrategicObjectives.aspx.vb" Inherits="WebSysME.StrategicOutcomesToStrategicObjectives" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">

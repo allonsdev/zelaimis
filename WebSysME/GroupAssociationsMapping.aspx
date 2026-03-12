@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="GroupAssociationsMapping.aspx.vb" Inherits="WebSysME.GroupAssociationsMapping" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Group Association Listing" Language="vb" AutoEventWireup="false" CodeBehind="GroupAssociationsMapping.aspx.vb" Inherits="WebSysME.GroupAssociationsMapping" MasterPageFile="~/Site.Master"%>
 
 <asp:Content ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >
 <table cellpadding="4" cellspacing="0" border="0" style="width:90%;margin-left:2%"> 

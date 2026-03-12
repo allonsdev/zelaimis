@@ -1,11 +1,11 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="BeneficiaryActivityParticipationMatrix.aspx.vb" Inherits="WebSysME.BeneficiaryActivityParticipationMatrix" %>
+﻿<%@ Page Title="Beneficiary Activity Participation Matrix" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="BeneficiaryActivityParticipationMatrix.aspx.vb" Inherits="WebSysME.BeneficiaryActivityParticipationMatrix" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     <table style="margin-left:2%" width="90%">
         <tr>
             <td colspan="2">
-                <h4>Beneficiary Participation in Project Activities</h4><br />
+                <h4>Participants Participation in Project Activities</h4><br />
             </td>
         </tr>
         <tr> 

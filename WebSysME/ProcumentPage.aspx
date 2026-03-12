@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="ProcumentPage.aspx.vb" Inherits="WebSysME.ProcumentPage" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Procument" Language="vb" AutoEventWireup="false" CodeBehind="ProcumentPage.aspx.vb" Inherits="WebSysME.ProcumentPage" MasterPageFile="~/Site.Master"%>
 
 <%@ Register Src="~/Controls/ProcumentDetailsControl.ascx" TagName="ProcumentControl" TagPrefix="uc1" %>
 <asp:Content ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >

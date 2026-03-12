@@ -40,7 +40,7 @@
     <tr><td>&nbsp</td></tr>
 
     <tr><td>Site Type</td><td>Site Name</td><td>Longitude</td><td>Latitude</td><td></td></tr>
-    <tr><td class="auto-style2"><asp:dropdownlist id="cboSiteTypes" runat="server" CssClass="form-control" AutoPostBack="true" Width="140px">
+    <tr><td class="auto-style2"><asp:dropdownlist id="cboSiteTypes" runat="server" CssClass="form-control" Width="140px">
         <asp:ListItem>N/A</asp:ListItem>
         </asp:dropdownlist> </td><td><asp:textbox id="txtSiteName" runat="server" CssClass="form-control" Width="402px"></asp:textbox><asp:dropdownlist id="cboSitesByType" runat="server" CssClass="form-control" AutoPostBack="true" Width="140px" Visible="False"></asp:dropdownlist> </td><td class="auto-style2"><asp:textbox id="txtLongitude" runat="server" CssClass="form-control"></asp:textbox> </td><td class="auto-style2"><asp:textbox id="txtLatitude" runat="server" CssClass="form-control"></asp:textbox> </td><td class="auto-style2"> 
             		<asp:button id="cmdSave" runat="server" Text="Save" CssClass="btn btn-default" Width="85px"></asp:button> 
@@ -58,6 +58,11 @@
                         <CommandItemSettings ExportToPdfText="Export to Pdf"></CommandItemSettings>
                         <Columns>
                             <telerik:GridBoundColumn DataField="SiteID" UniqueName="SiteID" HeaderText="SiteID" Display="false" FilterControlAltText="Filter SiteID column">
+<ColumnValidationSettings>
+<ModelErrorMessage Text=""></ModelErrorMessage>
+</ColumnValidationSettings>
+                            </telerik:GridBoundColumn>
+                            <telerik:GridBoundColumn DataField="SiteType" UniqueName="SiteType" HeaderText="SiteType" FilterControlAltText="Filter SiteType column">
 <ColumnValidationSettings>
 <ModelErrorMessage Text=""></ModelErrorMessage>
 </ColumnValidationSettings>

@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="BeneficiaryReachPivotGrid.aspx.vb" Inherits="WebSysME.BeneficiaryReachPivotGrid" %>
+﻿<%@ Page Title="Beneficiary Reach Pivot Grid" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="BeneficiaryReachPivotGrid.aspx.vb" Inherits="WebSysME.BeneficiaryReachPivotGrid" %>
 <%@ Register Src="~/Controls/ReachByStrategyAreas.ascx" TagPrefix="uc1" TagName="ReachByStrategyAreas" %>
 <%@ Register Src="~/Controls/ReachByProgrammeArea.ascx" TagPrefix="uc2" TagName="ReachByProgrammeArea" %>
 <%@ Register Src="~/Controls/ReachByAreaOfGlobalDistinctiveness.ascx" TagPrefix="uc3" TagName="ReachByAreaOfGlobalDistinctiveness" %>

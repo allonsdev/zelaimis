@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="DistributionBeneficiaryPage.aspx.vb" Inherits="WebSysME.DistributionBeneficiaryPage" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Distribution Beneficiary" Language="vb" AutoEventWireup="false" CodeBehind="DistributionBeneficiaryPage.aspx.vb" Inherits="WebSysME.DistributionBeneficiaryPage" MasterPageFile="~/Site.Master"%>
 
 <%@ Register Src="~/Controls/DistributionBeneficiariesDetailsControl.ascx" TagName="DistributionsBeneficiaryControl" TagPrefix="uc1" %>
 <asp:Content ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >

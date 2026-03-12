@@ -169,7 +169,7 @@ Public Class ProjectListing
 
             ElseIf e.CommandName = "OpenProject" Then
 
-                Response.Redirect("~/ProjectView.aspx?id=" & objUrlEncoder.Encrypt(ProjectID))
+                Response.Redirect("~/PVBrief.aspx?id=" & objUrlEncoder.Encrypt(ProjectID))
 
             End If
 

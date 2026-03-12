@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="MapProjectFileTypesToBeneficiaryFileTypes.aspx.vb" Inherits="WebSysME.MapProjectFileTypesToBeneficiaryFileTypes" %>
+﻿<%@ Page Title="Map Project FileTypes To Participants FileTypes" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="MapProjectFileTypesToBeneficiaryFileTypes.aspx.vb" Inherits="WebSysME.MapProjectFileTypesToBeneficiaryFileTypes" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>
 

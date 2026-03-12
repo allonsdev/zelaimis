@@ -113,6 +113,15 @@ Partial Public Class ProjectGeoCoverageControl
     Protected WithEvents rbLstSaveOption As Global.System.Web.UI.WebControls.RadioButtonList
     
     '''<summary>
+    '''lnkProjectGeoCoverage control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lnkProjectGeoCoverage As Global.System.Web.UI.WebControls.LinkButton
+    
+    '''<summary>
     '''chkShowSelectedOnly control.
     '''</summary>
     '''<remarks>

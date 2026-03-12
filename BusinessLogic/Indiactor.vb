@@ -690,13 +690,59 @@ WHERE  (dbo.luIndicatorType.IndicatorTypeID = 1)  " &
         Return GetIndiactor(sql)
 
     End Function
+    Public Function GetIndicators(ByVal ProjectID As Integer) As DataSet
+        Dim qry As String = "SELECT        dbo.tblIndicators.IndicatorID, dbo.tblIndicators.OutputID, dbo.tblIndicators.OutcomeID, dbo.tblIndicators.ActivityID, dbo.tblIndicators.Name, dbo.tblIndicators.Definition, dbo.tblIndicators.Description, 
+                         dbo.tblIndicators.BaselineValue, dbo.tblIndicators.DataSource, dbo.tblIndicators.DataCollectionMethod, dbo.tblIndicators.Tool, dbo.tblIndicators.DataCollectionFrequency, dbo.tblIndicators.ResponsibleParty, 
+                         dbo.tblIndicators.ProgramTargetValue, dbo.tblIndicators.CategoryID, dbo.luIndicatorType.Description AS IndicatorType, dbo.luUnitOfMeasurement.Description AS UnitOfMeasurement
+FROM            dbo.tblProjectObjectives INNER JOIN
+                         dbo.tblIndicators INNER JOIN
+                         dbo.tblOutcomeOutputs ON dbo.tblIndicators.OutputID = dbo.tblOutcomeOutputs.OutputID INNER JOIN
+                         dbo.tblObjectiveOutcomes ON dbo.tblOutcomeOutputs.OutcomeID = dbo.tblObjectiveOutcomes.OutcomeID ON dbo.tblProjectObjectives.ObjectiveID = dbo.tblObjectiveOutcomes.ObjectiveID INNER JOIN
+                         dbo.luIndicatorType ON dbo.tblIndicators.IndicatorType = dbo.luIndicatorType.IndicatorTypeID INNER JOIN
+                         dbo.luUnitOfMeasurement ON dbo.tblIndicators.UnitOfMeasurement = dbo.luUnitOfMeasurement.UnitOfMeasurementID
+WHERE        dbo.tblProjectObjectives.ProjectID =" & ProjectID & " UNION SELECT        dbo.tblIndicators.IndicatorID, dbo.tblIndicators.OutputID, dbo.tblIndicators.OutcomeID, dbo.tblIndicators.ActivityID, dbo.tblIndicators.Name, dbo.tblIndicators.Definition, dbo.tblIndicators.Description, 
+                         dbo.tblIndicators.BaselineValue, dbo.tblIndicators.DataSource, dbo.tblIndicators.DataCollectionMethod, dbo.tblIndicators.Tool, dbo.tblIndicators.DataCollectionFrequency, dbo.tblIndicators.ResponsibleParty, 
+                         dbo.tblIndicators.ProgramTargetValue, dbo.tblIndicators.CategoryID, dbo.luIndicatorType.Description AS IndicatorType, dbo.luUnitOfMeasurement.Description AS UnitOfMeasurement
+FROM            dbo.tblIndicators INNER JOIN
+                         dbo.tblObjectiveOutcomes ON dbo.tblIndicators.OutcomeID = dbo.tblObjectiveOutcomes.OutcomeID INNER JOIN
+                         dbo.tblProjectObjectives ON dbo.tblObjectiveOutcomes.ObjectiveID = dbo.tblProjectObjectives.ObjectiveID INNER JOIN
+                         dbo.luIndicatorType ON dbo.tblIndicators.IndicatorType = dbo.luIndicatorType.IndicatorTypeID INNER JOIN
+                         dbo.luUnitOfMeasurement ON dbo.tblIndicators.UnitOfMeasurement = dbo.luUnitOfMeasurement.UnitOfMeasurementID
+WHERE        (dbo.tblProjectObjectives.ProjectID = " & ProjectID & ")"
 
+        Return GetIndiactor(qry)
+    End Function
+    Public Function GetIndicatorTracking(ByVal IndicatorID As Integer) As DataSet
+
+        Dim qry As String = "SELECT        dbo.tblIndicatorTracking.IndicatorTrackingID, dbo.tblIndicatorTracking.Year, dbo.tblIndicatorTracking.Target, dbo.tblIndicatorTracking.Comments, dbo.tblIndicatorTracking.Quarter, 
+                         FORMAT(CASE WHEN dbo.luUnitOfMeasurement.Description IN ('individuals') THEN
+                             (SELECT        COUNT(dbo.tblGeneralActivityAttendants.AttendantID) AS Expr1
+                               FROM            dbo.Appointments INNER JOIN
+                                                         dbo.tblIndicatorActivities ON dbo.Appointments.ID = dbo.tblIndicatorActivities.ActivityID INNER JOIN
+                                                         dbo.tblGeneralActivityAttendants ON dbo.Appointments.ID = dbo.tblGeneralActivityAttendants.GeneralActivityID
+                               WHERE        dbo.tblIndicatorActivities.IndicatorID = dbo.tblIndicatorTracking.IndicatorTrackingID AND YEAR(dbo.Appointments.[End]) = dbo.tblIndicatorTracking.Year AND ((dbo.tblIndicatorTracking.Quarter = 'Q1' AND 
+                                                         MONTH(dbo.Appointments.Start) BETWEEN 1 AND 3) OR
+                                                         (dbo.tblIndicatorTracking.Quarter = 'Q2' AND MONTH(dbo.Appointments.Start) BETWEEN 4 AND 6) OR
+                                                         (dbo.tblIndicatorTracking.Quarter = 'Q3' AND MONTH(dbo.Appointments.Start) BETWEEN 7 AND 9) OR
+                                                         (dbo.tblIndicatorTracking.Quarter = 'Q4' AND MONTH(dbo.Appointments.Start) BETWEEN 10 AND 12)) AND dbo.Appointments.DistrictID = dbo.tblIndicatorTracking.DistrictID) 
+                         ELSE dbo.tblIndicatorTracking.Achievement END, 'N2') AS Achievement, dbo.tblIndicatorTracking.IndicatorID, dbo.tblOrganization.Name AS Organisation, dbo.tblDistricts.Name AS District, 
+                         dbo.luUnitOfMeasurement.Description AS UnitofMeasurement, dbo.luMonths.Description AS Month
+FROM            dbo.tblIndicatorTracking INNER JOIN
+                         dbo.tblOrganization ON dbo.tblIndicatorTracking.OrganizationID = dbo.tblOrganization.OrganizationID INNER JOIN
+                         dbo.tblDistricts ON dbo.tblIndicatorTracking.DistrictID = dbo.tblDistricts.DistrictID INNER JOIN
+                         dbo.tblIndicators ON dbo.tblIndicatorTracking.IndicatorID = dbo.tblIndicators.IndicatorID INNER JOIN
+                         dbo.luUnitOfMeasurement ON dbo.tblIndicators.UnitOfMeasurement = dbo.luUnitOfMeasurement.UnitOfMeasurementID INNER JOIN
+                         dbo.luMonths ON dbo.tblIndicatorTracking.Month = dbo.luMonths.MonthID
+WHERE        (dbo.tblIndicatorTracking.IndicatorID = " & IndicatorID & ")"
+
+        Return GetIndiactor(qry)
+    End Function
     Public Function GetAllIndicators(ByVal ProjectID As Integer) As DataSet
 
-        Dim sql As String = "SELECT * FROM tblIndicators"
+        Dim sql As String = "Select * FROM tblIndicators"
 
         sql = "Select AA.IndicatorID, AA.Project, AA.IndicatorType, AA.Name, AA.BaselineValue, AA.ProgramTargetValue, AA.ResponsibleParty FROM " &
-  " ((SELECT DISTINCT 
+  " ((Select DISTINCT 
                   dbo.tblIndicators.IndicatorID, dbo.tblProjects.Name AS Project, dbo.luIndicatorType.Description AS IndicatorType, dbo.tblIndicators.Name, CAST(dbo.tblIndicators.BaselineValue AS nvarchar) AS BaselineValue, 
                   CAST(dbo.tblIndicators.ProgramTargetValue AS nvarchar) AS ProgramTargetValue, dbo.tblIndicators.ResponsibleParty
 FROM     dbo.tblProjects INNER JOIN

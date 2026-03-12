@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="KeyChangePromise.aspx.vb" Inherits="WebSysME.KeyChangePromise" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Key Change Promise" Language="vb" AutoEventWireup="false" CodeBehind="KeyChangePromise.aspx.vb" Inherits="WebSysME.KeyChangePromise" MasterPageFile="~/Site.Master"%>
 
 <%@ Register Src="~/Controls/KeyChangePromisesDetailsControl.ascx" TagName="KeyChangeControl" TagPrefix="uc1" %>
 <asp:Content ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >

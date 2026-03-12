@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="ProjectKeyChangePromise.aspx.vb" Inherits="WebSysME.ProjectKeyChangePromise" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Project Key Change Promise" Language="vb" AutoEventWireup="false" CodeBehind="ProjectKeyChangePromise.aspx.vb" Inherits="WebSysME.ProjectKeyChangePromise" MasterPageFile="~/Site.Master"%>
 
 <asp:Content ContentPlaceHolderID="ContentPlaceHolder1" ID="Content1" runat="server" >
     <table>

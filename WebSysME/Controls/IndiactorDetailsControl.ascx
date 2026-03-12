@@ -188,10 +188,10 @@
                             </telerik:GridButtonColumn>
                     <telerik:GridTemplateColumn HeaderText="Organization" SortExpression="Organization" ReadOnly="True">
                         <ItemTemplate>
-                            <%# DataBinder.Eval(Container.DataItem, "Organization")%>
+                            <%# DataBinder.Eval(Container.DataItem, "Organisation")%>
                         </ItemTemplate>
                         <EditItemTemplate>
-                            <telerik:RadTextBox ID="OrganizationTextBox" runat="server" Width="100px" Text='<%# Bind("Organization")%>'>
+                            <telerik:RadTextBox ID="OrganizationTextBox" runat="server" Width="100px" Text='<%# Bind("Organisation")%>'>
                             </telerik:RadTextBox>
                         </EditItemTemplate>
                     </telerik:GridTemplateColumn>
@@ -225,28 +225,38 @@
                          </EditItemTemplate>
                      </telerik:GridTemplateColumn>
                      <telerik:GridTemplateColumn HeaderText="Target" SortExpression="Target" ReadOnly="True">
-                         <ItemTemplate>
-                             <%# DataBinder.Eval(Container.DataItem, "Target")%>
-                         </ItemTemplate>
-                         <EditItemTemplate>
-                             <telerik:RadNumericTextBox ID="targetTextBox" runat="server" DbValue='<%# Bind("Target")%>' MinValue="0" Type="Number" Width="60px">
-                             </telerik:RadNumericTextBox>
-                         </EditItemTemplate>
-                     </telerik:GridTemplateColumn>
+    <ItemTemplate>
+        <asp:Label ID="targetLabel" runat="server" Text='<%# Eval("Target") %>'></asp:Label>
+    </ItemTemplate>
+    <EditItemTemplate>
+        <telerik:RadNumericTextBox ID="targetTextBox" runat="server" DbValue='<%# Bind("Target")%>' MinValue="0" Type="Number" Width="60px">
+        </telerik:RadNumericTextBox>
+    </EditItemTemplate>
+    <FooterTemplate>
+        <asp:Label ID="footerTargetLabel" runat="server"></asp:Label>
+    </FooterTemplate>
+</telerik:GridTemplateColumn>
+
                      <telerik:GridTemplateColumn HeaderText="Achievement" SortExpression="Achievement">
                          <ItemTemplate>
-                             <%# DataBinder.Eval(Container.DataItem, "Achievement")%>
+                             <asp:Label ID="achievementLabel" runat="server" Text='<%# Eval("Achievement") %>'></asp:Label>
                          </ItemTemplate>
                          <EditItemTemplate>
-                             <telerik:RadNumericTextBox ID="achieveNum" runat="server" DbValue='<%# Bind("Achievement")%>' MinValue="0" Type="Number" Width="60px">
+                             <telerik:RadNumericTextBox ID="achievementTextBox" runat="server" DbValue='<%# Bind("Achievement")%>' MinValue="0" Type="Number" Width="60px">
                              </telerik:RadNumericTextBox>
                          </EditItemTemplate>
+                             <FooterTemplate>
+        <asp:Label ID="footerAchievementLabel" runat="server"></asp:Label>
+    </FooterTemplate>
                      </telerik:GridTemplateColumn>
-                     <telerik:GridBoundColumn DataField="%Achievement" FilterControlAltText="Filter column column" HeaderText="%Achievement" ReadOnly="True" UniqueName="column">
-                         <ColumnValidationSettings>
-                             <ModelErrorMessage Text="" />
-                         </ColumnValidationSettings>
-                     </telerik:GridBoundColumn>
+                    <telerik:GridTemplateColumn HeaderText="%Achievement" SortExpression="%Achievement">
+                <ItemTemplate>
+                    <%# CalculatePercentage(Eval("Target"), Eval("Achievement")) %>               
+                </ItemTemplate>
+                                                     <FooterTemplate>
+        <asp:Label ID="footerPercentAchievementLabel" runat="server"></asp:Label>
+    </FooterTemplate>
+            </telerik:GridTemplateColumn>
                      <telerik:GridTemplateColumn HeaderText="Comment" SortExpression="Comment">
                          <ItemTemplate>
                              <%# DataBinder.Eval(Container.DataItem, "Comments")%>
@@ -280,7 +290,7 @@
                    <tr><td>&nbsp</td></tr>
                  <tr><td>&nbsp</td></tr>
                   <tr><td>
-                     <telerik:RadHtmlChart ID="RadHtmlChart3" runat="server" Width="800px">
+                     <telerik:RadHtmlChart ID="RadHtmlChart3" runat="server" Width="800px" Visible ="false">
                          <Appearance>
                              <FillStyle BackgroundColor="Transparent" />
                          </Appearance>
@@ -332,7 +342,7 @@
                  <tr><td>&nbsp</td></tr>
                  <tr><td>&nbsp</td></tr>
                  <tr><td>
-                     <telerik:RadHtmlChart ID="LineChart" runat="server" Width="800px">
+                     <telerik:RadHtmlChart ID="LineChart" runat="server" Width="800px" Visible ="false">
                          <Appearance>
                              <FillStyle BackgroundColor="Transparent" />
                          </Appearance>
@@ -387,7 +397,7 @@
                    <tr>
                      <td colspan="7">
 
-                         <telerik:RadHtmlChart ID="RadHtmlChart1" runat="server" Width="800px">
+                         <telerik:RadHtmlChart ID="RadHtmlChart1" runat="server" Width="800px" Visible ="false">
                              <PlotArea>
                                  <Series>
                                      <telerik:ColumnSeries DataFieldY="Target" Name="Target">
@@ -464,38 +474,69 @@
                    <tr>
                      <td colspan="7">
 
-                         <telerik:RadHtmlChart ID="RadHtmlChartTrackingByYear" runat="server" Width="800px">
-                             <PlotArea>
-                                 <Series>
-                                     <telerik:ColumnSeries DataFieldY="Target" Name="Target">
-                                         <LabelsAppearance RotationAngle="-90" />
-                                         <TooltipsAppearance DataFormatString="{0}" />
-                                         <LabelsAppearance Visible="false" />
-                                     </telerik:ColumnSeries>
-                                 </Series>
-                                 <Series>
-                                     <telerik:ColumnSeries DataFieldY="Achievement" Name="Achievement">
-                                         <LabelsAppearance RotationAngle="-90" />
-                                         <TooltipsAppearance Color="White" />
-                                         <LabelsAppearance Visible="false" />
-                                     </telerik:ColumnSeries>
-                                 </Series>
-                                 <XAxis DataLabelsField="Year">
-                                 </XAxis>
-                                 <YAxis>
-                                     <%--<LabelsAppearance DataFormatString="{0}" />--%>
-                                 </YAxis>
-                             </PlotArea>
-                             <Legend>
-                                 <Appearance Position="Bottom" />
-                             </Legend>
-                             <ChartTitle Text="Indicator Tracking by Year - Achievements vs Targets">
-                             </ChartTitle>
-                         </telerik:RadHtmlChart>
+                         <telerik:RadHtmlChart ID="RadHtmlChartTrackingByYear" runat="server" Width="800px" Visible ="false" >
+    <PlotArea>
+        <Series>
+            <telerik:ColumnSeries DataFieldY="Target" Name="Target">
+                <LabelsAppearance RotationAngle="-90" />
+                <TooltipsAppearance DataFormatString="{0}" />
+                <LabelsAppearance Visible="false" />
+            </telerik:ColumnSeries>
+            <telerik:ColumnSeries DataFieldY="Achievement" Name="Achievement">
+                <LabelsAppearance RotationAngle="-90" />
+                <TooltipsAppearance Color="White" />
+                <LabelsAppearance Visible="false" />
+            </telerik:ColumnSeries>
+        </Series>
+        <XAxis DataLabelsField="Year">
+        </XAxis>
+        <YAxis>
+            <%--<LabelsAppearance DataFormatString="{0}" />--%>
+        </YAxis>
+    </PlotArea>
+    <Legend>
+        <Appearance Position="Bottom" />
+    </Legend>
+    <ChartTitle Text="Indicator Tracking by Year - Achievements vs Targets">
+    </ChartTitle>
+</telerik:RadHtmlChart>
+
 
                      </td>
                  </tr>
+                 <tr>
+                     <td colspan="7">
 
+                         <telerik:RadHtmlChart ID="RadHtmlChart4" runat="server" Width="800px">
+    <PlotArea>
+        <Series>
+            <telerik:ColumnSeries DataFieldY="Target" Name="Target">
+                <LabelsAppearance RotationAngle="-90" />
+                <TooltipsAppearance DataFormatString="{0}" />
+                <LabelsAppearance Visible="false" />
+            </telerik:ColumnSeries>
+            <telerik:ColumnSeries DataFieldY="Achievement" Name="Achievement">
+                <LabelsAppearance RotationAngle="-90" />
+                <TooltipsAppearance Color="White" />
+                <LabelsAppearance Visible="false" />
+            </telerik:ColumnSeries>
+        </Series>
+        <XAxis DataLabelsField="Year">
+        </XAxis>
+        <YAxis>
+            <%--<LabelsAppearance DataFormatString="{0}" />--%>
+        </YAxis>
+    </PlotArea>
+    <Legend>
+        <Appearance Position="Bottom" />
+    </Legend>
+    <ChartTitle Text="Indicator Tracking by Year - Achievements vs Targets">
+    </ChartTitle>
+</telerik:RadHtmlChart>
+
+
+                     </td>
+                 </tr>
              </table>
          </td>
      </tr>

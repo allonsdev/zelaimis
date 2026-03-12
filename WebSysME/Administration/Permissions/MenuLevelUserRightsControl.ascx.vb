@@ -99,7 +99,7 @@ Partial Public Class MenuLevelRightsControl
             Session("UserMenuRights") = objPermmisions.GetSelectedUserMenuRights(UserID)
 
 
-            With RadTreeUserRights()
+            With RadTreeUserRights
 
                 .DataFieldID = "MenuID"
                 .DataFieldParentID = "ParentID"

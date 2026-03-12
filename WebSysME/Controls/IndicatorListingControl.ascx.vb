@@ -52,11 +52,10 @@ Public Class IndicatorListingControl
             If IsNothing(Request.QueryString("id")) Then
                 Response.Redirect("~/Indicators?Inid=" & objUrlEncoder.Encrypt(IndicatorID))
             Else
+                Session("showIndicatorDetailsControl") = True
+
                 Response.Redirect("~/ProjectView?Inid=" & objUrlEncoder.Encrypt(IndicatorID) & "&id=" & Request.QueryString("id"))
             End If
-
-            '   ProjectView.FindControl("")
-
         End If
 
     End Sub

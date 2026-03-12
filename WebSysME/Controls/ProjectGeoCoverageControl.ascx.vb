@@ -607,5 +607,9 @@ Public Class ProjectGeoCoverageControl
 
     End Sub
 
+    Private Sub lnkProjectGeoCoverage_Click(sender As Object, e As EventArgs) Handles lnkProjectGeoCoverage.Click
+        Session("Pid") = objUrlEncoder.Decrypt(Request.QueryString("id"))
+        Response.Redirect("~/GIS.html")
+    End Sub
 End Class
 

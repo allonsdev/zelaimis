@@ -296,7 +296,7 @@ Partial Class GeneralActivityAttendantsDetailsControl
                 sql = "SELECT BeneficiaryID as ObjectID, ISNULL(FirstName, '') + ' ' + ISNULL(Surname,'') As Name FROM tblBeneficiaries"
 
 
-                sql = "SELECT TOP 10 dbo.tblDistricts.Name AS District, dbo.tblWards.Name AS Ward, " &
+                sql = "SELECT  dbo.tblDistricts.Name AS District, dbo.tblWards.Name AS Ward, " &
                       " dbo.tblBeneficiaries.BeneficiaryID AS ObjectID, ISNULL(tblBeneficiaries.FirstName, '') + ' ' + ISNULL(tblBeneficiaries.Surname,'') As Name " &
                       " , [Sex], [NationlIDNo]  FROM     dbo.tblBeneficiaries INNER JOIN  dbo.tblWards ON dbo.tblBeneficiaries.wardID = dbo.tblWards.WardID INNER JOIN " &
                       " dbo.tblDistricts ON dbo.tblWards.DistrictID = dbo.tblDistricts.DistrictID " &
@@ -304,7 +304,7 @@ Partial Class GeneralActivityAttendantsDetailsControl
 
                 If chkShowSelectedOnly.Checked = True Then
 
-                    sql = "SELECT TOP 10 District, Ward, ObjectID, Name, NationlIDNo  FROM   " &
+                    sql = "SELECT District, Ward, ObjectID, Name, NationlIDNo  FROM   " &
                         "(SELECT TOP (100) PERCENT dbo.tblDistricts.Name AS District, dbo.tblWards.Name AS Ward, B.BeneficiaryID AS ObjectID, " &
                         "ISNULL(B.FirstName, '') + ' ' + ISNULL(B.Surname, '') AS Name, B.Sex, B.NationlIDNo  FROM      dbo.tblBeneficiaries AS B INNER JOIN " &
                         " dbo.tblWards ON B.wardID = dbo.tblWards.WardID INNER JOIN  dbo.tblDistricts ON dbo.tblWards.DistrictID = " &

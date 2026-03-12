@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="SchoolInfrastructure.aspx.vb" Inherits="WebSysME.SchoolInfrastructure" %>
+﻿<%@ Page Title="School Infrastructure" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="SchoolInfrastructure.aspx.vb" Inherits="WebSysME.SchoolInfrastructure" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">

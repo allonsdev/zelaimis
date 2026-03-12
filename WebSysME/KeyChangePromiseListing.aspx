@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="KeyChangePromiseListing.aspx.vb" Inherits="WebSysME.KeyChangePromiseListing" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Key Change Promise Listing" Language="vb" AutoEventWireup="false" CodeBehind="KeyChangePromiseListing.aspx.vb" Inherits="WebSysME.KeyChangePromiseListing" MasterPageFile="~/Site.Master"%>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >
 <div style="margin-left:2%">

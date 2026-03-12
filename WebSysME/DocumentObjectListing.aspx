@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="DocumentObjectListing.aspx.vb" Inherits="WebSysME.DocumentObjectListing" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Document Object Listing" Language="vb" AutoEventWireup="false" CodeBehind="DocumentObjectListing.aspx.vb" Inherits="WebSysME.DocumentObjectListing" MasterPageFile="~/Site.Master"%>
 
 <asp:Content ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >
     <table cellpadding="4" style="margin-left:2%">

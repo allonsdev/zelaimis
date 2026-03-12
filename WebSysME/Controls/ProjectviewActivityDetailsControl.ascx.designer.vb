@@ -14,6 +14,15 @@ Option Explicit On
 Partial Public Class ProjectviewActivityDetailsControl
     
     '''<summary>
+    '''lnkBack control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lnkBack As Global.System.Web.UI.WebControls.LinkButton
+    
+    '''<summary>
     '''pnlError control.
     '''</summary>
     '''<remarks>
@@ -68,6 +77,15 @@ Partial Public Class ProjectviewActivityDetailsControl
     Protected WithEvents cboActivity As Global.System.Web.UI.WebControls.DropDownList
     
     '''<summary>
+    '''cboActivityType control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cboActivityType As Global.System.Web.UI.WebControls.DropDownList
+    
+    '''<summary>
     '''cboStaff control.
     '''</summary>
     '''<remarks>
@@ -75,6 +93,15 @@ Partial Public Class ProjectviewActivityDetailsControl
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents cboStaff As Global.System.Web.UI.WebControls.DropDownList
+    
+    '''<summary>
+    '''radGridFacilitators control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents radGridFacilitators As Global.Telerik.Web.UI.RadGrid
     
     '''<summary>
     '''txtSubject control.

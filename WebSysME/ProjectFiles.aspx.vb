@@ -222,7 +222,7 @@ WHERE        (dbo.tblDocumentPermissions.LevelOfSecurityID = 3) AND (dbo.tblProj
             With objFiles
 
                 .FileID = IIf(IsNumeric(txtFileID.Text), txtFileID.Text, 0)
-                .FileDate = radDate.SelectedDate
+                .FileDate = radDate.SelectedDate.Value.ToString("yyyy/MM/dd")
                 .FileTypeID = drpFileType.SelectedValue
                 .Title = txtTitle.Text
                 .Author = txtAuthor.Text

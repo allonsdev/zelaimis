@@ -351,9 +351,10 @@ Public Class ProjectsControl
                 If cboProjectManager.SelectedIndex > -1 Then .ProjectManager = cboProjectManager.SelectedValue
                 .TargetedNoOfBeneficiaries = IIf(IsNumeric(txtTargetedNoOfBeneficiaries.Text), txtTargetedNoOfBeneficiaries.Text, 0)
                 .ActualBeneficiaries = IIf(IsNumeric(txtActualBeneficiaries.Text), txtActualBeneficiaries.Text, 0)
-                .StartDate = radStartDate.SelectedDate
-                .FinalEvlDate = Now
-                .EndDate = RadEndDate.SelectedDate
+                .StartDate = radStartDate.SelectedDate?.ToString("yyyy-MM-dd")
+                .FinalEvlDate = RadEndDate.SelectedDate?.ToString("yyyy-MM-dd")
+                .EndDate = RadEndDate.SelectedDate?.ToString("yyyy-MM-dd")
+
                 .ProjectBudget = IIf(IsNumeric(txtProjectBudget.Text), txtProjectBudget.Text, 0)
                 .Name = txtName.Text
                 If cboStrategicObjective.SelectedIndex > -1 Then .StrategicObjectiveID = Val(cboStrategicObjective.SelectedValue)

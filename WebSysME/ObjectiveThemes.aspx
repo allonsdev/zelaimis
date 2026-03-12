@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="ObjectiveThemes.aspx.vb" Inherits="WebSysME.ObjectiveThemes" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Objective Themes" Language="vb" AutoEventWireup="false" CodeBehind="ObjectiveThemes.aspx.vb" Inherits="WebSysME.ObjectiveThemes" MasterPageFile="~/Site.Master"%>
 
 <asp:Content ContentPlaceHolderID="ContentPlaceHolder1" ID="Content1" runat="server" >
     <div style="padding-left:2%">

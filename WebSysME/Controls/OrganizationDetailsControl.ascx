@@ -16,6 +16,9 @@
     border-top: 1px solid #aaaaaa;
     border-bottom: 1px solid #ffffff;
 }  
+    .auto-style1 {
+        height: 30px;
+    }
 </style>
 
 <table cellpadding="4" cellspacing="0" border="0" style="width:80%;margin-left:2%"> 
@@ -23,7 +26,7 @@
          <asp:LinkButton ID="lnkOrganizationsList" runat="server" Text="OrganizationsList"></asp:LinkButton>
         </td></tr>
 	<tr> 
-		<td colspan="4" class="PageTitle"><h4>Organization Details</h4></td> 
+		<td colspan="4" class="PageTitle"><h4>Organizational Stakeholder Details</h4></td> 
 	</tr>
     <tr><td colspan="4"><div class="CustomHr">.</div></td></tr> 
     	<tr> 
@@ -37,15 +40,15 @@
         	<td ><asp:dropdownlist id="cboOrganizationType" runat="server" CssClass="form-control" Width="300px"></asp:dropdownlist> </td> 
     </tr>
     <tr> 
-		<td class="auto-style1" >Name</td> 
+		<td class="auto-style1" >Organisation Name</td> 
         	<td class="auto-style1" ><asp:textbox id="txtName" runat="server" CssClass="form-control" Width="300px"></asp:textbox> </td> 
-		<td class="auto-style1" >Description</td> 
-        	<td class="auto-style1" ><asp:textbox id="txtDescription" runat="server" CssClass="form-control" Width="300px"></asp:textbox> </td> 
+		<td class="auto-style1" >Organisational Summary</td> 
+        	<td class="auto-style1" ><asp:textbox id="txtDescription" runat="server" ToolTip="Summary's length should not exceed 255 characters." CssClass="form-control" Width="300px"></asp:textbox> </td> 
 	</tr> 
 	<tr>  
-		<td >Contact Name</td> 
+		<td >Primary Contact Person</td> 
         	<td ><asp:textbox id="txtContactName" runat="server" CssClass="form-control" Width="300px"></asp:textbox> </td> 
-		<td >Contact No.</td> 
+		<td >Phone Number</td> 
         	<td ><asp:textbox id="txtContactNo" runat="server" CssClass="form-control"></asp:textbox> <br /></td>
     </tr> 
     <tr>  
@@ -56,9 +59,9 @@
     </tr> 
     <tr>
 		<td >Longitude</td> 
-        	<td ><asp:textbox id="txtLongitude" runat="server" CssClass="form-control"></asp:textbox> </td>
+        	<td ><asp:textbox id="txtLongitude" runat="server" CssClass="form-control" TextMode ="Number" ></asp:textbox> </td>
         <td >Latitude</td> 
-        	<td ><asp:textbox id="txtLatitude" runat="server" CssClass="form-control"></asp:textbox> </td> 
+        	<td ><asp:textbox id="txtLatitude" runat="server" CssClass="form-control" TextMode ="Number"></asp:textbox> </td> 
 	</tr> 
 	<tr> <td>&nbsp</td>
 		<td colspan="3"><br />

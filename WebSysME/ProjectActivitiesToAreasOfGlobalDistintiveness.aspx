@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ProjectActivitiesToAreasOfGlobalDistintiveness.aspx.vb" Inherits="WebSysME.ProjectActivitiesToAreasOfGlobalDistintiveness" %>
+﻿<%@ Page Title="Project Activities To AreasOfGlobalDistintiveness" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ProjectActivitiesToAreasOfGlobalDistintiveness.aspx.vb" Inherits="WebSysME.ProjectActivitiesToAreasOfGlobalDistintiveness" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">

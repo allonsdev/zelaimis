@@ -92,14 +92,14 @@
         <td>&nbsp;</td><td>&nbsp;</td>
     </tr>     
     <tr> 
-		<td  >Beneficiary Description</td> 
+		<td  >Participants Description</td> 
         	<td><asp:textbox id="txtBenDescription" runat="server" TextMode="MultiLine" Rows="5" Columns="40"  CssClass="form-control" Width="350px"></asp:textbox> </td> 
             <td class="auto-style1" >Stakeholder Description</td> 
         	<td><asp:textbox id="txtStakeholderDescription" runat="server" TextMode="MultiLine" Rows="5" Columns="40"  CssClass="form-control" Width="350px"></asp:textbox> </td> 
          </tr>
     
     <tr> 
-		<td  >Targeted No Of Direct Beneficiaries</td> 
+		<td  >Targeted No Of Direct Participants</td> 
         	<td ><asp:textbox id="txtTargetedNoOfBeneficiaries" runat="server" CssClass="form-control"></asp:textbox> </td> 
 		<td >&nbsp;</td> 
         	<td ><asp:textbox id="txtActualBeneficiaries" runat="server" CssClass="form-control" Visible="False"></asp:textbox> </td> 

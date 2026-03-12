@@ -1,9 +1,9 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="HouseholdList.aspx.vb" Inherits="WebSysME.HouseholdList" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Household List" Language="vb" AutoEventWireup="false" CodeBehind="HouseholdList.aspx.vb" Inherits="WebSysME.HouseholdList" MasterPageFile="~/Site.Master"%>
 <asp:Content ID="Content" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
     <link href="Styles/theLineStyleSheet.css" rel="stylesheet" />
     <table style="margin-left:2%;width:80%">
            <tr> 
-		   <td colspan="4" class="PageTitle"><h4>Individuals List</h4></td> 
+		   <td colspan="4" class="PageTitle"><h4>Participants List</h4></td> 
 	</tr>
         <tr><td colspan="4"><div class="CustomHr">.</div></td></tr>
        <tr>
@@ -34,7 +34,7 @@
         <tr><td>&nbsp</td></tr>
         <tr><td>&nbsp</td>
             <td ><asp:Button runat="server" ID="cmdNew" Text="Add New" CssClass="btn btn-default"/>
-            &nbsp;&nbsp;&nbsp <asp:Button runat="server" ID="cmdUpload" Text="Upload Beneficiaries" CssClass="btn btn-default"/></td>
+            &nbsp;&nbsp;&nbsp <asp:Button runat="server" ID="cmdUpload" Text="Upload Participants" CssClass="btn btn-default"/></td>
         </tr>
                </table>
            </td>
@@ -60,7 +60,7 @@
                                     <ModelErrorMessage Text="" />
                                 </ColumnValidationSettings>
                             </telerik:GridBoundColumn>
-                            <telerik:GridBoundColumn DataField="TertiaryInstitute" FilterControlAltText="Filter TertiaryInstitute column" HeaderText="TertiaryInstitute" UniqueName="TertiaryInstitute">
+<%--                            <telerik:GridBoundColumn DataField="TertiaryInstitute" FilterControlAltText="Filter TertiaryInstitute column" HeaderText="TertiaryInstitute" UniqueName="TertiaryInstitute">
                                 <ColumnValidationSettings>
                                     <ModelErrorMessage Text="" />
                                 </ColumnValidationSettings>
@@ -69,54 +69,70 @@
                                 <ColumnValidationSettings>
                                     <ModelErrorMessage Text="" />
                                 </ColumnValidationSettings>
-                            </telerik:GridBoundColumn>
+                            </telerik:GridBoundColumn>--%>
                             <telerik:GridBoundColumn DataField="BeneficiaryID" UniqueName="BeneficiaryID" HeaderText="BeneficiaryID"
                                 Display="false">
-<ColumnValidationSettings>
-<ModelErrorMessage Text=""></ModelErrorMessage>
-</ColumnValidationSettings>
+                                <ColumnValidationSettings>
+                                <ModelErrorMessage Text=""></ModelErrorMessage>
+                                </ColumnValidationSettings>
                             </telerik:GridBoundColumn>
                              <telerik:GridBoundColumn DataField="MemberNo" UniqueName="MemberNo" HeaderText="MemberNo">
-<ColumnValidationSettings>
-<ModelErrorMessage Text=""></ModelErrorMessage>
-</ColumnValidationSettings>
+                                <ColumnValidationSettings>
+                                <ModelErrorMessage Text=""></ModelErrorMessage>
+                                </ColumnValidationSettings>
                             </telerik:GridBoundColumn>
                             <telerik:GridBoundColumn DataField="Suffix" UniqueName="Suffix" HeaderText="Suffix">
-<ColumnValidationSettings>
-<ModelErrorMessage Text=""></ModelErrorMessage>
-</ColumnValidationSettings>
+                                <ColumnValidationSettings>
+                                <ModelErrorMessage Text=""></ModelErrorMessage>
+                                </ColumnValidationSettings>
                             </telerik:GridBoundColumn>
                             <telerik:GridBoundColumn DataField="FirstName" UniqueName="FirstName" HeaderText="FirstName">
-<ColumnValidationSettings>
-<ModelErrorMessage Text=""></ModelErrorMessage>
-</ColumnValidationSettings>
+                                <ColumnValidationSettings>
+                                <ModelErrorMessage Text=""></ModelErrorMessage>
+                                </ColumnValidationSettings>
                             </telerik:GridBoundColumn>
                             <telerik:GridBoundColumn DataField="Surname" UniqueName="Surname" HeaderText="Surname">
-<ColumnValidationSettings>
-<ModelErrorMessage Text=""></ModelErrorMessage>
-</ColumnValidationSettings>
+                                <ColumnValidationSettings>
+                                <ModelErrorMessage Text=""></ModelErrorMessage>
+                                </ColumnValidationSettings>
                             </telerik:GridBoundColumn>
                             <telerik:GridBoundColumn DataField="Sex" UniqueName="Sex" HeaderText="Sex">
-<ColumnValidationSettings>
-<ModelErrorMessage Text=""></ModelErrorMessage>
-</ColumnValidationSettings>
+                                <ColumnValidationSettings>
+                                <ModelErrorMessage Text=""></ModelErrorMessage>
+                                </ColumnValidationSettings>
                             </telerik:GridBoundColumn>
                             <telerik:GridBoundColumn DataField="DateOfBirth" UniqueName="DateOfBirth" HeaderText="DateOfBirth">
-<ColumnValidationSettings>
-<ModelErrorMessage Text=""></ModelErrorMessage>
-</ColumnValidationSettings>
+                                <ColumnValidationSettings>
+                                <ModelErrorMessage Text=""></ModelErrorMessage>
+                                </ColumnValidationSettings>
                             </telerik:GridBoundColumn>
                             <telerik:GridBoundColumn DataField="NationlIDNo" UniqueName="NationalIDNo" HeaderText="NationalIDNo">
-<ColumnValidationSettings>
-<ModelErrorMessage Text=""></ModelErrorMessage>
-</ColumnValidationSettings>
+                                <ColumnValidationSettings>
+                                <ModelErrorMessage Text=""></ModelErrorMessage>
+                                </ColumnValidationSettings>
                             </telerik:GridBoundColumn>
+                            <telerik:GridBoundColumn DataField="DisabilityStatus" FilterControlAltText="Filter DisabilityStatus column" HeaderText="Disabled?" UniqueName="DisabilityStatus">
+                                <ColumnValidationSettings>
+                                    <ModelErrorMessage Text="" />
+                                </ColumnValidationSettings>
+                            </telerik:GridBoundColumn>
+                            <telerik:GridBoundColumn DataField="Disability" FilterControlAltText="Filter Disability column" HeaderText="Disability" UniqueName="Disability">
+                                <ColumnValidationSettings>
+                                    <ModelErrorMessage Text="" />
+                                </ColumnValidationSettings>
+                            </telerik:GridBoundColumn>
+
                             <telerik:GridBoundColumn DataField="MaritalStatus" UniqueName="MaritalStatus" HeaderText="MaritalStatus" Visible="False">
 <ColumnValidationSettings>
 <ModelErrorMessage Text=""></ModelErrorMessage>
 </ColumnValidationSettings>
                             </telerik:GridBoundColumn>
-                            <telerik:GridBoundColumn DataField="ContactNo" FilterControlAltText="Filter ContactNo column" HeaderText="ContactNo" UniqueName="ContactNo">
+                            <telerik:GridBoundColumn DataField="ContactNo" FilterControlAltText="Filter ContactNo column" HeaderText="Phone Number" UniqueName="ContactNo">
+                                <ColumnValidationSettings>
+                                    <ModelErrorMessage Text="" />
+                                </ColumnValidationSettings>
+                            </telerik:GridBoundColumn>
+                            <telerik:GridBoundColumn DataField="EmailAddress" FilterControlAltText="Filter EmailAddress column" HeaderText="Email Address" UniqueName="EmailAddress">
                                 <ColumnValidationSettings>
                                     <ModelErrorMessage Text="" />
                                 </ColumnValidationSettings>

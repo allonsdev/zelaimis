@@ -59,7 +59,7 @@ Partial Class ProjectObjectiveDetailsControl
                 cboProject.SelectedValue = Val(objUrlEncoder.Decrypt(Request.QueryString("id")))
                 cboProject.Enabled = False
             End If
-
+            LoadGrid()
         End If
 
     End Sub

@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="CoreIndicatorsTrackingList.aspx.vb" Inherits="WebSysME.CoreIndicatorsTrackingList" %>
+﻿<%@ Page Title="Core Indicators Tracking List" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="CoreIndicatorsTrackingList.aspx.vb" Inherits="WebSysME.CoreIndicatorsTrackingList" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">

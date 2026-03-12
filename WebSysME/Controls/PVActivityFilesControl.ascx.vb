@@ -38,18 +38,18 @@ Public Class PVActivityFilesControl
             Dim objLookup As New BusinessLogic.CommonFunctions
 
             With cboOrganization
+                .Items.Insert(0, New ListItem(String.Empty, String.Empty))
 
                 .DataSource = objLookup.Lookup("tblOrganization", "OrganizationID", "Name").Tables(0)
                 .DataValueField = "OrganizationID"
                 .DataTextField = "Name"
                 .DataBind()
 
-                .Items.Insert(0, New ListItem(String.Empty, String.Empty))
                 .SelectedIndex = 0
 
             End With
 
-            If Not IsNothing(Request.QueryString("a_id")) Then
+            If Not IsNothing(CookiesWrapper.GeneralActivityID) Then
 
                 LoadGrid()
 
@@ -64,7 +64,7 @@ Public Class PVActivityFilesControl
         Dim objFiles As New BusinessLogic.Files(CookiesWrapper.thisConnectionName, CookiesWrapper.thisUserID)
 
         Dim sql As String = "SELECT * FROM tblFiles F inner join tblDocumentObjects DO on F.FileID = DO.DocumentID inner join luObjectTypes O on"
-        sql &= " O.ObjectTypeID = DO.ObjectTypeID WHERE O.Description = 'GeneralActivity' AND DO.ObjectID = " & IIf(IsNumeric(objUrlEncoder.Decrypt(Request.QueryString("a_id"))), objUrlEncoder.Decrypt(Request.QueryString("a_id")), 0)
+        sql &= " O.ObjectTypeID = DO.ObjectTypeID WHERE O.Description = 'GeneralActivity' AND DO.ObjectID = " & IIf(IsNumeric(CookiesWrapper.GeneralActivityID), CookiesWrapper.GeneralActivityID, 0)
 
         With radFileListing
 
@@ -79,7 +79,7 @@ Public Class PVActivityFilesControl
 
     Private Sub cmdUpload_Click(sender As Object, e As EventArgs) Handles cmdUpload.Click
 
-        If IsNumeric(objUrlEncoder.Decrypt(Request.QueryString("a_id"))) Then
+        If IsNumeric(CookiesWrapper.GeneralActivityID) Then
 
             If fuTraining.HasFile Then
 
@@ -142,7 +142,7 @@ Public Class PVActivityFilesControl
                 With objObjects
 
                     .ObjectTypeID = ObjectTypeID
-                    .ObjectID = objUrlEncoder.Decrypt(Request.QueryString("a_id"))
+                    .ObjectID = CookiesWrapper.GeneralActivityID
                     .DocumentID = objFiles.FileID
 
                     If .Save() Then

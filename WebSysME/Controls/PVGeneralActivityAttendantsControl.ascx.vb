@@ -38,7 +38,7 @@ Public Class PVGeneralActivityAttendantsControl
 
         If Not Page.IsPostBack Then
 
-            If Not IsNothing(Request.QueryString("a_id")) Then
+            If Not IsNothing(CookiesWrapper.GeneralActivityID) Then
 
                 Dim objLookup As New BusinessLogic.CommonFunctions
 
@@ -71,7 +71,17 @@ Public Class PVGeneralActivityAttendantsControl
         Return String.Join(",", BeneficiaryIDArray.ToArray())
 
     End Function
+    Private Sub saveProjectObject(ByVal projectID As Long, ByVal ObjectTypeID As Long, ByVal ObjectID As Long)
 
+        Dim qry As String = "DELETE FROM tblProjectObjects WHERE ProjectID = " & projectID & " AND  ObjectID = " & ObjectID & " AND ObjectTypeID =  9"
+
+        db.ExecuteNonQuery(CommandType.Text, qry)
+
+        qry = "INSERT tblProjectObjects (ProjectID,ObjectID,ObjectTypeID )   VALUES  (" & projectID & "," & ObjectID & ", 9 )"
+
+        db.ExecuteNonQuery(CommandType.Text, qry)
+
+    End Sub
     Private Function Map() As Boolean
 
         Dim Beneficiary() As String = GetSelectedBeneficiaryIDs.Split(",")
@@ -85,13 +95,16 @@ Public Class PVGeneralActivityAttendantsControl
                 With objAttendants
 
                     .AttendantTypeID = cboBeneficiaryType.SelectedValue
-                    .GeneralActivityID = objUrlEncoder.Decrypt(Request.QueryString("a_id"))
+                    .GeneralActivityID = CookiesWrapper.GeneralActivityID
                     .AttendantID = Beneficiary(i)
 
                     If Not .Save Then
 
                         Log.Error("Error saving...")
                         Return False
+
+                    Else
+                        saveProjectObject(Val(objUrlEncoder.Decrypt(Request.QueryString("id"))), 9, Beneficiary(i))
 
                     End If
 
@@ -107,7 +120,7 @@ Public Class PVGeneralActivityAttendantsControl
 
     Protected Sub cmdSave_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cmdSave.Click
 
-        If Not IsNothing(Request.QueryString("a_id")) Then
+        If Not IsNothing(CookiesWrapper.GeneralActivityID) Then
 
             Dim ctr As Long = 0
             For Each gridRow As Telerik.Web.UI.GridDataItem In radBeneficiaries.SelectedItems
@@ -121,7 +134,7 @@ Public Class PVGeneralActivityAttendantsControl
 
             If Map() Then
 
-                Dim sql As String = "SELECT * FROM tblGeneralActivityAttendants WHERE GeneralActivityID = " & objUrlEncoder.Decrypt(Request.QueryString("a_id")) & " AND AttendantTypeID =" & cboBeneficiaryType.SelectedValue
+                Dim sql As String = "SELECT * FROM tblGeneralActivityAttendants WHERE GeneralActivityID = " & CookiesWrapper.GeneralActivityID & " AND AttendantTypeID =" & cboBeneficiaryType.SelectedValue
 
                 ds = db.ExecuteDataSet(CommandType.Text, sql)
                 LoadGrid()
@@ -325,7 +338,7 @@ Public Class PVGeneralActivityAttendantsControl
 
                     With objAttendants
 
-                        .GeneralActivityID = objUrlEncoder.Decrypt(Request.QueryString("a_id"))
+                        .GeneralActivityID = CookiesWrapper.GeneralActivityID
                         .AttendantID = Server.HtmlDecode(e.CommandArgument)
 
                         If .DeleteEntries() Then
@@ -352,7 +365,7 @@ Public Class PVGeneralActivityAttendantsControl
 
                 Dim btnImage As ImageButton = DirectCast(gridItem.FindControl("imgEdit"), ImageButton)
 
-                Dim sql As String = "SELECT * FROM tblGeneralActivityAttendants WHERE GeneralActivityID = " & objUrlEncoder.Decrypt(Request.QueryString("a_id")) & " AND AttendantTypeID =" & cboBeneficiaryType.SelectedValue & " AND AttendantID = " & gridItem("ObjectID").Text
+                Dim sql As String = "SELECT * FROM tblGeneralActivityAttendants WHERE GeneralActivityID = " & CookiesWrapper.GeneralActivityID & " AND AttendantTypeID =" & cboBeneficiaryType.SelectedValue & " AND AttendantID = " & gridItem("ObjectID").Text
 
                 Dim dst As DataSet = db.ExecuteDataSet(CommandType.Text, sql)
 
@@ -377,7 +390,7 @@ Public Class PVGeneralActivityAttendantsControl
 
         If cboBeneficiaryType.SelectedValue = "" Then Exit Sub
 
-        Dim sql As String = "Select * FROM tblGeneralActivityAttendants WHERE GeneralActivityID = " & objUrlEncoder.Decrypt(Request.QueryString("a_id")) & " And AttendantTypeID =" & cboBeneficiaryType.SelectedValue
+        Dim sql As String = "Select * FROM tblGeneralActivityAttendants WHERE GeneralActivityID = " & CookiesWrapper.GeneralActivityID & " And AttendantTypeID =" & cboBeneficiaryType.SelectedValue
 
         ds = db.ExecuteDataSet(CommandType.Text, sql)
 
@@ -387,7 +400,7 @@ Public Class PVGeneralActivityAttendantsControl
 
     Private Sub cboBeneficiaryType_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboBeneficiaryType.SelectedIndexChanged
 
-        Dim sql As String = "Select * FROM tblGeneralActivityAttendants WHERE GeneralActivityID = " & objUrlEncoder.Decrypt(Request.QueryString("a_id")) & " And AttendantTypeID =" & cboBeneficiaryType.SelectedValue
+        Dim sql As String = "Select * FROM tblGeneralActivityAttendants WHERE GeneralActivityID = " & CookiesWrapper.GeneralActivityID & " And AttendantTypeID =" & cboBeneficiaryType.SelectedValue
 
         ds = db.ExecuteDataSet(CommandType.Text, sql)
 

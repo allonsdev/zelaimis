@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="OrganizationalPlanPage.aspx.vb" Inherits="WebSysME.OrganizationalPlanPage" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Organizational Plan" Language="vb" AutoEventWireup="false" CodeBehind="OrganizationalPlanPage.aspx.vb" Inherits="WebSysME.OrganizationalPlanPage" MasterPageFile="~/Site.Master"%>
 
 <%@ Register Src="~/Controls/OrganizationalPlanDetailsControl.ascx" TagName="OrganizationPlanControl" TagPrefix="uc1" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >

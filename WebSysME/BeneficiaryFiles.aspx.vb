@@ -77,7 +77,7 @@ Public Class BeneficiaryFiles
 
             If Not IsNothing(Request.QueryString("id")) Then
 
-                LoadFiles(objUrlEncoder.Decrypt(Request.QueryString("id")))
+                'LoadFiles(objUrlEncoder.Decrypt(Request.QueryString("id")))
 
                 LoadAvailableUserPermmisions(objUrlEncoder.Decrypt(Request.QueryString("id")), 1)
                 LoadAssignedUserPermmisions(objUrlEncoder.Decrypt(Request.QueryString("id")), 1)

@@ -257,8 +257,8 @@ Partial Class BeneficiaryDetailsControl
         ElseIf cboSex.Text = "" Then
             ShowMessage("Please enter the Sex. It cannot be empty.", MessageTypeEnum.Error)
             Exit Function
-        ElseIf radDateofBirth.IsEmpty Then
-            ShowMessage("Please enter the Date of Birth. It cannot be empty.", MessageTypeEnum.Error)
+        ElseIf cboAgeCategory.SelectedValue = "" Then
+            ShowMessage("Please enter the Age Category. It cannot be empty.", MessageTypeEnum.Error)
             Exit Function
         End If
 
@@ -292,12 +292,14 @@ Partial Class BeneficiaryDetailsControl
                     If Not IsNothing(cboAttendance.Items.FindByValue(.Attendance)) Then cboAttendance.SelectedValue = .Attendance
                     If Not IsNothing(cboDisability.Items.FindByValue(.Disability)) Then cboDisability.SelectedValue = .Disability
                     If Not IsNothing(cboInstitutionOrSchoolName.Items.FindByValue(.InstitutionID)) Then cboInstitutionOrSchoolName.SelectedValue = .InstitutionID
-                    radDateofBirth.SelectedDate = .DateOfBirth
+                    If Not .DateOfBirth = "" Then radDateofBirth.SelectedDate = .DateOfBirth
                     txtMemberNo.Text = .MemberNo
                     txtFirstName.Text = .FirstName
                     txtSurname.Text = .Surname
+                    txtEmailAddress.Text = .EmailAddress
                     If Not IsNothing(cboSex.Items.FindByValue(.Sex)) Then cboSex.SelectedValue = .Sex
                     txtNationlIDNo.Text = .NationlIDNo
+                    cboAgeCategory.SelectedValue = .AgeCategory
 
                     If Not IsNothing(cboCountry.Items.FindByValue(.CountryOfOriginID)) Then cboCountry.SelectedValue = .CountryOfOriginID
                     'W.WardID, D.DistrictID
@@ -375,9 +377,10 @@ Partial Class BeneficiaryDetailsControl
                 If cboWard.SelectedValue > 0 Then .WardID = cboWard.SelectedValue
 
                 If Not radDateofBirth.IsEmpty Then
-                    .DateOfBirth = radDateofBirth.SelectedDate
+                    Dim yearOfBirth As Integer = radDateofBirth.SelectedDate.Value.Year
+                    .DateOfBirth = yearOfBirth.ToString("D4") & "/06/01"
                 Else
-                    .DateOfBirth = CDate("01/01/1900")
+                    .DateOfBirth = "1900/06/01"
                 End If
 
                 .MemberNo = txtMemberNo.Text
@@ -386,7 +389,8 @@ Partial Class BeneficiaryDetailsControl
                 .Sex = cboSex.SelectedValue
                 .NationlIDNo = txtNationlIDNo.Text
                 .SectionName = txtSection.Text
-
+                .EmailAddress = txtEmailAddress.Text
+                .AgeCategory = cboAgeCategory.SelectedValue
 
                 If cboMapBeneficiaryTo.Text = "N/A" Then
 
@@ -502,6 +506,7 @@ Partial Class BeneficiaryDetailsControl
         CookiesWrapper.BeneficiaryID = 0
         txtBeneficiaryID1.Text = ""
         txtSuffix.Text = ""
+        cboAgeCategory.SelectedValue = ""
         If Not IsNothing(cboMaritalStatus.Items.FindByValue("")) Then
             cboMaritalStatus.SelectedValue = ""
         ElseIf Not IsNothing(cboMaritalStatus.Items.FindByValue(0)) Then
@@ -587,6 +592,7 @@ Partial Class BeneficiaryDetailsControl
         cboSex.SelectedValue = ""
         txtNationlIDNo.Text = ""
         txtParentID.Text = ""
+        txtEmailAddress.Text = ""
         chkAddDependant.Checked = False
 
     End Sub
@@ -940,10 +946,13 @@ Partial Class BeneficiaryDetailsControl
 
 
     Protected Sub radBenListing_NeedDataSource(sender As Object, e As GridNeedDataSourceEventArgs) Handles radBenListing.NeedDataSource
-
+        radBenListing.DataSource = ViewState("Beneficiaries")
+        'radBenListing.DataBind()
     End Sub
 
-
+    Private Sub cmdClear_Click(sender As Object, e As EventArgs) Handles cmdClear.Click
+        Clear()
+    End Sub
 End Class
 
 

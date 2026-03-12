@@ -86,13 +86,67 @@ Partial Public Class _Default
     Protected WithEvents lblNotifications As Global.System.Web.UI.WebControls.Label
     
     '''<summary>
-    '''DonutChart1 control.
+    '''lblTotalReach control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents DonutChart1 As Global.Telerik.Web.UI.RadHtmlChart
+    Protected WithEvents lblTotalReach As Global.System.Web.UI.WebControls.Label
+    
+    '''<summary>
+    '''RadHtmlChart1 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents RadHtmlChart1 As Global.Telerik.Web.UI.RadHtmlChart
+    
+    '''<summary>
+    '''RadHtmlChart2 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents RadHtmlChart2 As Global.Telerik.Web.UI.RadHtmlChart
+    
+    '''<summary>
+    '''RadHtmlChart3 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents RadHtmlChart3 As Global.Telerik.Web.UI.RadHtmlChart
+    
+    '''<summary>
+    '''RadHtmlChart4 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents RadHtmlChart4 As Global.Telerik.Web.UI.RadHtmlChart
+    
+    '''<summary>
+    '''RadHtmlChart5 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents RadHtmlChart5 As Global.Telerik.Web.UI.RadHtmlChart
+    
+    '''<summary>
+    '''RadHtmlChart6 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents RadHtmlChart6 As Global.Telerik.Web.UI.RadHtmlChart
     
     '''<summary>
     '''DonutChart4 control.
@@ -104,15 +158,6 @@ Partial Public Class _Default
     Protected WithEvents DonutChart4 As Global.Telerik.Web.UI.RadHtmlChart
     
     '''<summary>
-    '''DonutChart2 control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents DonutChart2 As Global.Telerik.Web.UI.RadHtmlChart
-    
-    '''<summary>
     '''DonutChart3 control.
     '''</summary>
     '''<remarks>
@@ -122,6 +167,15 @@ Partial Public Class _Default
     Protected WithEvents DonutChart3 As Global.Telerik.Web.UI.RadHtmlChart
     
     '''<summary>
+    '''DonutChart2 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents DonutChart2 As Global.Telerik.Web.UI.RadHtmlChart
+    
+    '''<summary>
     '''RadHtmlChartReachByGroupTypes control.
     '''</summary>
     '''<remarks>
@@ -129,4 +183,31 @@ Partial Public Class _Default
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents RadHtmlChartReachByGroupTypes As Global.Telerik.Web.UI.RadHtmlChart
+    
+    '''<summary>
+    '''RadHtmlChartDisabilityStatus control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents RadHtmlChartDisabilityStatus As Global.Telerik.Web.UI.RadHtmlChart
+    
+    '''<summary>
+    '''RadHtmlChartDisabilities control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents RadHtmlChartDisabilities As Global.Telerik.Web.UI.RadHtmlChart
+    
+    '''<summary>
+    '''DonutChart1 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents DonutChart1 As Global.Telerik.Web.UI.RadHtmlChart
 End Class

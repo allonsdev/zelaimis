@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="Tests4.aspx.vb" Inherits="WebSysME.Tests4" %>
+﻿<%@ Page Title="Tests4" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="Tests4.aspx.vb" Inherits="WebSysME.Tests4" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     
   <script type="text/javascript" src="http://maps.googleapis.com/maps/api/js?key=AIzaSyChG4AWVaeXDwoVijnPh4GWb6Znx1sQ3zE&sensor=false"></script>

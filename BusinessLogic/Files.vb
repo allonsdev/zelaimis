@@ -19,6 +19,7 @@ Public Class Files
     Protected mAuthorOrganization As String
     Protected mTitle As String
     Protected mApplySecurity As Long
+    Protected mTobeApprovedBy As Long
 
     Protected db As Database 
     Protected mConnectionName As String 
@@ -173,13 +174,21 @@ Public Class Files
             mApplySecurity = value
         End Set
     End Property
+    Public Property TobeApprovedBy() As Long
+        Get
+            Return mTobeApprovedBy
+        End Get
+        Set(ByVal value As Long)
+            mTobeApprovedBy = value
+        End Set
+    End Property
 
-#end region
+#End Region
 
-#region "Methods"
+#Region "Methods"
 
-#Region "Constructors" 
- 
+#Region "Constructors"
+
     Public Sub New(ByVal ConnectionName As String, ByVal ObjectUserID As Long) 
 
         mObjectUserID = ObjectUserID 
@@ -206,8 +215,9 @@ Public Sub Clear()
     mFileExtension = ""
         mAuthorOrganization = ""
         mApplySecurity = 0
+        mTobeApprovedBy = ""
 
-End Sub
+    End Sub
 
 #Region "Retrieve Overloads" 
 
@@ -320,18 +330,13 @@ End Sub
         'sql = "SELECT F.*, O.Description As FileType FROM tblFiles F inner join luFileTypes O on F.FileTypeID = O.FileTypeID "
         'sql &= "WHERE FileID IN (" & GetPermittedFiles() & ") ORDER BY F.FileID DESC"
 
-        sql = "SELECT F.*, O.Description As FileType FROM tblFiles F inner join luFileTypes O on F.FileTypeID = O.FileTypeID WHERE " & _
-                " o.Description <> 'SchoolInfrastructure' AND " & _
-                " o.Description <> 'SchoolActivity' AND o.Description <> 'Delivery Note'   AND FileID IN (" & GetPermittedFiles() & ") ORDER BY F.FileID DESC"
+        sql = "SELECT        TOP (100) PERCENT F.FileID, F.FileTypeID, F.Author, F.Title, F.Description, F.Date, F.FilePath, F.FileExtension, F.AuthorOrganization, F.CreatedBy, F.CreatedDate, F.UpdatedBy, F.UpdatedDate, F.ApplySecurity, 
+                         O.Description AS FileType, dbo.tblDocumentObjects.ObjectTypeID, dbo.tblDocumentObjects.ObjectID
+FROM            dbo.tblFiles AS F INNER JOIN
+                         dbo.luFileTypes AS O ON F.FileTypeID = O.FileTypeID INNER JOIN
+                         dbo.tblDocumentObjects ON F.FileID = dbo.tblDocumentObjects.DocumentID
+WHERE        (F.FileID IN (" & GetPermittedFiles() & ")) AND (dbo.tblDocumentObjects.ObjectTypeID = 5) AND (dbo.tblDocumentObjects.ObjectID = " & projectId & ") ORDER BY F.FileID DESC"
 
-        sql = "SELECT TOP (100) PERCENT F.FileID, F.FileTypeID, F.Author, F.Title, F.Description, F.Date, F.FilePath, F.FileExtension, " &
-              " F.AuthorOrganization, F.CreatedBy, F.CreatedDate, F.UpdatedBy, F.UpdatedDate, F.ApplySecurity, " &
-             " O.Description AS FileType, dbo.tblDocumentPermissions.LevelOfSecurityID, dbo.tblDocumentPermissions.ObjectID " &
-             " FROM   dbo.tblFiles AS F INNER JOIN  dbo.luFileTypes AS O ON F.FileTypeID = O.FileTypeID INNER JOIN " &
-             "            dbo.tblDocumentPermissions ON F.FileID = dbo.tblDocumentPermissions.DocumentID " &
-            " WHERE  FileID IN (" & GetPermittedFiles() & ") AND   (O.Description <> 'SchoolInfrastructure') AND " &
-            " (O.Description <> 'SchoolActivity') AND (O.Description <> 'Delivery Note') AND (dbo.tblDocumentPermissions.LevelOfSecurityID = 3) AND " &
-            " (dbo.tblDocumentPermissions.ObjectID = " & projectId & ") ORDER BY F.FileID DESC "
 
         Return GetFiles(sql)
 
@@ -357,7 +362,7 @@ End Sub
         Dim sql As String = ""
         FileIDCriteria = IIf(FileIDCriteria = "0", "", "And FileID In (" & FileIDCriteria & ")")
 
-        If CookiesWrapper.thisUserName <> "Admin" Then
+        If CookiesWrapper.thisUserName.ToLower() <> "admin" Then
 
             sql = "Select FileID FROM tblFiles WHERE ApplySecurity = 0 " & IIf(String.IsNullOrEmpty(FileIDCriteria), "", FileIDCriteria)
             sql &= " UNION "
@@ -457,6 +462,7 @@ End Sub
         db.AddInParameter(cmd, "@FileExtension", DbType.String, mFileExtension)
         db.AddInParameter(cmd, "@AuthorOrganization", DbType.String, mAuthorOrganization)
         db.AddInParameter(cmd, "@ApplySecurity", DbType.Int32, mApplySecurity)
+        db.AddInParameter(cmd, "@ToBeApprovedBy", DbType.Int32, mTobeApprovedBy)
 
     End Sub
 
@@ -488,7 +494,34 @@ End Sub
     End Function
 
 #End Region
+#Region "File Approval"
+    Public Overridable Function Approve()
+        Try
+            Dim sql As String = "Update tblFiles set FileApprovalStatus = 1, ActionedBy =" & CookiesWrapper.thisUserID & " where FileID = " & mFileID
+            db.ExecuteNonQuery(CommandType.Text, sql)
+            Return True
 
+        Catch e As Exception
+
+            log.Error(e)
+            Return False
+
+        End Try
+    End Function
+    Public Overridable Function Decline()
+        Try
+            Dim sql As String = "Update tblFiles set FileApprovalStatus = 2,ActionedBy =" & CookiesWrapper.thisUserID & " where FileID = " & mFileID
+            db.ExecuteNonQuery(CommandType.Text, sql)
+            Return True
+
+        Catch e As Exception
+
+            log.Error(e)
+            Return False
+
+        End Try
+    End Function
+#End Region
 #Region "Delete"
 
     Public Overridable Function Delete() As Boolean

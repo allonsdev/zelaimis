@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="HierarchicalDataView.aspx.vb" Inherits="WebSysME.HierarchicalDataView" %>
+﻿<%@ Page Title="Hierarchical Data View" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="HierarchicalDataView.aspx.vb" Inherits="WebSysME.HierarchicalDataView" %>
 
 
 <%@ Register TagPrefix="telerik" Namespace="Telerik.Web.UI" Assembly="Telerik.Web.UI" %>

@@ -1,5 +1,5 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="TrainingAttendantsList.aspx.vb" Inherits="WebSysME.TrainingAttendantsList" MasterPageFile="~/Site.Master"%>
-
+﻿<%@ Page Title="Training Attendants List" Language="vb" AutoEventWireup="false" CodeBehind="TrainingAttendantsList.aspx.vb" Inherits="WebSysME.TrainingAttendantsList" MasterPageFile="~/Site.Master"%>
+ 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >
     <div style="margin-left:2%">
     <h4>Training Attendants</h4>

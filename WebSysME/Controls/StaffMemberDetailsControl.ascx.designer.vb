@@ -122,33 +122,6 @@ Partial Public Class StaffMemberDetailsControl
     Protected WithEvents txtFirstName As Global.System.Web.UI.WebControls.TextBox
     
     '''<summary>
-    '''txtSurname control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtSurname As Global.System.Web.UI.WebControls.TextBox
-    
-    '''<summary>
-    '''txtSex control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtSex As Global.System.Web.UI.WebControls.TextBox
-    
-    '''<summary>
-    '''cboPosition control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents cboPosition As Global.System.Web.UI.WebControls.DropDownList
-    
-    '''<summary>
     '''txtNationalIDNum control.
     '''</summary>
     '''<remarks>
@@ -156,6 +129,15 @@ Partial Public Class StaffMemberDetailsControl
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtNationalIDNum As Global.System.Web.UI.WebControls.TextBox
+    
+    '''<summary>
+    '''txtSurname control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtSurname As Global.System.Web.UI.WebControls.TextBox
     
     '''<summary>
     '''txtContactNo control.
@@ -167,6 +149,24 @@ Partial Public Class StaffMemberDetailsControl
     Protected WithEvents txtContactNo As Global.System.Web.UI.WebControls.TextBox
     
     '''<summary>
+    '''cboSex control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cboSex As Global.System.Web.UI.WebControls.DropDownList
+    
+    '''<summary>
+    '''cboDepartment control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cboDepartment As Global.System.Web.UI.WebControls.DropDownList
+    
+    '''<summary>
     '''txtEmailAddress control.
     '''</summary>
     '''<remarks>
@@ -174,6 +174,15 @@ Partial Public Class StaffMemberDetailsControl
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtEmailAddress As Global.System.Web.UI.WebControls.TextBox
+    
+    '''<summary>
+    '''cboPosition control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cboPosition As Global.System.Web.UI.WebControls.DropDownList
     
     '''<summary>
     '''txtAddress control.

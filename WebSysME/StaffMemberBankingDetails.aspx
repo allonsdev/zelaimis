@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="StaffMemberBankingDetails.aspx.vb" Inherits="WebSysME.StaffMemberBankingDetails" %>
+﻿<%@ Page Title="Staff Member Banking Details" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="StaffMemberBankingDetails.aspx.vb" Inherits="WebSysME.StaffMemberBankingDetails" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server"> </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     <link href="../Styles/theLineStyleSheet.css" rel="stylesheet" />

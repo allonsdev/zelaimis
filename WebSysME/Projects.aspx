@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="Projects.aspx.vb" Inherits="WebSysME.Projects"  MasterPageFile="~/Site.Master" MaintainScrollPositionOnPostback="true" %>
+﻿<%@ Page Title="Projects" Language="vb" AutoEventWireup="false" CodeBehind="Projects.aspx.vb" Inherits="WebSysME.Projects"  MasterPageFile="~/Site.Master" MaintainScrollPositionOnPostback="true" %>
 <%@ Register Src="~/Controls/ProjectsControl.ascx" TagName="ProjectsControl" TagPrefix="uc1" %>
 <asp:Content ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >
     <div>        

@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="CoreIndicatorDetails.aspx.vb" Inherits="WebSysME.CoreIndicatorsDetails" %>
+﻿<%@ Page Title="Core Indicator Details" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="CoreIndicatorDetails.aspx.vb" Inherits="WebSysME.CoreIndicatorsDetails" %>
 
 <%@ Register Src="~/Controls/CoreIndicatorDetailsControl.ascx" TagPrefix="uc1" TagName="CoreIndicatorDetailsControl" %>
 

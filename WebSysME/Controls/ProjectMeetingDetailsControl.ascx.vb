@@ -105,7 +105,7 @@ Partial Class ProjectMeetingDetailsControl
 
                 .ProjectMeetingID = IIf(IsNumeric(txtProjectMeetingID.Text), txtProjectMeetingID.Text, 0)
                 If IsNumeric(txtProjectID.Text) Then .ProjectID = txtProjectID.Text Else Return False
-                .DateOfMeeting = radDateOfMeeting.SelectedDate
+                .DateOfMeeting = radDateOfMeeting.SelectedDate.Value.ToString("yyyy/MM/dd")
                 .Place = txtPlace.Text
                 .Purpose = txtPurpose.Text
 

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="IndicatorTrackingListing.aspx.vb" Inherits="WebSysME.IndicatorTrackingListing" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Indicator Tracking Listing" Language="vb" AutoEventWireup="false" CodeBehind="IndicatorTrackingListing.aspx.vb" Inherits="WebSysME.IndicatorTrackingListing" MasterPageFile="~/Site.Master"%>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >
     <link href="Styles/theLineStyleSheet.css" rel="stylesheet" />
     <div style="margin-left:2%">

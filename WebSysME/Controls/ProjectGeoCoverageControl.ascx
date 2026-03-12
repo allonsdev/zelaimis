@@ -34,14 +34,14 @@
             <td style="height: 55px">Start Date</td><td style="height: 55px"><asp:textbox id="txtStartDate" runat="server"  CssClass="form-control" Enabled="False"></asp:textbox> </td><td style="height: 55px">End Date</td><td style="height: 55px"><asp:textbox id="txtEndDate" runat="server"  CssClass="form-control" Enabled="False"></asp:textbox> </td>
         </tr>
 
-        <tr><td colspan="4"><asp:textbox id="txtProjectId" runat="server"  CssClass="form-control" Visible="False" Enabled="False"></asp:textbox> <asp:textbox id="txtCountryId" runat="server"  CssClass="form-control" Visible="False" Enabled="False"></asp:textbox> <asp:textbox id="txtCountry" runat="server"  CssClass="form-control" Enabled="False"></asp:textbox> </td></tr>
+        <tr><td colspan="4"><asp:textbox id="txtProjectId" runat="server"  CssClass="form-control" Visible="False" Enabled="False"></asp:textbox> <asp:textbox id="txtCountryId" runat="server"  CssClass="form-control" Visible="False" Enabled="False"></asp:textbox> <asp:textbox id="txtCountry" runat="server"  CssClass="form-control" Enabled="False" Visible="False"></asp:textbox> </td></tr>
         <tr><td colspan="4"><div class="CustomHr">.</div></td></tr>
          <tr> 
 		<td colspan="4"> 
             		<asp:Panel id="pnlError" width="95%" runat="server" EnableViewState="False"><asp:label id="lblError" Width="100%" runat="server" CssClass="Error" EnableViewState="False"></asp:label></asp:Panel> 
      </td> 
 	 </tr> 
-        <tr><td></td></tr>
+        <tr><td>&nbsp;</td></tr>
   <tr> 
 		<td colspan="4" class="PageTitle"><h4>Geographical Coverage</h4></td> 
 	</tr> 
@@ -53,10 +53,12 @@
                 <asp:ListItem Text="Districts" Value="District">&nbsp;&nbsp;&nbsp;</asp:ListItem>    
                  <asp:ListItem Text="Wards" Value="Ward">&nbsp;&nbsp;&nbsp;</asp:ListItem>  
                  <asp:ListItem Text="ProjectSites" Value="ProjectSites">&nbsp;&nbsp;&nbsp;</asp:ListItem>                          
-            </asp:RadioButtonList></center>
+            </asp:RadioButtonList>
+            <asp:LinkButton ID="lnkProjectGeoCoverage" runat="server">GIS Sample</asp:LinkButton>
+            </center>
 		</td>
 	</tr> 
-        <tr><td>&nbsp</td>
+        <tr><td>&nbsp;</td>
         <td colspan="3">  <center>   Show Selected Locations Only? 
             <asp:CheckBox ID="chkShowSelectedOnly" runat="server" AutoPostBack="True" />
             </center>

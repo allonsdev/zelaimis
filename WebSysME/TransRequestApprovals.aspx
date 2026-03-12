@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="TransRequestApprovals.aspx.vb" Inherits="WebSysME.TransRequestApprovals" %>
+﻿<%@ Page Title="Trans Request Approvals" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="TransRequestApprovals.aspx.vb" Inherits="WebSysME.TransRequestApprovals" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
  <table cellpadding="4" cellspacing="0" border="0" style="width:100%;margin-left:2%"> 
 	<tr> 

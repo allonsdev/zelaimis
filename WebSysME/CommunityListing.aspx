@@ -1,5 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="CommunityListing.aspx.vb" Inherits="WebSysME.CommunityListing" Title="Community Listing"
-    MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Community Listing" Language="vb" AutoEventWireup="false" CodeBehind="CommunityListing.aspx.vb" Inherits="WebSysME.CommunityListing" MasterPageFile="~/Site.Master"%>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <table style="margin-left:2%;width:80%">

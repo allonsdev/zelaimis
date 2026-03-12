@@ -43,7 +43,7 @@ Public Class PVActivityParticipantsUploadControl
 
         If Not Page.IsPostBack Then
 
-            If Not IsNothing(Request.QueryString("a_id")) Then
+            If Not IsNothing(CookiesWrapper.GeneralActivityID) Then
 
                 Dim objLookup As New BusinessLogic.CommonFunctions
 
@@ -100,7 +100,17 @@ Public Class PVActivityParticipantsUploadControl
 
 
     End Function
+    Private Sub saveProjectObject(ByVal projectID As Long, ByVal ObjectTypeID As Long, ByVal ObjectID As Long)
 
+        Dim qry As String = "DELETE FROM tblProjectObjects WHERE ProjectID = " & projectID & " AND  ObjectID = " & ObjectID & " AND ObjectTypeID =  9"
+
+        db.ExecuteNonQuery(CommandType.Text, qry)
+
+        qry = "INSERT tblProjectObjects (ProjectID,ObjectID,ObjectTypeID )   VALUES  (" & projectID & "," & ObjectID & ", 9 )"
+
+        db.ExecuteNonQuery(CommandType.Text, qry)
+
+    End Sub
     Private Sub btnProcess_Click(sender As Object, e As EventArgs) Handles btnProcess.Click
 
         Try
@@ -130,6 +140,8 @@ Public Class PVActivityParticipantsUploadControl
                             Dim beneficiaryId As Long = AddNewRecord(row)
 
                             If beneficiaryId > 0 Then
+
+                                saveProjectObject(Val(objUrlEncoder.Decrypt(Request.QueryString("id"))), 9, beneficiaryId)
 
                                 row("BeneficiaryID") = beneficiaryId
                                 row("RecordStatus") = "Success"

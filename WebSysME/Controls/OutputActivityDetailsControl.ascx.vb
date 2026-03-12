@@ -58,7 +58,7 @@ Public Class OutputActivityDetailsControl
                 loadProjectObjectives()
                 cboProject.Enabled = False
             End If
-
+            LoadGrid()
         End If
 
     End Sub

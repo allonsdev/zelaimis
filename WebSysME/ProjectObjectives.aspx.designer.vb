@@ -12,7 +12,7 @@ Option Explicit On
 
 
 Partial Public Class ProjectObjectives
-
+    
     '''<summary>
     '''ucProjectObjective control.
     '''</summary>
@@ -20,5 +20,5 @@ Partial Public Class ProjectObjectives
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents ucProjectObjective As ProjectObjectiveDetailsControl
+    Protected WithEvents ucProjectObjective As Global.WebSysME.ProjectObjectiveDetailsControl
 End Class

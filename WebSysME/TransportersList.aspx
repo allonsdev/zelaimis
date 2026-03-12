@@ -1,8 +1,8 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="TransportersList.aspx.vb" Inherits="WebSysME.TransportersList" %>
+﻿<%@ Page Title="Transporters List" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="TransportersList.aspx.vb" Inherits="WebSysME.TransportersList2" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
-     <div style="margin-left:2%">
+    <div style="margin-left:2%">
 <table width="95%">
     <tr>
         <td>

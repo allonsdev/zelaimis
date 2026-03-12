@@ -12,7 +12,7 @@ Option Explicit On
 
 
 Partial Public Class ProjectActivitiesToAreasOfGlobalDistintiveness
-
+    
     '''<summary>
     '''pnlError control.
     '''</summary>
@@ -21,7 +21,7 @@ Partial Public Class ProjectActivitiesToAreasOfGlobalDistintiveness
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents pnlError As Global.System.Web.UI.WebControls.Panel
-
+    
     '''<summary>
     '''lblError control.
     '''</summary>
@@ -30,16 +30,16 @@ Partial Public Class ProjectActivitiesToAreasOfGlobalDistintiveness
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lblError As Global.System.Web.UI.WebControls.Label
-
+    
     '''<summary>
-    '''cboProgrammeArea control.
+    '''cboAreaOfGlobalDistinctiveness control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents cboAreaOfGlobalDistinctiveness As Global.System.Web.UI.WebControls.DropDownList
-
+    
     '''<summary>
     '''cboProject control.
     '''</summary>
@@ -48,7 +48,7 @@ Partial Public Class ProjectActivitiesToAreasOfGlobalDistintiveness
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents cboProject As Global.System.Web.UI.WebControls.DropDownList
-
+    
     '''<summary>
     '''cboObjectives control.
     '''</summary>
@@ -57,7 +57,7 @@ Partial Public Class ProjectActivitiesToAreasOfGlobalDistintiveness
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents cboObjectives As Global.System.Web.UI.WebControls.DropDownList
-
+    
     '''<summary>
     '''radOutputs control.
     '''</summary>
@@ -66,7 +66,7 @@ Partial Public Class ProjectActivitiesToAreasOfGlobalDistintiveness
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents radOutputs As Global.Telerik.Web.UI.RadGrid
-
+    
     '''<summary>
     '''cmdSave control.
     '''</summary>
@@ -75,7 +75,7 @@ Partial Public Class ProjectActivitiesToAreasOfGlobalDistintiveness
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents cmdSave As Global.System.Web.UI.WebControls.Button
-
+    
     '''<summary>
     '''txtProjectObjectiveID control.
     '''</summary>

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="IndicatorCategoryPage.aspx.vb" Inherits="WebSysME.IndicatorCategoryPage" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Indicator Category" Language="vb" AutoEventWireup="false" CodeBehind="IndicatorCategoryPage.aspx.vb" Inherits="WebSysME.IndicatorCategoryPage" MasterPageFile="~/Site.Master"%>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >
     <div style="padding-left:2%">

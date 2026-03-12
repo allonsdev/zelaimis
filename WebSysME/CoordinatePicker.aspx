@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="CoordinatePicker.aspx.vb" Inherits="WebSysME.CoordinatePicker" %>
+﻿<%@ Page Title="Coordinate Picker" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="CoordinatePicker.aspx.vb" Inherits="WebSysME.CoordinatePicker" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">

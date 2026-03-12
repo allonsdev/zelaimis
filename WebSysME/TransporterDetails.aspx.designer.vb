@@ -12,7 +12,7 @@ Option Explicit On
 
 
 Partial Public Class TransporterDetails
-
+    
     '''<summary>
     '''pnlError control.
     '''</summary>
@@ -21,7 +21,7 @@ Partial Public Class TransporterDetails
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents pnlError As Global.System.Web.UI.WebControls.Panel
-
+    
     '''<summary>
     '''lblError control.
     '''</summary>
@@ -30,7 +30,7 @@ Partial Public Class TransporterDetails
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lblError As Global.System.Web.UI.WebControls.Label
-
+    
     '''<summary>
     '''txtTransporterName control.
     '''</summary>
@@ -39,7 +39,7 @@ Partial Public Class TransporterDetails
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtTransporterName As Global.System.Web.UI.WebControls.TextBox
-
+    
     '''<summary>
     '''cboCountry control.
     '''</summary>
@@ -48,7 +48,7 @@ Partial Public Class TransporterDetails
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents cboCountry As Global.System.Web.UI.WebControls.DropDownList
-
+    
     '''<summary>
     '''txtContactPerson control.
     '''</summary>
@@ -57,7 +57,7 @@ Partial Public Class TransporterDetails
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtContactPerson As Global.System.Web.UI.WebControls.TextBox
-
+    
     '''<summary>
     '''txtContactNo control.
     '''</summary>
@@ -66,7 +66,7 @@ Partial Public Class TransporterDetails
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtContactNo As Global.System.Web.UI.WebControls.TextBox
-
+    
     '''<summary>
     '''txtEmailAddress control.
     '''</summary>
@@ -75,7 +75,7 @@ Partial Public Class TransporterDetails
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtEmailAddress As Global.System.Web.UI.WebControls.TextBox
-
+    
     '''<summary>
     '''txtAddress control.
     '''</summary>
@@ -84,7 +84,7 @@ Partial Public Class TransporterDetails
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtAddress As Global.System.Web.UI.WebControls.TextBox
-
+    
     '''<summary>
     '''cmdSave control.
     '''</summary>
@@ -93,7 +93,7 @@ Partial Public Class TransporterDetails
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents cmdSave As Global.System.Web.UI.WebControls.Button
-
+    
     '''<summary>
     '''cmdNew control.
     '''</summary>
@@ -102,7 +102,7 @@ Partial Public Class TransporterDetails
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents cmdNew As Global.System.Web.UI.WebControls.Button
-
+    
     '''<summary>
     '''lnkBack control.
     '''</summary>

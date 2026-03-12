@@ -52,6 +52,18 @@ Partial Class StaffMemberDetailsControl
 
             End With
 
+            With cboDepartment
+
+                .DataSource = objLookup.Lookup("luDepartments", "DepartmentID", "Description").Tables(0)
+                .DataValueField = "DepartmentID"
+                .DataTextField = "Description"
+                .DataBind()
+
+                .Items.Insert(0, New ListItem(String.Empty, String.Empty))
+                .SelectedIndex = 0
+
+            End With
+
             With cboPosition
 
                 .DataSource = objLookup.Lookup("luStaffPosition", "PositionID", "Description").Tables(0)
@@ -115,11 +127,11 @@ Partial Class StaffMemberDetailsControl
                     txtName.Text = .Name
                     txtFirstName.Text = .FirstName
                     txtSurname.Text = .Surname
-                    txtSex.Text = .Sex
+                    cboSex.SelectedValue = .Sex
                     If Not IsNothing(cboPosition.Items.FindByValue(.PositionID)) Then cboPosition.SelectedValue = .PositionID
                     txtAddress.Text = .Address
                     txtEmailAddress.Text = .EmailAddress
-
+                    cboDepartment.SelectedValue = .Department
                     txtNationalIDNum.Text = .NationalIdNum
 
                     ShowMessage("StaffMember loaded successfully...", MessageTypeEnum.Information)
@@ -158,11 +170,12 @@ Partial Class StaffMemberDetailsControl
                 .Name = txtName.Text
                 .FirstName = txtFirstName.Text
                 .Surname = txtSurname.Text
-                .Sex = txtSex.Text
+                .Sex = cboSex.SelectedValue
                 If cboPosition.SelectedIndex > -1 Then .PositionID = cboPosition.SelectedValue
                 .Address = txtAddress.Text
                 .EmailAddress = txtEmailAddress.Text
                 .NationalIdNum = txtNationalIDNum.Text
+                .Department = cboDepartment.SelectedValue
 
                 If .Save Then
 
@@ -204,7 +217,7 @@ Partial Class StaffMemberDetailsControl
         txtName.Text = ""
         txtFirstName.Text = ""
         txtSurname.Text = ""
-        txtSex.Text = ""
+        cboSex.SelectedValue = ""
         If Not IsNothing(cboPosition.Items.FindByValue("")) Then
             cboPosition.SelectedValue = ""
         ElseIf Not IsNothing(cboPosition.Items.FindByValue(0)) Then
@@ -214,6 +227,7 @@ Partial Class StaffMemberDetailsControl
         End If
         txtAddress.Text = ""
         txtEmailAddress.Text = ""
+        cboDepartment.SelectedValue = ""
 
     End Sub
 
@@ -411,5 +425,18 @@ Partial Class StaffMemberDetailsControl
 
     End Sub
 
+    Private Sub cboOrganization_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboOrganization.SelectedIndexChanged
+        If cboOrganization.SelectedItem.Text.ToLower() = "zela" Then
+            Dim qry As String = "SELECT Address FROM [tblOrganization] where OrganizationID = " & cboOrganization.SelectedValue
+            Dim ds As DataSet = db.ExecuteDataSet(CommandType.Text, qry)
+            If Not ds.Tables(0).Rows(0)(0) Is Nothing Then
+                txtAddress.Text = ds.Tables(0).Rows(0)(0)
+                txtAddress.Enabled = False
+            End If
+        Else
+            txtAddress.Text = ""
+            txtAddress.Enabled = True
+        End If
+    End Sub
 End Class
 

@@ -9,7 +9,7 @@
         </td>
     </tr> 
 	<tr> 
-		<td colspan="4" class="PageTitle"><h4>Staff Member Information</h4></td> 
+		<td colspan="4" class="PageTitle"><h4>Individual Stakeholder Information</h4></td> 
 	</tr> 
       <tr><td>&nbsp</td><td colspan="3">
             <asp:LinkButton runat="server" ID="lnkJobInfo" Text="Job Info."></asp:LinkButton>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
@@ -34,35 +34,47 @@
          <td >OrganizationType</td> 
         <td ><asp:DropDownList id="cboOrganizationType" runat="server" CssClass="form-control" AutoPostBack="true"></asp:DropDownList> </td>
    
-		<td >Organization</td> 
-        	<td ><asp:DropDownList id="cboOrganization" runat="server" CssClass="form-control"></asp:DropDownList> </td>        
+		<td >Organization Name</td> 
+        	<td ><asp:DropDownList id="cboOrganization" runat="server" CssClass="form-control" AutoPostBack="True"></asp:DropDownList> </td>        
 
 	</tr> 
 
 	<tr> 
 		<td >First Name</td> 
         	<td ><asp:textbox id="txtFirstName" runat="server" CssClass="form-control"></asp:textbox> </td> 
-		<td >Surname</td> 
-        	<td ><asp:textbox id="txtSurname" runat="server" CssClass="form-control"></asp:textbox> </td> 
+				<td >National ID Number</td> 
+        	<td ><asp:textbox id="txtNationalIDNum" runat="server" CssClass="form-control"></asp:textbox> </td> 
 	</tr> 
 	<tr> 
-		<td >Sex</td> 
-        	<td ><asp:textbox id="txtSex" runat="server" CssClass="form-control"></asp:textbox> </td> 
-		<td >Position</td> 
-        	<td ><asp:DropDownList id="cboPosition" runat="server" CssClass="form-control"></asp:DropDownList> </td> 
+        <td >Surname</td> 
+        	<td ><asp:textbox id="txtSurname" runat="server" CssClass="form-control"></asp:textbox> </td> 
+ 
+                <td style="vertical-align:top">Phone Number</td> 
+        	<td style="vertical-align:top"><asp:textbox id="txtContactNo" runat="server" CssClass="form-control" TextMode ="Number"  ></asp:textbox> </td> 
 	</tr> 
     <tr> 
-		<td >National ID Number</td> 
-        	<td ><asp:textbox id="txtNationalIDNum" runat="server" CssClass="form-control"></asp:textbox> </td> 
-        <td style="vertical-align:top">Contact No</td> 
-        	<td style="vertical-align:top"><asp:textbox id="txtContactNo" runat="server" CssClass="form-control"></asp:textbox> </td> 
+        		<td >Gender</td> 
+        	<td ><asp:DropDownList id="cboSex" runat="server" CssClass="form-control">
+                       <asp:ListItem Text="" Value=""></asp:ListItem>
+                       <asp:ListItem Text="Male" Value="Male"></asp:ListItem>
+                       <asp:ListItem Text="Female" Value="Female"></asp:ListItem>
+        	     </asp:DropDownList> </td>
+
+         <td >Department</td>
+        	<td ><asp:DropDownList id="cboDepartment" runat="server" CssClass="form-control" AutoPostBack="True"></asp:DropDownList> </td> 
+        		
     </tr>
 	<tr> 
 		<td >Email Address</td> 
         	<td ><asp:textbox id="txtEmailAddress" runat="server" CssClass="form-control"></asp:textbox> </td> 
-		<td >Address</td> 
-        <td><asp:textbox id="txtAddress" runat="server" CssClass="form-control" Height="67px" TextMode="MultiLine"></asp:textbox> </td>
+        <td >Position</td> 
+        	<td ><asp:DropDownList id="cboPosition" runat="server" CssClass="form-control"></asp:DropDownList> </td> 
+		
 	</tr> 
+    <tr>
+       <td >Address</td> 
+        <td><asp:textbox id="txtAddress" runat="server" CssClass="form-control" Height="67px" TextMode="MultiLine"></asp:textbox> </td>
+    </tr>
 	 <tr>
         <td colspan="4">
             <div class="CustomHr">.</div>

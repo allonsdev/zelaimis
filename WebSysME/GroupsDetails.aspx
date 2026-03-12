@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="GroupsDetails.aspx.vb" Inherits="WebSysME.GroupsDetails" MasterPageFile="~/Site.Master" %>
+﻿<%@ Page Title="Groups Details" Language="vb" AutoEventWireup="false" CodeBehind="GroupsDetails.aspx.vb" Inherits="WebSysME.GroupsDetails" MasterPageFile="~/Site.Master" %>
 
 <%@ Register Src="~/Controls/GroupsDetailsControl.ascx" TagName="GroupDetailsControl" TagPrefix="uc1" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >

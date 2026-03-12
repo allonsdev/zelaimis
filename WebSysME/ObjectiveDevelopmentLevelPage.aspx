@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="ObjectiveDevelopmentLevelPage.aspx.vb" Inherits="WebSysME.ObjectiveDevelopmentLevelPage" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Objective Development Level" Language="vb" AutoEventWireup="false" CodeBehind="ObjectiveDevelopmentLevelPage.aspx.vb" Inherits="WebSysME.ObjectiveDevelopmentLevelPage" MasterPageFile="~/Site.Master"%>
 
 
 <asp:Content ContentPlaceHolderID="ContentPlaceHolder1" ID="Content1" runat="server" >

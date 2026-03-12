@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="IndicatorDisaggregation.aspx.vb" Inherits="WebSysME.IndicatorDisaggregation" %>
+﻿<%@ Page Title="Indicator Disaggregation" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="IndicatorDisaggregation.aspx.vb" Inherits="WebSysME.IndicatorDisaggregation" %>
 <%@ Register Src="~/Controls/ComplementaryListboxesOrderable.ascx" TagName="ComplementaryListboxesOrderable"
     TagPrefix="uc2" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">

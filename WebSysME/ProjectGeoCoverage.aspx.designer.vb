@@ -129,4 +129,13 @@ Partial Public Class ProjectGeoCoverage
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents cmdSaveGeoCoverage As Global.System.Web.UI.WebControls.Button
+    
+    '''<summary>
+    '''lnkBack control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lnkBack As Global.System.Web.UI.WebControls.LinkButton
 End Class

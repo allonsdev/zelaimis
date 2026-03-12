@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ProjectSummaryDashboard.aspx.vb" Inherits="WebSysME.ProjectSummaryDashboard" %>
+﻿<%@ Page Title="Project Summary Dashboard" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ProjectSummaryDashboard.aspx.vb" Inherits="WebSysME.ProjectSummaryDashboard" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -41,18 +41,18 @@
         </tr>
 
         <tr>
-            <td><asp:Label ID="Label5" runat="server" Text="Label">No. of Male Adult Beneficiaries</asp:Label></td>
+            <td><asp:Label ID="Label5" runat="server" Text="No. of Male Adult Participants"></asp:Label></td>
             <td><asp:TextBox ID="txtMaleAdult" runat="server" CssClass="form-control" Width="150px" Enabled="false"></asp:TextBox></td>
 
-            <td><asp:Label ID="Label6" runat="server" Text="Label">No. of Female Adult Beneficiaries</asp:Label></td>
+            <td><asp:Label ID="Label6" runat="server" Text="No. of Female Adult Participants"></asp:Label></td>
             <td><asp:TextBox ID="txtFemaleAdult" runat="server"  CssClass="form-control" Width="150px" Enabled="false"></asp:TextBox></td>
         </tr>
 
         <tr>
-            <td><asp:Label ID="Label7" runat="server" Text="Label">No. of Male Youth Beneficiaries</asp:Label></td>
+            <td><asp:Label ID="Label7" runat="server" Text="No. of Male Youth Participants"></asp:Label></td>
             <td><asp:TextBox ID="txtmaleyouth" runat="server" CssClass="form-control" Width="150px" Enabled="false"></asp:TextBox></td>
 
-            <td><asp:Label ID="Label8" runat="server" Text="Label">No. of Female Youth Beneficiaries</asp:Label></td>
+            <td><asp:Label ID="Label8" runat="server" Text="No. of Female Youth Participants"></asp:Label></td>
             <td><asp:TextBox ID="txtfemaleyouth" runat="server" CssClass="form-control" Width="150px" Enabled="false"></asp:TextBox></td>
         </tr>
     </table>

@@ -1,8 +1,8 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="IndividualContacts.aspx.vb" Inherits="WebSysME.IndividualContacts" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Individual Contacts" Language="vb" AutoEventWireup="false" CodeBehind="IndividualContacts.aspx.vb" Inherits="WebSysME.IndividualContacts" MasterPageFile="~/Site.Master"%>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >
     <link href="Styles/theLineStyleSheet.css" rel="stylesheet" />
     <div style="margin-left:2%">
-   <h4>Individual Contacts</h4>
+   <h4>Individual Stakeholders</h4>
         <div class="CustomHr">.</div><br />
         <asp:Button ID="cmdNew" runat="server" CssClass="btn btn-default" Text="AddNew" Width="205px" />
     <br /><br />
@@ -36,6 +36,11 @@
 </ColumnValidationSettings>
                             </telerik:GridBoundColumn>
                             <telerik:GridBoundColumn DataField="Sex" UniqueName="Sex" HeaderText="Sex">
+<ColumnValidationSettings>
+<ModelErrorMessage Text=""></ModelErrorMessage>
+</ColumnValidationSettings>
+                            </telerik:GridBoundColumn>
+                            <telerik:GridBoundColumn DataField="Department" UniqueName="Department" HeaderText="Department">
 <ColumnValidationSettings>
 <ModelErrorMessage Text=""></ModelErrorMessage>
 </ColumnValidationSettings>

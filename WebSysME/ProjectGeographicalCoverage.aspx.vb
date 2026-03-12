@@ -69,7 +69,7 @@ Public Class ProjectGeographicalCoverage
                     txtCountry.Text = .Item("CountryName")
                     txtCountryId.Text = .Item("CountryId")
                     txtEndDate.Text = .Item("EndDate")
-                    txtProjectCode.Text = .Item("Acronym")
+                    txtProjectCode.Text = .Item("ProjectCode")
                     txtProjectId.Text = .Item("ProjectId")
                     txtProjectName.Text = .Item("ProjectName")
                     txtStartDate.Text = .Item("StartDate")
@@ -549,7 +549,7 @@ Public Class ProjectGeographicalCoverage
         If TypeOf e.Item Is GridDataItem Then
 
             Dim index As Integer = Convert.ToInt32(e.Item.ItemIndex.ToString)
-            Dim item As GridDataItem = radWards.Items(index)
+            Dim item As GridDataItem = radDistricts.Items(index)
 
             Select Case e.CommandName
 
@@ -568,7 +568,7 @@ Public Class ProjectGeographicalCoverage
         If TypeOf e.Item Is GridDataItem Then
 
             Dim index As Integer = Convert.ToInt32(e.Item.ItemIndex.ToString)
-            Dim item As GridDataItem = radWards.Items(index)
+            Dim item As GridDataItem = radProvinces.Items(index)
 
             Select Case e.CommandName
 

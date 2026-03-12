@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="Login.aspx.vb" Inherits="WebSysME.Login1" %>
+﻿<%@ Page Title="Login" Language="vb" AutoEventWireup="false" CodeBehind="Login.aspx.vb" Inherits="WebSysME.Login1" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">

@@ -68,11 +68,11 @@
 <ModelErrorMessage Text=""></ModelErrorMessage>
 </ColumnValidationSettings>
                             </telerik:GridBoundColumn>
-                            <telerik:GridBoundColumn DataField="CountryName" FilterControlAltText="Filter CountryName column" HeaderText="Country" UniqueName="CountryName">
+<%--                            <telerik:GridBoundColumn DataField="CountryName" FilterControlAltText="Filter CountryName column" HeaderText="Country" UniqueName="CountryName">
                                 <ColumnValidationSettings>
                                     <ModelErrorMessage Text="" />
                                 </ColumnValidationSettings>
-                            </telerik:GridBoundColumn>
+                            </telerik:GridBoundColumn>--%>
                             <telerik:GridBoundColumn DataField="Project" Display="False" FilterControlAltText="Filter Project column" HeaderText="Project" UniqueName="Project">
                                 <ColumnValidationSettings>
                                     <ModelErrorMessage Text="" />
@@ -108,12 +108,12 @@
 <ModelErrorMessage Text=""></ModelErrorMessage>
 </ColumnValidationSettings>
                             </telerik:GridBoundColumn>
-                            <telerik:GridBoundColumn DataField="ActualBeneficiaries" UniqueName="ActualBeneficiaries" HeaderText="Number Of Beneficiaries">
+                            <telerik:GridBoundColumn DataField="TargetedNoOfBeneficiaries" UniqueName="TargetedNoOfBeneficiaries" HeaderText="Targeted No Of Beneficiaries">
 <ColumnValidationSettings>
 <ModelErrorMessage Text=""></ModelErrorMessage>
 </ColumnValidationSettings>
                             </telerik:GridBoundColumn>
-                            <telerik:GridBoundColumn DataField="BenDescription" UniqueName="BenDescription" HeaderText="Beneficiary Description">
+                            <telerik:GridBoundColumn DataField="BenDescription" UniqueName="BenDescription" HeaderText="Participant Description">
 <ColumnValidationSettings>
 <ModelErrorMessage Text=""></ModelErrorMessage>
 </ColumnValidationSettings>

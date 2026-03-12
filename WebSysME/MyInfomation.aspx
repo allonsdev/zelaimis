@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="MyInfomation.aspx.vb" Inherits="WebSysME.MyInfomation" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="My Infomation" Language="vb" AutoEventWireup="false" CodeBehind="MyInfomation.aspx.vb" Inherits="WebSysME.MyInfomation" MasterPageFile="~/Site.Master"%>
 
 <%@ Register Src="UserAdministrationControl/MyInFoControl.ascx" TagName="MyInFoControl"
     TagPrefix="uc1" %>

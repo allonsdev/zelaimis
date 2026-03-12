@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="ActivityCategoryPage.aspx.vb" Inherits="WebSysME.ActivityCategoryPage" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Activity Category" Language="vb" AutoEventWireup="false" CodeBehind="ActivityCategoryPage.aspx.vb" Inherits="WebSysME.ActivityCategoryPage" MasterPageFile="~/Site.Master"%>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >
     <div style="padding-left:2%">

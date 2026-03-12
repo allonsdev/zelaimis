@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="LocationManagement.aspx.vb" Inherits="WebSysME.LocationManagement" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Location Management" Language="vb" AutoEventWireup="false" CodeBehind="LocationManagement.aspx.vb" Inherits="WebSysME.LocationManagement" MasterPageFile="~/Site.Master"%>
 
 <%@ Register Src="~/Controls/UrbanAreaControl.ascx" TagName="UrbanAreaControl" TagPrefix="uc1" %>
 <%@ Register Src="~/Controls/RuralAreaControl.ascx" TagName="RuralAreaControl" TagPrefix="uc2" %>

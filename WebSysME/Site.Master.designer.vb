@@ -12,7 +12,7 @@ Option Explicit On
 
 
 Partial Public Class SiteMaster
-
+    
     '''<summary>
     '''lblOrg control.
     '''</summary>
@@ -21,7 +21,7 @@ Partial Public Class SiteMaster
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lblOrg As Global.System.Web.UI.WebControls.Label
-
+    
     '''<summary>
     '''hypUser control.
     '''</summary>
@@ -30,7 +30,7 @@ Partial Public Class SiteMaster
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents hypUser As Global.System.Web.UI.WebControls.HyperLink
-
+    
     '''<summary>
     '''cmdLogout control.
     '''</summary>
@@ -39,7 +39,7 @@ Partial Public Class SiteMaster
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents cmdLogout As Global.System.Web.UI.WebControls.LinkButton
-
+    
     '''<summary>
     '''lblOrgInfor control.
     '''</summary>
@@ -48,7 +48,7 @@ Partial Public Class SiteMaster
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lblOrgInfor As Global.System.Web.UI.WebControls.Label
-
+    
     '''<summary>
     '''radmMainMenu control.
     '''</summary>
@@ -57,7 +57,7 @@ Partial Public Class SiteMaster
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents radmMainMenu As Global.Telerik.Web.UI.RadMenu
-
+    
     '''<summary>
     '''RadScriptManager1 control.
     '''</summary>
@@ -66,7 +66,7 @@ Partial Public Class SiteMaster
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents RadScriptManager1 As Global.Telerik.Web.UI.RadScriptManager
-
+    
     '''<summary>
     '''ContentPlaceHolder1 control.
     '''</summary>
@@ -75,7 +75,7 @@ Partial Public Class SiteMaster
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ContentPlaceHolder1 As Global.System.Web.UI.WebControls.ContentPlaceHolder
-
+    
     '''<summary>
     '''MainContent control.
     '''</summary>

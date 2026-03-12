@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="GanttView.aspx.vb" Inherits="WebSysME.GanttView" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Gantt View" Language="vb" AutoEventWireup="false" CodeBehind="GanttView.aspx.vb" Inherits="WebSysME.GanttView" MasterPageFile="~/Site.Master"%>
 <asp:Content ContentPlaceHolderID="ContentPlaceHolder1" ID="Content2" runat="server" >
     <table>
         <tr>

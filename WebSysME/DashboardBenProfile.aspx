@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="DashboardBenProfile.aspx.vb" Inherits="WebSysME.DashboardBenProfile" %>
+﻿<%@ Page Title="Dashboard Ben Profile" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="DashboardBenProfile.aspx.vb" Inherits="WebSysME.DashboardBenProfile" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">

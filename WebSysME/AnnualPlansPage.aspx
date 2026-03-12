@@ -1,4 +1,4 @@
-﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="AnnualPlansPage.aspx.vb" Inherits="WebSysME.AnnualPlansPage" MasterPageFile="~/Site.Master"%>
+﻿<%@ Page Title="Annual Plans" Language="vb" AutoEventWireup="false" CodeBehind="AnnualPlansPage.aspx.vb" Inherits="WebSysME.AnnualPlansPage" MasterPageFile="~/Site.Master"%>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >
 <div style="margin-left:2%">

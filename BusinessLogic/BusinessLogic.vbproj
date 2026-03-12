@@ -10,7 +10,7 @@
     <AssemblyName>BusinessLogic</AssemblyName>
     <FileAlignment>512</FileAlignment>
     <MyType>Windows</MyType>
-    <TargetFrameworkVersion>v4.5.1</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
@@ -84,6 +84,7 @@
   <ItemGroup>
     <Compile Include="ActivityAttendants.vb" />
     <Compile Include="ActivityCategory.vb" />
+    <Compile Include="ActivityFacilitators.vb" />
     <Compile Include="Address.vb" />
     <Compile Include="Appointments.vb" />
     <Compile Include="Beneficiary.vb" />
@@ -141,6 +142,7 @@
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
       <DependentUpon>Application.myapp</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="My Project\Resources.Designer.vb">
       <AutoGen>True</AutoGen>

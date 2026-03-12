@@ -5,7 +5,7 @@
 <table style="margin-left:2%" width="90%">
         <tr>
             <td colspan="2">
-                <h4>Beneficiary Participation in Project Activities</h4>
+                <h4>Participant Participation in Project Activities</h4>
             </td>
         </tr>
         <tr><td colspan="2"><div class="CustomHr">.</div></td></tr>
